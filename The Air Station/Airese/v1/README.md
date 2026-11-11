@@ -1,4 +1,4 @@
-# Airese
+# Snoraire
 
 React Native app (Expo, TypeScript, expo-router) for iOS and Android.
 

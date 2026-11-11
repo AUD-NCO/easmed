@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Airese v1 · Layout options (temporary)</title>
+<title>Snoraire v1 · Layout options (temporary)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap" />
 <style>
@@ -51,8 +51,8 @@
       shown[k].button.setAttribute('aria-pressed', k === key);
       shown[k].app.classList.toggle('on', k === key);
     });
-    try { shown[key].app.contentWindow.dispatchEvent(new CustomEvent('airese:replay')); } catch (err) {} // Layout Option 5's arrival, now it can be seen
-    try { sessionStorage.setItem('airese:layout-night', key); } catch (err) {}
+    try { shown[key].app.contentWindow.dispatchEvent(new CustomEvent('snoraire:replay')); } catch (err) {} // Layout Option 5's arrival, now it can be seen
+    try { sessionStorage.setItem('snoraire:layout-night', key); } catch (err) {}
   }
   [['Ordinary', 'ordinary'], ['Moderate', 'moderate'], ['Severe', 'severe']].forEach(function (night) {
     var button = document.createElement('button'), app = document.createElement('iframe');
@@ -64,7 +64,7 @@
     shown[night[1]] = { button: button, app: app };
   });
   var saved = null;
-  try { saved = sessionStorage.getItem('airese:layout-night'); } catch (err) {}
+  try { saved = sessionStorage.getItem('snoraire:layout-night'); } catch (err) {}
   show(shown[saved] ? saved : 'ordinary');
   function fit() {
     var s = Math.min(1, (innerHeight - 24) / 966, (innerWidth - 24) / 426); // the tabs and the phone

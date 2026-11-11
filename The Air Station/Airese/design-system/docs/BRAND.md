@@ -1,23 +1,23 @@
-# Airese brand brief
+# Snoraire brand brief
 
-The source of truth for how Airese looks and talks. Read this before you design a screen or write any copy.
+The source of truth for how Snoraire looks and talks. Read this before you design a screen or write any copy.
 
 Sources:
-- *Airese Voice and Tone* deck (for review, October 2026)
-- *Airese Visual Language (Mood Board)* deck (October 2026)
+- *Snoraire Voice and Tone* deck (for review, October 2026)
+- *Snoraire Visual Language (Mood Board)* deck (October 2026)
 
 Both are still awaiting sign-off. When this file and the code disagree, this file wins. Update the code, or update this file if the decks change.
 
 ---
 
-## 1. What Airese is
+## 1. What Snoraire is
 
-> **Airese shows people what happened while they slept and helps them decide what to do next.**
+> **Snoraire shows people what happened while they slept and helps them decide what to do next.**
 
 - A **B2C phone app** from **Easmed**. It records the night through the phone microphone and detects snoring and paused breathing. No watch or mat is needed.
 - **Why it exists:** up to 80% of sleep apnoea cases go undiagnosed (Peppard et al., *Am J Epidemiol*, 2013, cited by Apple Health). Users think "it's just snoring."
 - **Business goal:** move people from "It's just snoring" to "I should get this checked." Users become **leads** when they share a report with a doctor or contact Easmed.
-- **How we're different:** Apple, Samsung and Withings need a watch or a mat. SnoreLab and Sleep Cycle stop at the recording. Airese works on a phone and can point to a next step.
+- **How we're different:** Apple, Samsung and Withings need a watch or a mat. SnoreLab and Sleep Cycle stop at the recording. Snoraire works on a phone and can point to a next step.
 
 ### The user journey
 
@@ -27,7 +27,7 @@ Each step needs its own message. Jumping straight from dismissal to fear makes p
 
 What snorers say before they hear a recording: "I didn't know that I snored at all." After a recording: "…and actually heard myself." **Recordings are the main proof.**
 
-### What makes Airese different
+### What makes Snoraire different
 
 For Singapore and Malaysia, the first step has to feel private, simple, and worth trusting. These four promises shape what the app says about itself (onboarding, permissions, store listing). They don't change the four voice principles.
 
@@ -35,7 +35,7 @@ For Singapore and Malaysia, the first step has to feel private, simple, and wort
 | --- | --- |
 | **Private by default** | Start at home, before a clinic, test, or insurance question. |
 | **Nothing extra to buy** | Your phone does the work. No watch, ring, mat, or extra hardware. |
-| **Evidence you can hear** | Airese turns the night into short moments, patterns, and proof. |
+| **Evidence you can hear** | Snoraire turns the night into short moments, patterns, and proof. |
 | **A clearer next step** | Know when to watch, when to share, and when to get checked. |
 
 **Local insight:** people may want to understand what is happening before entering the healthcare system.
@@ -71,7 +71,7 @@ Taken from the competitor research.
 | **Calm** | Not pushy, alarming or intimidating | Poor sleep detected. | Last night was more broken than usual. |
 | **Useful** | Every message helps the user take a next step | Consult a doctor immediately. | Hear what happened at 2:14 am. |
 
-### Where Airese sits on each scale
+### Where Snoraire sits on each scale
 
 | Scale | Position | Example |
 | --- | --- | --- |
@@ -88,7 +88,7 @@ Taken from the competitor research.
 
 ### The escalation ladder
 
-Airese gets more serious over time. **Each step unlocks only when the data supports it. Engineering and Clinical set the thresholds.**
+Snoraire gets more serious over time. **Each step unlocks only when the data supports it. Engineering and Clinical set the thresholds.**
 
 | # | Step | Example |
 | --- | --- | --- |
@@ -110,17 +110,17 @@ Your breathing paused often on 5 of the last 7 nights.
 This is worth getting checked by a doctor.
 
 [ Share report with a doctor ]   ← primary
-  Contact Airese Support         ← quiet
+  Contact Snoraire Support         ← quiet
 ```
 
 Wording and thresholds depend on what Engineering can detect with confidence.
 
 ### Same voice, different moments
 
-| Moment | Feels | Airese says |
+| Moment | Feels | Snoraire says |
 | --- | --- | --- |
 | First open | Curious | Let's find out what happens while you sleep. |
-| Mic permission | Upfront | Airese listens all night for snoring and breathing. Your recordings stay on your phone. Private and safe. |
+| Mic permission | Upfront | Snoraire listens all night for snoring and breathing. Your recordings stay on your phone. Private and safe. |
 | Good night | Quiet | A steadier night. |
 | A recording | Matter of fact | 2:14 am. 40 seconds. Have a listen. |
 | Sharing with a partner | Kind | Here's what last night sounded like. |
@@ -174,9 +174,9 @@ The doctor report gets exact dates and counts. The ad stays general.
 
 ### Same data, different reader
 
-Easmed's medical B2B tools and Airese show the same data, but they're built differently.
+Easmed's medical B2B tools and Snoraire show the same data, but they're built differently.
 
-| Medical B2B | Airese B2C |
+| Medical B2B | Snoraire B2C |
 | --- | --- |
 | Dense data | Important data first |
 | Clinical language | Everyday language |

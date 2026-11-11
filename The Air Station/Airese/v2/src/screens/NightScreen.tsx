@@ -302,10 +302,10 @@ export function NightScreen({
               </DataCard>
 
               {/* What it means */}
-              {means && <InsightCard tone="warm" icon="lightbulb" title={means.title} body={means.body} onInfo={() => setExplain('deciding')} infoLabel="How Airese decides what to say" />}
+              {means && <InsightCard tone="warm" icon="lightbulb" title={means.title} body={means.body} onInfo={() => setExplain('deciding')} infoLabel="How Snoraire decides what to say" />}
 
               {/* The night report: every measure, for the curious and for a doctor */}
-              <DataCard title="Night report" insight="Every measure from last night, and how Airese got it. Handy to show a doctor." onPress={() => open('report')}>
+              <DataCard title="Night report" insight="Every measure from last night, and how Snoraire got it. Handy to show a doctor." onPress={() => open('report')}>
                 <View style={styles.stats}>
                   <Stat value={`${d.peakDb} dB`} label="Loudest" />
                   <Stat value={String(breathing.value)} label="Pauses an hour" />
@@ -345,7 +345,7 @@ const CARE = {
 // Over-the-counter things some people find help; not medical advice, and no product names.
 const REMEDY = {
   title: 'Something to try tonight',
-  body: 'Nasal strips, sleeping on your side, or a humidifier help some people snore less. You can get them without a prescription. Try one tonight and add it to Night Notes, so Airese can show you if it made a difference.',
+  body: 'Nasal strips, sleeping on your side, or a humidifier help some people snore less. You can get them without a prescription. Try one tonight and add it to Night Notes, so Snoraire can show you if it made a difference.',
 };
 
 const mark = (marks: Benchmark[], k: Benchmark['key']) => marks.find((b) => b.key === k)!;
@@ -422,7 +422,7 @@ function SheetBody({ which, d, marks, player }: { which: Sheet; d: NightDetails;
     case 'report':
       return (
         <View style={styles.sheetBody}>
-          <AppText color="textMuted">Everything Airese measured last night, and how. Phones differ, so compare nights rather than reading one number on its own.</AppText>
+          <AppText color="textMuted">Everything Snoraire measured last night, and how. Phones differ, so compare nights rather than reading one number on its own.</AppText>
           <Block label="The whole night">
             <SnoringChart d={d} height={240} />
           </Block>
@@ -453,8 +453,8 @@ function SheetBody({ which, d, marks, player }: { which: Sheet; d: NightDetails;
           {marks.map((b) => (
             <ScoreCard key={b.key} b={b} />
           ))}
-          <Block label="How Airese measures">
-            <AppText color="text">{`Your phone’s microphone measures sound level every ${SAMPLE_SECONDS} seconds. Airese recognises snoring, pauses in breathing, coughs and movement from the sound alone, on your phone. A pause is counted when snoring stops for a moment and starts again with a louder breath.`}</AppText>
+          <Block label="How Snoraire measures">
+            <AppText color="text">{`Your phone’s microphone measures sound level every ${SAMPLE_SECONDS} seconds. Snoraire recognises snoring, pauses in breathing, coughs and movement from the sound alone, on your phone. A pause is counted when snoring stops for a moment and starts again with a louder breath.`}</AppText>
           </Block>
           <AppText variant="small" color="textMuted">
             Prototype: guide ranges and the Sound Score formula are placeholders for Clinical and Engineering to confirm. Not a diagnosis.

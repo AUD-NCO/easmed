@@ -7,7 +7,7 @@ import { RecordingScreen } from '../screens/RecordingScreen';
 /**
  * Opened over Home (transparent), so the record button's blue can grow out of Home itself.
  * Stopping in the morning goes straight to Reports: "Looking through your night", then the results.
- * ?state=paused: the demo nav's paused night (Airese was closed by another app). Prototype only.
+ * ?state=paused: the demo nav's paused night (Snoraire was closed by another app). Prototype only.
  */
 export default function Recording() {
   const p = useLocalSearchParams<{ x?: string; y?: string; r?: string; state?: string }>();

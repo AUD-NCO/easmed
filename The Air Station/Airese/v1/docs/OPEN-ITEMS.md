@@ -1,4 +1,4 @@
-# Airese v1: open items and decisions to make
+# Snoraire v1: open items and decisions to make
 
 A record only, as of 2 Nov 2026. A sweep of v1, the design system, the PRD's open table, BRAND.md and the
 2 Nov team meeting. No action taken on these yet. Owners in brackets are suggestions.

@@ -1,5 +1,5 @@
 /**
- * Airese motion. Two presets, one feel: like settling down for the night.
+ * Snoraire motion. Two presets, one feel: like settling down for the night.
  * Every animation uses one of these presets; don't hand-tune per screen.
  *
  *   slow: elegant and smooth. Soft start, long gentle settle.

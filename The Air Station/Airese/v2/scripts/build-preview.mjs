@@ -3,8 +3,8 @@
  * for sharing as a link. Reuses the frame from public/iphone.html.
  * For day-to-day work use localhost instead: `npx expo start --web`, then /iphone.html.
  *
- *   npm run preview  →  Airese/preview-dist/<v1|v2>/index.html (this folder's name)
- * The shared design system page is built separately: npm run design-system, from Airese/.
+ *   npm run preview  →  Snoraire/preview-dist/<v1|v2>/index.html (this folder's name)
+ * The shared design system page is built separately: npm run design-system, from Snoraire/.
  */
 import { execSync } from 'node:child_process';
 import { existsSync, readFileSync, readdirSync, writeFileSync, mkdirSync, rmSync } from 'node:fs';
@@ -45,16 +45,16 @@ if (existsSync(assetsDir)) {
 
 const html = readFileSync(join(root, 'public/iphone.html'), 'utf8')
   .replace(
-    '<iframe id="app" title="Airese app"></iframe>',
+    '<iframe id="app" title="Snoraire app"></iframe>',
     '<div id="root" style="position:absolute;inset:0;display:flex;flex-direction:column;overflow:hidden"></div>',
   )
   .replace(
     "document.getElementById('app').src = small ? '/' : '/?frame=iphone';",
-    'window.__AIRESE_PREVIEW_INSETS__ = small ? undefined : { top: 62, bottom: 34, left: 0, right: 0 };',
+    'window.__SNORAIRE_PREVIEW_INSETS__ = small ? undefined : { top: 62, bottom: 34, left: 0, right: 0 };',
   )
   .replace('</body>', () => `<script>${bundle}</script>\n</body>`);
 
 mkdirSync(out, { recursive: true });
 writeFileSync(join(out, 'index.html'), html);
 rmSync(tmp, { recursive: true, force: true });
-console.log(`\nPreview written to Airese/preview-dist/${version}/index.html (${(html.length / 1024).toFixed(0)} KB)`);
+console.log(`\nPreview written to Snoraire/preview-dist/${version}/index.html (${(html.length / 1024).toFixed(0)} KB)`);

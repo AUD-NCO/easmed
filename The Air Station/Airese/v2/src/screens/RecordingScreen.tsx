@@ -14,7 +14,7 @@ const RING_LABEL = 40; // room under the ring for "Tap to stop recording"
 const GRADIENT_STRETCH = 1.4;
 
 /**
- * Recording: shown all night while Airese listens.
+ * Recording: shown all night while Snoraire listens.
  *
  * Arrives from Home: the record button's blue grows out from where it sat until it fills the
  * screen (slow ease-in-out), then this screen surfaces out of the blue: the gradient fades in,
@@ -24,14 +24,14 @@ const GRADIENT_STRETCH = 1.4;
  * Type: the title, then one style for everything else (Inter 16 regular). Importance comes from
  * colour alone: Moon for what matters (the tips, the safety stop), Mist for the subtitle.
  *
- * Under the title, three tips in a carousel: lock the phone and leave Airese be, keep it charging,
+ * Under the title, three tips in a carousel: lock the phone and leave Snoraire be, keep it charging,
  * and Night Notes (with a way to add them if there are none yet).
  *
  * Runs until you stop it when you wake: tap the button, then confirm, so a half-asleep tap never
  * ends the night. Stops by itself after 8 hours (MAX_RECORDING_MINUTES) if you forget.
  * Direction: Figma "iPhone 16 & 17 Pro - 15" (Oct 2026).
  *
- * Paused: recording stopped in the night (another app closed Airese) and the user has come back.
+ * Paused: recording stopped in the night (another app closed Snoraire) and the user has come back.
  * The problem screen (ProblemScreen): Carry on recording continues the same night; × stops for the
  * night (with the usual confirm). Engineering: set on returning to the app after the recorder was cut off.
  */
@@ -127,7 +127,7 @@ export function RecordingScreen({
         Stop recording?
       </AppText>
       <AppText color="textMuted" style={[styles.center, { marginTop: space.sm }]}>
-        Airese will look through your night.
+        Snoraire will look through your night.
       </AppText>
       <Button
         label="Stop recording"
@@ -242,7 +242,7 @@ export function RecordingScreen({
 
       {/* (i): how recording works, plain and factual (design-system/docs/BRAND.md) */}
       <ExplainSheet
-        content={info ? { title: 'How recording works', body: 'Airese listens through your phone’s microphone, even with the screen locked. It keeps short moments of snoring and breathing, and works out your night on this phone. Nothing leaves it unless you choose to share.' } : null}
+        content={info ? { title: 'How recording works', body: 'Snoraire listens through your phone’s microphone, even with the screen locked. It keeps short moments of snoring and breathing, and works out your night on this phone. Nothing leaves it unless you choose to share.' } : null}
         onClose={() => setInfo(false)}
       />
     </View>
@@ -252,7 +252,7 @@ export function RecordingScreen({
 /** What to know once recording has started. Copy: plain and calm (design-system/docs/BRAND.md). */
 function tonightTips(notesTonight: string, onOpenNotes?: () => void): CarouselTip[] {
   return [
-    { id: 'lock', icon: 'lock', text: 'Keep Airese open. Just lock your phone.' },
+    { id: 'lock', icon: 'lock', text: 'Keep Snoraire open. Just lock your phone.' },
     { id: 'charge', icon: 'battery_charging_full', text: 'Keep your phone on charge.' },
     notesTonight
       ? { id: 'notes', icon: 'edit_note', text: 'Night Notes added for tonight.' }

@@ -5,7 +5,7 @@ import { restoreSampleRecordings } from './recordings';
 import { recall, remember } from './session';
 
 /**
- * The Airese account (management decision, Oct 2026): a verified email and a password make a user in
+ * The Snoraire account (management decision, Oct 2026): a verified email and a password make a user in
  * the database, with its own user ID. Then: log in, forgot password, change password, log out, delete account.
  *
  *   create   Create account (Get started, on the walkthrough): email verified with a code (lib/emailCode.ts),

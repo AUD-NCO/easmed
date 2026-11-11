@@ -41,7 +41,7 @@ jobs:
         run: |
           mkdir -p ../../_site/the-air-station
           cp -R preview-dist ../../_site/the-air-station/airese
-          printf '<!doctype html><meta http-equiv="refresh" content="0; url=the-air-station/airese/v2/"><a href="the-air-station/airese/v2/">Airese</a>\n' > ../../_site/index.html
+          printf '<!doctype html><meta http-equiv="refresh" content="0; url=the-air-station/airese/v2/"><a href="the-air-station/airese/v2/">Snoraire</a>\n' > ../../_site/index.html
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

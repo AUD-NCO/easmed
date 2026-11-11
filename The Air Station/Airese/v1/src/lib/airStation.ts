@@ -1,5 +1,5 @@
 /**
- * The Air Station: the sleep care team behind Airese ("Powered by The Air Station").
+ * The Air Station: the sleep care team behind Snoraire ("Powered by The Air Station").
  *
  * PLACEHOLDERS for the prototype. Easmed to supply the real support number, hours and centre
  * details before release. Nothing here should be shown to users as real until then.

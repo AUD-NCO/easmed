@@ -295,7 +295,7 @@ export function summary(d: NightDetails): { headline: string; body: string } {
 export function meaning(d: NightDetails): { title: string; body: string } | null {
   switch (d.state) {
     case 'steady':
-      return { title: 'Nothing unusual stood out', body: 'Your snoring and breathing were close to your recent pattern. Keep recording so Airese can learn what’s typical for you.' };
+      return { title: 'Nothing unusual stood out', body: 'Your snoring and breathing were close to your recent pattern. Keep recording so Snoraire can learn what’s typical for you.' };
     case 'unusual':
       return { title: 'Something to keep an eye on', body: 'You snored more and your breathing was less steady last night. One night is hard to read on its own. We’ll see how the week looks.' };
     case 'pattern':
@@ -310,14 +310,14 @@ export function meaning(d: NightDetails): { title: string; body: string } | null
 
 /** Plain explanations for L2 sheets. Exact definitions to come from Product, Engineering and Clinical. */
 export const EXPLAIN = {
-  clips: { title: 'Why these clips?', body: 'Airese picks the moments that best explain your night, not just the loudest ones: a loud stretch, a repeated one, and any time your breathing was interrupted.' },
-  breathing: { title: 'Breathing pauses', body: 'Moments when your breathing sounded like it paused or became uneven, counted per hour of sleep. Airese counts them; it doesn’t diagnose anything.' },
-  usual: { title: 'What “usual” means', body: 'Airese compares this night with your own recent nights, not with other people. “About usual” means within a fifth of your recent average.' },
-  deciding: { title: 'How Airese decides what to say', body: 'One night is hard to read on its own. Airese only suggests talking to a doctor when the same thing shows up night after night.' },
+  clips: { title: 'Why these clips?', body: 'Snoraire picks the moments that best explain your night, not just the loudest ones: a loud stretch, a repeated one, and any time your breathing was interrupted.' },
+  breathing: { title: 'Breathing pauses', body: 'Moments when your breathing sounded like it paused or became uneven, counted per hour of sleep. Snoraire counts them; it doesn’t diagnose anything.' },
+  usual: { title: 'What “usual” means', body: 'Snoraire compares this night with your own recent nights, not with other people. “About usual” means within a fifth of your recent average.' },
+  deciding: { title: 'How Snoraire decides what to say', body: 'One night is hard to read on its own. Snoraire only suggests talking to a doctor when the same thing shows up night after night.' },
   privacy: { title: 'Private by default', body: 'Your recordings stay on your phone. You choose if and when to share anything.' },
   restScore: { title: 'Rest Score', body: 'A summary of how settled your night sounded: how long you slept, and how often snoring or waking broke it up.' },
   soundScore: { title: 'Sound Score', body: 'Out of 100: half from how loud your snoring was, half from how much of the night it filled. Lower is quieter. It describes the sound, not your health.' },
-  snoring: { title: 'Snoring', body: 'The total time Airese heard snoring, and how much of the recording that was.' },
+  snoring: { title: 'Snoring', body: 'The total time Snoraire heard snoring, and how much of the recording that was.' },
   loudness: { title: 'Sound levels', body: 'How loud the snoring was, measured by your phone’s microphone. Phones differ, so compare nights rather than reading the numbers on their own.' },
   sleep: { title: 'Estimated sleep', body: 'Recording time minus the stretches where you sounded awake or restless. An estimate from sound alone.' },
   efficiency: { title: 'Sleep efficiency', body: 'How much of the recording you spent asleep, as a percentage. An estimate from sound alone.' },

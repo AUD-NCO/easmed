@@ -371,7 +371,7 @@ export function NightScreen({
               </View>
 
               {/* The night report: every measure, for the curious and for a doctor */}
-              <DataCard title="Night report" insight="Every measure from last night, and how Airese got it. Handy to show a doctor." onPress={() => setReport(true)}>
+              <DataCard title="Night report" insight="Every measure from last night, and how Snoraire got it. Handy to show a doctor." onPress={() => setReport(true)}>
                 <View style={styles.stats}>
                   <Stat value={shortDuration(d.snoringMinutes)} label="Snoring" />
                   <Stat value={`${snoringPerHour(d)} min`} label="Snoring an hour" />
@@ -401,10 +401,10 @@ export function NightScreen({
   );
 }
 
-// The (i) on Breathing pauses: what they are, and why Airese listens for them. Short, calm, not a diagnosis.
+// The (i) on Breathing pauses: what they are, and why Snoraire listens for them. Short, calm, not a diagnosis.
 const PAUSES_INFO = {
   title: 'What’s a breathing pause?',
-  body: 'Your breathing stops for 10 seconds or more while you sleep, then starts again, often with a gasp or snort. You won’t notice it yourself, so it’s easy to miss.\n\nAirese listens for these all night, which most sleep apps don’t. If they happen often, it’s worth talking to our sleep care team.',
+  body: 'Your breathing stops for 10 seconds or more while you sleep, then starts again, often with a gasp or snort. You won’t notice it yourself, so it’s easy to miss.\n\nSnoraire listens for these all night, which most sleep apps don’t. If they happen often, it’s worth talking to our sleep care team.',
 };
 
 const mark = (marks: Benchmark[], k: Benchmark['key']) => marks.find((b) => b.key === k)!;
@@ -458,14 +458,14 @@ const pct = (part: number, whole: number) => Math.round((part / whole) * 100);
 // ---------- Sheet contents ----------
 
 /**
- * The Night report sheet: the snoring measures Airese can stand behind (time, rate, loudness level),
+ * The Night report sheet: the snoring measures Snoraire can stand behind (time, rate, loudness level),
  * and how it measures. No decibels, sleep estimate, pauses, coughs, movement or scores for now
  * (stakeholder review, Oct 2026): more snoring measures to come from Engineering.
  */
 function ReportBody({ d }: { d: NightDetails }) {
   return (
     <View style={styles.sheetBody}>
-      <AppText color="textMuted">Everything Airese measured last night, and how. Phones differ, so compare nights rather than reading one number on its own.</AppText>
+      <AppText color="textMuted">Everything Snoraire measured last night, and how. Phones differ, so compare nights rather than reading one number on its own.</AppText>
       <Block label="Snoring">
         <Rows
           rows={[
@@ -479,8 +479,8 @@ function ReportBody({ d }: { d: NightDetails }) {
       <Block label="How loud, as a share of snoring time">
         <Rows rows={(['light', 'moderate', 'loud', 'veryLoud'] as const).map((k) => [INTENSITY_LABEL[k], `${d.intensityShare[k]}%`])} />
       </Block>
-      <Block label="How Airese measures">
-        <AppText color="text">{`Your phone’s microphone listens through the night and checks the sound every ${SAMPLE_SECONDS} seconds. Airese recognises snoring from the sound alone, on your phone, and sorts it into four levels, from light to very loud.`}</AppText>
+      <Block label="How Snoraire measures">
+        <AppText color="text">{`Your phone’s microphone listens through the night and checks the sound every ${SAMPLE_SECONDS} seconds. Snoraire recognises snoring from the sound alone, on your phone, and sorts it into four levels, from light to very loud.`}</AppText>
       </Block>
       <AppText variant="small" color="textMuted">
         Prototype: the loudness levels are placeholders for Clinical and Engineering to confirm. Not a diagnosis.

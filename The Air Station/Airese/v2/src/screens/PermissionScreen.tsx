@@ -53,8 +53,8 @@ export function MicrophonePermissionScreen({ onDone }: { onDone?: () => void }) 
     <PermissionScreen
       kind="microphone"
       art={require('../../assets/permissions/microphone.png')}
-      title="Let Airese listen while you sleep."
-      body="Airese listens all night for snoring and breathing. Your recordings stay on your phone. Private and safe."
+      title="Let Snoraire listen while you sleep."
+      body="Snoraire listens all night for snoring and breathing. Your recordings stay on your phone. Private and safe."
       cta="Allow microphone"
       onDone={onDone}
     />

@@ -1,10 +1,10 @@
-# Airese: product requirements
+# Snoraire: product requirements
 
-What Airese does, screen by screen and module by module, as built in the prototype. Written for Easmed's product, engineering and clinical teams, and anyone joining the project.
+What Snoraire does, screen by screen and module by module, as built in the prototype. Written for Easmed's product, engineering and clinical teams, and anyone joining the project.
 
 | | |
 | --- | --- |
-| Product | Airese, by Easmed. Powered by The Air Station. |
+| Product | Snoraire, by Easmed. Powered by The Air Station. |
 | Platforms | iOS and Android phones (Expo / React Native). A browser preview exists for review only. |
 | Status | Prototype for engineering handover, October 2026. Version 0.1.0. |
 | Live prototype | https://aud-nco.github.io/easmed/the-air-station/airese/v2/ |
@@ -49,12 +49,12 @@ When this document and the code disagree, raise it: either the code has a bug or
 
 ## 1. Product summary
 
-**Airese shows people what happened while they slept and helps them decide what to do next.**
+**Snoraire shows people what happened while they slept and helps them decide what to do next.**
 
 - **What it does:** records the night through the phone's microphone, detects snoring and paused breathing, plays back the moments that matter, and shows how each night compares with the user's own usual. No watch or mat is needed.
 - **The problem:** up to 80% of sleep apnoea cases go undiagnosed. People think "it's just snoring."
 - **The business goal:** move people from "it's just snoring" to "I should get this checked." A user becomes a lead when they talk to The Air Station's sleep care team or share a report with a doctor.
-- **How it's different:** Apple, Samsung and Withings need a watch or a mat. SnoreLab and Sleep Cycle stop at the recording. Airese works on a phone and points to a next step.
+- **How it's different:** Apple, Samsung and Withings need a watch or a mat. SnoreLab and Sleep Cycle stop at the recording. Snoraire works on a phone and points to a next step.
 
 ### Who it's for
 
@@ -73,7 +73,7 @@ When this document and the code disagree, raise it: either the code has a bug or
 Full detail in [BRAND.md](BRAND.md). The ones that shape requirements:
 
 - **Recordings are the proof.** Every results screen leads to something the user can hear.
-- **Evidence, not alarm.** Real data can look striking; words stay calm. Airese escalates only when a pattern repeats (section 7).
+- **Evidence, not alarm.** Real data can look striking; words stay calm. Snoraire escalates only when a pattern repeats (section 7).
 - **One headline first, detail on tap.** Three levels: glance (everyone), explore (engaged users), report (the curious and doctors).
 - **Plain, factual, calm, useful.** Say what was heard, never diagnose, never compare with other people.
 - **Compare with yourself.** "Usual" means the user's own recent nights.
@@ -134,7 +134,7 @@ Outside the flow: App update (full screen, forced) · Recording paused (over Rec
 
 ### 5.1 Splash
 
-- **Shows:** the Airese logo on the night gradient, settling in with the slow motion preset.
+- **Shows:** the Snoraire logo on the night gradient, settling in with the slow motion preset.
 - **Then:** falls away into the onboarding walkthrough.
 - **Rules:** no loading text, no tagline.
 
@@ -148,7 +148,7 @@ Three slides, each with an illustration, a headline (no subtext) and an (i) for 
 | 2 | Private. Recordings stay on your phone. |
 | 3 | Know when it's worth getting checked. |
 
-Each (i) adds one or two plain sentences (how a night is recorded; nothing leaves the phone unless shared; Airese only suggests a doctor when the same thing shows up night after night). The slides follow BRAND.md's four promises.
+Each (i) adds one or two plain sentences (how a night is recorded; nothing leaves the phone unless shared; Snoraire only suggests a doctor when the same thing shows up night after night). The slides follow BRAND.md's four promises.
 
 - **Next** moves through the slides; **Continue** fades in on the last.
 - **Skip** sits below the status bar, top right.
@@ -159,9 +159,9 @@ Two screens in onboarding, then a second chance in context whenever a permission
 
 #### Microphone
 
-- **Onboarding screen:** "Let Airese listen while you sleep." / "Airese listens all night for snoring and breathing. Your recordings stay on your phone. Private and safe." Button: **Allow microphone**.
-- **System prompt text (iOS):** "Airese listens all night for snoring and breathing. Your recordings stay on your phone unless you choose to share them."
-- **If off:** the Home banner shows "Airese needs your microphone to record your night." with **Turn on microphone** (section 5.5). Tapping the record button also asks, then starts recording once allowed. Profile → Settings shows the status with **Turn on**.
+- **Onboarding screen:** "Let Snoraire listen while you sleep." / "Snoraire listens all night for snoring and breathing. Your recordings stay on your phone. Private and safe." Button: **Allow microphone**.
+- **System prompt text (iOS):** "Snoraire listens all night for snoring and breathing. Your recordings stay on your phone unless you choose to share them."
+- **If off:** the Home banner shows "Snoraire needs your microphone to record your night." with **Turn on microphone** (section 5.5). Tapping the record button also asks, then starts recording once allowed. Profile → Settings shows the status with **Turn on**.
 
 #### Notifications
 
@@ -216,7 +216,7 @@ The bedtime screen. One job: start a night's recording.
 
 | Priority | When | Message | Action |
 | --- | --- | --- | --- |
-| P0 | Microphone off | "Airese needs your microphone to record your night." | **Turn on microphone** (permission sheet) |
+| P0 | Microphone off | "Snoraire needs your microphone to record your night." | **Turn on microphone** (permission sheet) |
 | P0 | Last night stopped early (the morning after) | "Last night's recording stopped at 2:14 am. Everything up to then is saved." | **See what was saved** (that night's report) |
 | P1 | Notifications off | "Turn on notifications for a bedtime reminder." | **Turn on notifications** |
 | P2 | Not dismissed yet | "Keep your phone on charge while you record. A night of listening uses more battery." | **Got it** (hides it) |
@@ -258,17 +258,17 @@ The full rule set and its reasons are in [RECORDING.md](RECORDING.md).
 | | |
 | --- | --- |
 | Start | Tap the record button on Home. |
-| Stop | Tap the stop button, then confirm: "Stop recording?" / "Airese will look through your night." **Stop recording** · **Keep recording**. |
+| Stop | Tap the stop button, then confirm: "Stop recording?" / "Snoraire will look through your night." **Stop recording** · **Keep recording**. |
 | After stopping | Straight to Recording Details: "Looking through your night", then the results. |
 | Safety net | Stops by itself after **8 hours** (battery and storage). |
 | Scheduled start | None: iOS and Android 14+ don't allow switching the microphone on from the background. |
-| Alarm | None. Airese doesn't wake anyone. |
+| Alarm | None. Snoraire doesn't wake anyone. |
 
 **The Recording screen ("Recording…"):**
 
-- **Title:** "Recording…", then "Listening privately, on this phone." with an (i): "How recording works" / "Airese listens through your phone's microphone, even with the screen locked. It keeps short moments of snoring and breathing, and works out your night on this phone. Nothing leaves it unless you choose to share."
+- **Title:** "Recording…", then "Listening privately, on this phone." with an (i): "How recording works" / "Snoraire listens through your phone's microphone, even with the screen locked. It keeps short moments of snoring and breathing, and works out your night on this phone. Nothing leaves it unless you choose to share."
 - **Tips carousel**: a very light frosted box with a soft shadow, one short line at a time (swipe, or tap the dashes):
-  1. "Keep Airese open. Just lock your phone." (the point: don't switch to another app or close Airese)
+  1. "Keep Snoraire open. Just lock your phone." (the point: don't switch to another app or close Snoraire)
   2. "Keep your phone on charge."
   3. "No Night Notes yet tonight." with **Add** (opens Night Notes). Once added: "Night Notes added for tonight."
 - **Listening ring:** moves with the sound around the stop button, with "Tap to stop recording" right under it.
@@ -276,7 +276,7 @@ The full rule set and its reasons are in [RECORDING.md](RECORDING.md).
 - **Bottom:**
   - An outlined pill: **Stops by itself after 8 hours**. Screen readers hear the exact time.
 
-**Paused:** if recording stopped in the night (another app closed Airese) and the user comes back to Airese, the Recording screen shows the recording problem template instead (section 5.12): **Carry on recording** continues the same night; × stops for the night, with the usual confirm.
+**Paused:** if recording stopped in the night (another app closed Snoraire) and the user comes back to Snoraire, the Recording screen shows the recording problem template instead (section 5.12): **Carry on recording** continues the same night; × stops for the night, with the usual confirm.
 
 > **To confirm (Engineering):** recording must survive a locked screen and Do Not Disturb, and the 8-hour cap must be checked against battery and storage measurements.
 
@@ -332,9 +332,9 @@ The most important screen: one night's results. It is the Reports tab's page (se
    - **Snoring:** total time (e.g. "4h 57m"), the trend, and small bars by hour.
    - **Sleep:** estimated sleep (e.g. "7h 46m"), a level ("In range"), and a line with gaps where restless.
 5. **Your recent nights:** a bar per night for the last 7, tonight highlighted, a line for your usual, and a sentence ("About your usual 4 hr 17 min of snoring.").
-6. **What it means.** A warm card whose message follows the ladder (section 7), with an (i) for "How Airese decides what to say".
-7. **Night report** card: "Every measure from last night, and how Airese got it. Handy to show a doctor." It previews the loudest level, pauses per hour, and time above 60 dB.
-8. **Private by default** footer: "Your recordings stay on your phone." Link: "How Airese keeps it private".
+6. **What it means.** A warm card whose message follows the ladder (section 7), with an (i) for "How Snoraire decides what to say".
+7. **Night report** card: "Every measure from last night, and how Snoraire got it. Handy to show a doctor." It previews the loudest level, pauses per hour, and time above 60 dB.
+8. **Private by default** footer: "Your recordings stay on your phone." Link: "How Snoraire keeps it private".
 
 #### Sheets ("more")
 
@@ -346,7 +346,7 @@ The most important screen: one night's results. It is the Reports tab's page (se
 | Sleep | Estimated sleep, asleep and restless line with restless times, the guide scale, how it's estimated. |
 | All clips | The night timeline with tappable clip rings, then every clip as a row with play/pause and a plain label. |
 | Your recent nights | The 7-night chart, tonight against your usual for snoring, breathing pauses and loudness. |
-| Night report | The full interactive chart; a table of every measure (recorded, asleep, snoring, above 60 dB, average, loudest, breathing pauses and rate, coughs, movements, restless, Sound Score and its parts); every score with its guide scale; how Airese measures; "not a diagnosis". |
+| Night report | The full interactive chart; a table of every measure (recorded, asleep, snoring, above 60 dB, average, loudest, breathing pauses and rate, coughs, movements, restless, Sound Score and its parts); every score with its guide scale; how Snoraire measures; "not a diagnosis". |
 
 #### The interactive chart (in sheets and the night report)
 
@@ -368,7 +368,7 @@ The second tab (it was "Recordings", a list of nights). It opens straight on **t
 - **Top right: a calendar button** (in place of the avatar; Profile stays on Home). It drops a **top sheet** down from the top: the bottom sheet's twin, closed by a tap outside, a drag up, or Android back.
 - **The calendar:** one month, weeks starting on Sunday.
   - **Header:** "October 2026 ⌄" with ‹ › for months. Tap the month name for a month grid with ‹ › for years; tap a month to go back to its days. Months run from the first recording to this month.
-  - **Each recorded night has a ring for its Sound Score**, through the loudness ramp, like the Sound Score tile (fuller is louder). A dashed ring: recorded, but Airese couldn't hear clearly. No ring: nothing recorded.
+  - **Each recorded night has a ring for its Sound Score**, through the loudness ramp, like the Sound Score tile (fuller is louder). A dashed ring: recorded, but Snoraire couldn't hear clearly. No ring: nothing recorded.
   - Only recorded nights can be picked; picking one closes the sheet and shows that night's report. The night on show is filled in Breath; today's date is in Breath; days still to come are dimmed.
 - **Missed nights:** when 4 or more of the last 14 nights have no recording (product to confirm), a calm note under the calendar: "You recorded 7 of the last 14 nights. A bedtime reminder can help." **Remind me at bedtime** asks for notifications if they're off, then turns the bedtime reminder on. Once both are on, the note goes.
 - **No recordings yet:** "Reports" / "Your first report appears here the morning after you record a night." **Record tonight** (to Home).
@@ -382,17 +382,17 @@ Account settings, opened from the avatar on Home. One short page of rows; anythi
 | --- | --- |
 | You | Initials (no photo), name and phone (or email) → **Your details**. When empty: "Add your details · Name, phone and a little about you". |
 | Sleep care | **Talk to a sleep care team** (dials; shows hours) · **Our centres ›** ("Find The Air Station near you") |
-| Settings | **Bedtime reminder** (a switch; "Notifications are off" with **Turn on** while the permission is off) · **Microphone** ("On · needed to record your night", or "Off · Airese can't record without it" with **Turn on**) |
-| About | **How Airese works** · **Privacy policy** · **Terms of use** (each in a sheet). |
+| Settings | **Bedtime reminder** (a switch; "Notifications are off" with **Turn on** while the permission is off) · **Microphone** ("On · needed to record your night", or "Off · Snoraire can't record without it" with **Turn on**) |
+| About | **How Snoraire works** · **Privacy policy** · **Terms of use** (each in a sheet). |
 | Your data | **Delete all recordings** ("12 nights on this phone"; greyed out when none) · **Erase everything and start again** ("Details, recordings, notes and settings"). |
-| Brand | The Airese logo in muted grey, "Powered by The Air Station", "Everything Airese keeps is on this phone.", the version. Quiet, at the end. |
+| Brand | The Snoraire logo in muted grey, "Powered by The Air Station", "Everything Snoraire keeps is on this phone.", the version. Quiet, at the end. |
 
 **Confirmations.** Both destructive actions confirm first.
 
 | Action | Sheet | After |
 | --- | --- | --- |
 | Delete all recordings | "Every night's recording and results are removed from this phone. Your details and settings stay. This can't be undone." | A toast: "✓ All recordings deleted". |
-| Erase everything | "Your details, recordings, Night Notes and settings are removed from this phone, and Airese starts again from the beginning. This can't be undone." | The app returns to the splash. |
+| Erase everything | "Your details, recordings, Night Notes and settings are removed from this phone, and Snoraire starts again from the beginning. This can't be undone." | The app returns to the splash. |
 
 **Your details (page):**
 
@@ -437,9 +437,9 @@ One template for every case, the same as the permission screens (`PromptLayout`)
 | Couldn't start | Full screen, on tapping record | Oops! Couldn't start recording | Something went wrong somewhere. | Close the app and try again. | **Try again** | × to Home |
 | Couldn't hear clearly | Reports, that night (usual header) | Couldn't hear clearly | The sound was too faint last night. | Put your phone closer to the bed. | **Record tonight** (to Home) | Calendar |
 | Stopped in the night | Reports, that night (usual header) | Recording stopped at 2:14 am | Your phone interrupted it. 3h 9m saved. | Keep it charging, with Do Not Disturb on. | **See what was saved** | Calendar |
-| Paused | Over Recording, back in Airese that night | Recording paused at 1:30 am | Another app closed Airese. | Keep Airese open. Just lock your phone. | **Carry on recording** | × stop for the night |
+| Paused | Over Recording, back in Snoraire that night | Recording paused at 1:30 am | Another app closed Snoraire. | Keep Snoraire open. Just lock your phone. | **Carry on recording** | × stop for the night |
 
-- **Other causes of a stop** share the template, with their own reason, fix and image: another app closed Airese ("Keep Airese open. Just lock your phone."), or space ran out ("Clear files you don't need.").
+- **Other causes of a stop** share the template, with their own reason, fix and image: another app closed Snoraire ("Keep Snoraire open. Just lock your phone."), or space ran out ("Clear files you don't need.").
 - **What was saved:** under 2 hours, clips only; 2 hours or more, the scores too. The night never changes the user's usual.
 - **Images:** one per case, in the same glowing style as the permission graphics (`assets/problems/`).
 
@@ -449,7 +449,7 @@ One template for every case, the same as the permission screens (`PromptLayout`)
 
 A full-screen prompt (`PromptLayout`), **forced for now**: no Skip, no swipe back.
 
-- **Copy:** "Update Airese to keep recording." / "This version is out of date. Your recordings and reports stay on your phone. See what's new in the App Store." ("Google Play" on Android.)
+- **Copy:** "Update Snoraire to keep recording." / "This version is out of date. Your recordings and reports stay on your phone. See what's new in the App Store." ("Google Play" on Android.)
 - **Button:** **Update now** opens the store page. What's new is told in the store listing, not here.
 
 > **To confirm (Engineering):** the version check (the server compares the installed version with the oldest supported one); the App Store ID (a placeholder in `src/lib/appUpdate.ts`). Recordings stay through an update (confirmed by Engineering, Oct 2026).
@@ -462,7 +462,7 @@ All ranges below are **placeholders for Clinical to confirm**. Words stay calm: 
 | --- | --- | --- |
 | **Sound Score** | 0 to 100, lower is quieter. Two halves: **loudness** (average snoring level; 35 dB scores 0, 65 dB or more scores 50) and **snoring** (share of the night; none scores 0, 40% or more scores 50). | Low (under 40), Moderate (40 to 59), High (60 and over) |
 | **Breathing pauses** | Pauses per hour of sleep. A pause is counted when snoring stops for a moment and starts again with a louder breath. | Rarely (under 5), Sometimes (5 to 14.9), Often (15 and over) |
-| **Snoring time** | Total minutes Airese heard snoring; also as a share of the recording. | Light (under 10%), Moderate (10 to 25%), High (over 25%) |
+| **Snoring time** | Total minutes Snoraire heard snoring; also as a share of the recording. | Light (under 10%), Moderate (10 to 25%), High (over 25%) |
 | **Loudness** | Average level while snoring and the loudest moment, in dB from the phone's microphone. Phones differ, so compare nights, not numbers. | Quiet (up to 45), Medium (to 55), Loud (over 55) |
 | **Above 60 dB** | Minutes louder than a conversation. | |
 | **Sleep** | Recording time minus stretches that sounded awake or restless. An estimate from sound alone. | Short (under 7 hr), In range (7 to 9 hr), Long |
@@ -480,7 +480,7 @@ All ranges below are **placeholders for Clinical to confirm**. Words stay calm: 
 
 ## 7. The escalation ladder
 
-Airese gets more direct only as evidence builds up. **Each step unlocks only when the data supports it; Engineering and Clinical set the thresholds.**
+Snoraire gets more direct only as evidence builds up. **Each step unlocks only when the data supports it; Engineering and Clinical set the thresholds.**
 
 | # | Step | Example | Where it shows |
 | --- | --- | --- | --- |

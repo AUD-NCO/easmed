@@ -13,12 +13,12 @@ const COPY: Record<PermissionKind, { icon: IconName; cta: string; why: { title: 
     icon: 'mic',
     cta: 'Allow microphone',
     why: {
-      title: 'Airese needs your microphone',
-      body: 'It’s how Airese hears snoring and breathing while you sleep. Without it, nothing gets recorded. Recordings stay on your phone.',
+      title: 'Snoraire needs your microphone',
+      body: 'It’s how Snoraire hears snoring and breathing while you sleep. Without it, nothing gets recorded. Recordings stay on your phone.',
     },
     blocked: {
       title: 'Microphone is off',
-      body: 'Airese can’t record your night without it. To turn it on, open Settings and allow Microphone for Airese.',
+      body: 'Snoraire can’t record your night without it. To turn it on, open Settings and allow Microphone for Snoraire.',
     },
   },
   notifications: {
@@ -30,7 +30,7 @@ const COPY: Record<PermissionKind, { icon: IconName; cta: string; why: { title: 
     },
     blocked: {
       title: 'Notifications are off',
-      body: 'You won’t get the bedtime reminder. To turn it on, open Settings and allow Notifications for Airese.',
+      body: 'You won’t get the bedtime reminder. To turn it on, open Settings and allow Notifications for Snoraire.',
     },
   },
 };

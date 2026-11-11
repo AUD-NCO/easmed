@@ -1,6 +1,6 @@
-# Airese
+# Snoraire
 
-Two versions of the Airese app, built on one shared design system.
+Two versions of the Snoraire app, built on one shared design system.
 
 | Folder | What it is | Prototype |
 | --- | --- | --- |

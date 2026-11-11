@@ -9,7 +9,7 @@ import type { Night } from './recordings';
  * permission screens): image, problem, reason, how to solve, one button. A few words each.
  *
  *   At bedtime (tapping record)  not enough space · couldn't start         → Try again
- *   During the night (back in Airese)  paused: another app closed it       → Carry on recording
+ *   During the night (back in Snoraire)  paused: another app closed it       → Carry on recording
  *   The next morning (Reports)  couldn't hear clearly                      → Record tonight
  *                               stopped early (phone, app closed, space)   → See what was saved
  *
@@ -72,12 +72,12 @@ export function checkCanRecord(retry = false): StartProblem | null {
 
 // ---------- During the night ----------
 
-/** Back in Airese after another app closed it. */
+/** Back in Snoraire after another app closed it. */
 export const pausedCopy = (at: Date): ProblemCopy => ({
   art: ART.appClosed,
   title: `Recording paused at ${formatClock(fromMinutes(at.getHours() * 60 + at.getMinutes()))}`,
-  reason: 'Another app closed Airese.',
-  fix: 'Keep Airese open. Just lock your phone.',
+  reason: 'Another app closed Snoraire.',
+  fix: 'Keep Snoraire open. Just lock your phone.',
 });
 
 // ---------- The next morning ----------
@@ -94,7 +94,7 @@ export type Stop = { cause: StopCause; savedMinutes: number };
 
 const STOP_WHY: Record<StopCause, { art: ImageSourcePropType; reason: string; fix: string }> = {
   phone: { art: ART.stopped, reason: 'Your phone interrupted it.', fix: 'Keep it charging, with Do Not Disturb on.' },
-  'app-closed': { art: ART.appClosed, reason: 'Another app closed Airese.', fix: 'Keep Airese open. Just lock your phone.' },
+  'app-closed': { art: ART.appClosed, reason: 'Another app closed Snoraire.', fix: 'Keep Snoraire open. Just lock your phone.' },
   space: { art: ART.space, reason: 'Your phone ran out of space.', fix: 'Clear files you don’t need.' },
 };
 

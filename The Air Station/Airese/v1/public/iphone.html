@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>Airese v1 · iPhone 17 Pro</title>
+<title>Snoraire v1 · iPhone 17 Pro</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Montserrat:wght@400;600;700&display=swap" />
 <style>
@@ -86,7 +86,7 @@
 </head>
 <body>
 <nav class="nav" id="nav" aria-label="Screens">
-  <div class="nav-title"><b>Airese <em class="ver">v1</em></b><span>Prototype screens</span></div>
+  <div class="nav-title"><b>Snoraire <em class="ver">v1</em></b><span>Prototype screens</span></div>
 </nav>
 <main class="pane">
 <div class="stage" id="stage">
@@ -99,7 +99,7 @@
         <svg width="27" height="13" viewBox="0 0 27 13" fill="none"><rect x=".5" y=".5" width="23" height="12" rx="3.5" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="20" height="9" rx="2" fill="currentColor"/><path d="M25 4.5v4c.8-.3 1.3-1.1 1.3-2s-.5-1.7-1.3-2Z" fill="currentColor" opacity=".5"/></svg>
       </span></div>
       <div class="island"></div>
-      <iframe id="app" title="Airese app"></iframe>
+      <iframe id="app" title="Snoraire app"></iframe>
       <div class="home"></div>
     </div>
   </div>
@@ -134,7 +134,7 @@
   })();
 
   // Demo: jump to a screen. On localhost the phone loads that route; in the shared preview
-  // (no router) the app listens for 'airese:jump'. Either way the nav follows the app.
+  // (no router) the app listens for 'snoraire:jump'. Either way the nav follows the app.
   // To add a screen: one line here (key, label, route). A 'page' item (6th entry) opens full width instead of in the phone.
   (function () {
     var SCREENS = [
@@ -142,8 +142,8 @@
         ['splash', 'Splash', '/', 'App launch. The logo arrives, then falls away into Home (logged in), Log in (logged out), set-up (account made, set-up not finished) or the walkthrough (first run).'],
         ['onboarding', 'Walkthrough', '/onboarding', 'Three pages. Swipe or tap the dashes; Get started on the last page goes to Create account. I already have an account (pinned to the bottom of every page) goes to Log in.'],
         ['register', 'Create account', '/register', 'From Get started. Email, password, Terms. Verify sends a code; Continue (off until verified) creates the account, then the permissions.'],
-        ['email-code', 'Email · your code', '/register?state=mail', 'The phone’s mail app, open on the Airese email. Copy OTP copies the code and goes back to the Verify your email sheet, where Paste code verifies it. Template for developers: public/email-code.html.'],
-        ['login', 'Log in', '/login', 'From I already have an account on the walkthrough, and where the app opens once you’ve logged out. Any email and an 8+ character password works in the demo. Goes straight Home. New to Airese? Create an account goes to Create account.'],
+        ['email-code', 'Email · your code', '/register?state=mail', 'The phone’s mail app, open on the Snoraire email. Copy OTP copies the code and goes back to the Verify your email sheet, where Paste code verifies it. Template for developers: public/email-code.html.'],
+        ['login', 'Log in', '/login', 'From I already have an account on the walkthrough, and where the app opens once you’ve logged out. Any email and an 8+ character password works in the demo. Goes straight Home. New to Snoraire? Create an account goes to Create account.'],
         ['microphone', 'Microphone access', '/permissions/microphone', 'Set-up, after Create account. Asks for the mic, saying why first. Skip or Don’t Allow opens a second-chance sheet.'],
         ['notifications', 'Notifications', '/permissions/notifications', 'Asks for notifications. Same pattern as the microphone screen.'],
         ['details', 'Your details', '/details', 'Name and phone, both required. (i) says why we ask for the phone.'],
@@ -173,7 +173,7 @@
         ['start-failed', 'Didn’t start', '/recording-problem?kind=start', 'On tapping record. Try again (demo: it keeps failing). × back to Home.'],
         ['night-poor', 'Couldn’t hear clearly', '/reports?state=poor', 'Morning after, on Reports. Recorded, but the sound can’t be used. Record tonight goes to Home.'],
         ['night-stopped-phone', 'Stopped in the night', '/reports?state=stopped-phone', 'Morning after, on Reports. See what was saved opens the saved part (under 2 hr: clips only). Other causes: ?state=stopped-app, stopped-space.'],
-        ['recording-paused', 'Paused · app closed', '/recording?state=paused', 'Back in Airese after another app closed it. Carry on recording continues the same night; × stops for the night.'] ] },
+        ['recording-paused', 'Paused · app closed', '/recording?state=paused', 'Back in Snoraire after another app closed it. Carry on recording continues the same night; × stops for the night.'] ] },
       { group: 'Prompts', items: [
         ['update', 'App update', '/update', 'Forced update: no Skip, no swipe back. Update now opens the store.'] ] },
       { group: 'For the team', items: [
@@ -216,22 +216,22 @@
       document.querySelector('.statusbar').style.color = ''; // white bars again, until a light screen asks
       document.querySelector('.home').style.background = '';
       if (frame) frame.src = ROUTES[key] + (ROUTES[key].indexOf('?') > -1 ? '&' : '?') + 'frame=iphone';
-      else window.dispatchEvent(new CustomEvent('airese:jump', { detail: key }));
+      else window.dispatchEvent(new CustomEvent('snoraire:jump', { detail: key }));
     }
     var link = location.hash.slice(1); // opened from a link: that screen
     var ready = !ROUTES[link]; // keep the link's hash until its screen is showing
     mark(current);
     function openLink() { if (ROUTES[link] && link !== 'splash') go(link); ready = true; }
     if (frame) openLink();
-    else window.addEventListener('airese:screen', function once() { window.removeEventListener('airese:screen', once); openLink(); }); // shared preview: once the app listens
+    else window.addEventListener('snoraire:screen', function once() { window.removeEventListener('snoraire:screen', once); openLink(); }); // shared preview: once the app listens
     window.addEventListener('hashchange', function () {
       link = location.hash.slice(1);
       if (ROUTES[link] && link !== current) go(link);
     });
 
-    window.addEventListener('airese:screen', function (e) { if (!PAGES[current]) mark(e.detail); });
+    window.addEventListener('snoraire:screen', function (e) { if (!PAGES[current]) mark(e.detail); });
     // Light screens standing in for other apps (mail, browser) ask for dark bars (src/lib/previewFrame.ts)
-    window.addEventListener('airese:bars', function (e) {
+    window.addEventListener('snoraire:bars', function (e) {
       var dark = e.detail === 'dark';
       document.querySelector('.statusbar').style.color = dark ? '#000' : '';
       document.querySelector('.home').style.background = dark ? '#000' : '';
@@ -264,8 +264,8 @@
     var commentStore = {}, server = !!frame; // the shared preview has no dev server
     var form = document.getElementById('comment-form'), nameField = document.getElementById('comment-name'), textField = document.getElementById('comment-text');
     var status = document.getElementById('comment-status');
-    try { nameField.value = localStorage.getItem('airese:name') || ''; } catch (err) {}
-    function local() { try { return JSON.parse(localStorage.getItem('airese:comments') || '{}'); } catch (err) { return {}; } }
+    try { nameField.value = localStorage.getItem('snoraire:name') || ''; } catch (err) {}
+    function local() { try { return JSON.parse(localStorage.getItem('snoraire:comments') || '{}'); } catch (err) { return {}; } }
     function load() {
       if (!server) { commentStore = local(); showComments(current); return; }
       fetch('/__comments').then(function (r) { return r.json(); }).then(function (data) { commentStore = data; showComments(current); })
@@ -275,14 +275,14 @@
       e.preventDefault();
       var name = nameField.value.trim(), text = textField.value.trim();
       if (!name || !text) return;
-      try { localStorage.setItem('airese:name', name); } catch (err) {}
+      try { localStorage.setItem('snoraire:name', name); } catch (err) {}
       var key = current, button = form.querySelector('button');
       var done = function (data) { commentStore = data; textField.value = ''; button.disabled = false; status.textContent = server ? '' : 'Saved in this browser only.'; showComments(current); };
       button.disabled = true;
       if (!server) {
         var data = local(), when = new Date().toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
         (data[key] = data[key] || []).push({ name: name, text: text, when: when });
-        try { localStorage.setItem('airese:comments', JSON.stringify(data)); } catch (err) {}
+        try { localStorage.setItem('snoraire:comments', JSON.stringify(data)); } catch (err) {}
         return done(data);
       }
       fetch('/__comments', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ screen: key, label: LABELS[key], name: name, text: text }) })

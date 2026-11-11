@@ -52,7 +52,7 @@ export async function notificationsStatus(): Promise<PermissionStatus | null> {
 }
 
 /**
- * Opens Airese's page in the system Settings app. After one "Don't Allow", iOS never shows the
+ * Opens Snoraire's page in the system Settings app. After one "Don't Allow", iOS never shows the
  * prompt again, so this is the only way back.
  */
 export function openAppSettings(): Promise<void> {

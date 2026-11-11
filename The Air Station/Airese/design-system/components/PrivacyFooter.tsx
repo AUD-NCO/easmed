@@ -23,7 +23,7 @@ export function PrivacyFooter({ onMore }: { onMore?: () => void }) {
       </AppText>
       {onMore ? (
         <AppText variant="small" color="accent" onPress={onMore} accessibilityRole="link" style={{ marginTop: space.lg, minHeight: 24 }}>
-          How Airese keeps it private
+          How Snoraire keeps it private
         </AppText>
       ) : null}
     </View>

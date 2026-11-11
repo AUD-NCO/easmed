@@ -6,7 +6,7 @@ import { Icon } from './Icon';
 const SIZE = 32;
 
 /**
- * A small star in Lamp that marks something Airese does that other apps don't (e.g. breathing pauses),
+ * A small star in Lamp that marks something Snoraire does that other apps don't (e.g. breathing pauses),
  * placed in a card's corner. A soft halo swells out of it and fades, then rests (the attention preset):
  * noticed, never shouting. Tap for the short story. Reduce Motion: the star alone, still.
  * 32 pt, with hit slop to a 44 pt target. Always give it a label.

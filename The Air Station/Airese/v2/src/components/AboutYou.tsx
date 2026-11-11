@@ -170,7 +170,7 @@ function GenderSheet({ visible, value, onPick, onClose }: { visible: boolean; va
 
 const THIS_YEAR = new Date().getFullYear();
 const YEAR_MIN = 1920;
-const YEAR_MAX = THIS_YEAR - 13; // Airese is for adults and older teens
+const YEAR_MAX = THIS_YEAR - 13; // Snoraire is for adults and older teens
 const YEAR_START = THIS_YEAR - 40; // where the wheel starts before there's an answer
 
 function AgeSheet({ visible, birthYear, onDone, onClose }: { visible: boolean; birthYear: string; onDone: (y: string) => void; onClose: () => void }) {

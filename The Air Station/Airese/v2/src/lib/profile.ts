@@ -131,7 +131,7 @@ export function placeLabel({ city, region, country }: Pick<Profile, 'city' | 're
 // ---------- Notification preferences ----------
 
 /**
- * The one notification Airese sends: a bedtime reminder to record (Profile → Settings). Needs the
+ * The one notification Snoraire sends: a bedtime reminder to record (Profile → Settings). Needs the
  * system permission on. Engineering: schedule it (expo-notifications); the time is still to be decided.
  */
 export type NotificationPrefs = { bedtime: boolean };

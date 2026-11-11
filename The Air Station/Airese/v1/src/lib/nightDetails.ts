@@ -281,9 +281,9 @@ export function summary(d: NightDetails, tier: 'ordinary' | 'moderate' | 'severe
 
 /** Plain explanations for L2 sheets. Exact definitions to come from Product, Engineering and Clinical. */
 export const EXPLAIN = {
-  breathing: { title: 'Breathing pauses', body: 'Moments when your breathing sounded like it paused or became uneven, counted per hour of sleep. Airese counts them; it doesn’t diagnose anything.' },
+  breathing: { title: 'Breathing pauses', body: 'Moments when your breathing sounded like it paused or became uneven, counted per hour of sleep. Snoraire counts them; it doesn’t diagnose anything.' },
   privacy: { title: 'Private by default', body: 'Your recordings stay on your phone. You choose if and when to share anything.' },
-  snoring: { title: 'Snoring', body: 'The total time Airese heard snoring, and how much of the recording that was.' },
+  snoring: { title: 'Snoring', body: 'The total time Snoraire heard snoring, and how much of the recording that was.' },
   loudness: { title: 'Sound levels', body: 'How loud the snoring was, measured by your phone’s microphone. Phones differ, so compare nights rather than reading the numbers on their own.' },
   sleep: { title: 'Estimated sleep', body: 'Recording time minus the stretches where you sounded awake or restless. An estimate from sound alone.' },
 };

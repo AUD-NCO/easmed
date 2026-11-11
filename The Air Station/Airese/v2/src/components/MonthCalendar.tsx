@@ -20,7 +20,7 @@ const monthIndex = (d: Date) => d.getFullYear() * 12 + d.getMonth();
  * A month of nights, the standard way: month and year on top with ‹ › to step through months, and
  * tap the month name for a month-and-year grid to jump further. Weeks start on Sunday.
  * Each recorded night has a ring for its Sound Score (fuller is louder, through the loudness ramp);
- * a dashed ring where Airese couldn't hear clearly; no ring where nothing was recorded.
+ * a dashed ring where Snoraire couldn't hear clearly; no ring where nothing was recorded.
  * Only recorded nights can be picked; days still to come are dimmed. Months run from the first
  * recording to this month. Today's date is in Breath.
  */

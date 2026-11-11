@@ -10,17 +10,17 @@
 type Bag = Record<string, unknown>;
 
 function bag(): Bag {
-  const g = globalThis as { __aireseSession?: Bag; parent?: { __aireseSession?: Bag } };
+  const g = globalThis as { __snoraireSession?: Bag; parent?: { __snoraireSession?: Bag } };
   try {
     if (g.parent && g.parent !== (globalThis as unknown)) {
-      g.parent.__aireseSession ??= {};
-      return g.parent.__aireseSession;
+      g.parent.__snoraireSession ??= {};
+      return g.parent.__snoraireSession;
     }
   } catch {
     // A different origin: fall back to this page.
   }
-  g.__aireseSession ??= {};
-  return g.__aireseSession;
+  g.__snoraireSession ??= {};
+  return g.__snoraireSession;
 }
 
 export function remember<T>(key: string, value: T) {

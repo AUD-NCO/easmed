@@ -31,7 +31,7 @@ export function CareRequestSheet({ visible, onClose }: { visible: boolean; onClo
 }
 
 /**
- * From a night's report: before the request is sent, a sheet with the Airese logo (who's asking) says the
+ * From a night's report: before the request is sent, a sheet with the Snoraire logo (who's asking) says the
  * night's data will be shared, and asks to go ahead (Request a call back) or not (Not now). Same layout as
  * ExplainSheet, plus the logo. Request sends it, and the same sheet changes to the confirmation.
  * Engineering: on Request, send the triggering night's data (the CRM payload) to the sleep care team.
@@ -59,9 +59,9 @@ export function CareConfirmSheet({ visible, onClose }: { visible: boolean; onClo
         </View>
       ) : (
         <>
-          <Logo width={48} />
+          <Logo width={65} />
           <AppText variant="heading" color="text" accessibilityRole="header" style={{ marginTop: space.lg }}>
-            Thank you for showing your interest to connect with Airese sleep care team
+            Thank you for showing your interest to connect with Snoraire sleep care team
           </AppText>
           <AppText color="textMuted" style={{ marginTop: space.sm }}>
             Once you proceed with the request, your night’s data will be shared with the sleep care team.

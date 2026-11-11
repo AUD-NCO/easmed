@@ -15,7 +15,7 @@ export function UpdateScreen() {
   return (
     <PromptLayout
       art={require('../../assets/prompts/update.png')}
-      title="Update Airese to keep recording."
+      title="Update Snoraire to keep recording."
       body={`This version is out of date. Your recordings and reports stay on your phone. See what's new in ${STORE}.`}
       cta="Update now"
       onCta={openStore}

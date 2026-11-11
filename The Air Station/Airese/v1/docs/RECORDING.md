@@ -25,10 +25,10 @@ A start time the phone silently ignores is worse than none. The analysis finds w
 
 ## Not an alarm
 
-Airese doesn't wake anyone. Building a reliable alarm is a product of its own, and doing it badly would be the worst failure.
+Snoraire doesn't wake anyone. Building a reliable alarm is a product of its own, and doing it badly would be the worst failure.
 
 ## For Engineering
 
 - **Morning reminder for anyone who forgets to stop.** If recording is still running at the user's usual wake time (learned from previous nights), send one notification: "Still recording. Stop now to see your night." If notifications are off, the 8-hour cap still ends the night.
 - **The 8-hour cap is a placeholder.** Confirm it against battery and storage measurements. It could later become a setting in Profile if users ask for one.
-- **Recording must survive the screen being locked.** The Recording screen tells users to keep Airese open and lock their phone.
+- **Recording must survive the screen being locked.** The Recording screen tells users to keep Snoraire open and lock their phone.

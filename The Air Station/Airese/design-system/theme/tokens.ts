@@ -1,5 +1,5 @@
 /**
- * Airese design tokens (kept minimal: add only when a screen needs it).
+ * Snoraire design tokens (kept minimal: add only when a screen needs it).
  * Source: docs/BRAND.md (Voice & Tone and Visual Language decks, Oct 2026).
  *  - Night-appropriate dark UI, with one warm light. Red only for form errors, never for sleep data.
  *  - Montserrat for titles and buttons; Inter for everything you read (body, small, caption, inputs).
@@ -44,7 +44,7 @@ export const colors = {
   error: '#FFA49B', // form-error text: a light tint of Flare (7.5:1 on Deep, 10:1 on Midnight; AAA)
   errorMark: palette.flare, // form-error ring and icon (not text: 4.6:1 on Deep, past the 3:1 for marks)
   urgentAction: '#F4877B', // the one care action on a repeated pattern (Book a call): Flare lightened, then softened (Nov 2026: 15% less chroma, same lightness, was #FF7F72); Midnight label 7.8:1 (AAA), 5.3:1 against the wine card
-  brand: '#2E3A5A', // Airese navy (logo, decks). Role in the dark UI still open: see BRAND.md §5
+  brand: '#2E3A5A', // Snoraire navy (logo, decks). Role in the dark UI still open: see BRAND.md §5
   white: '#FFFFFF', // logo on the splash gradient
   scrim: alpha(palette.night, 0.7), // Night at 70%: dims the screen behind sheets
 

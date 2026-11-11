@@ -2,8 +2,8 @@ import { getCountryCallingCode, type CountryCode } from 'libphonenumber-js';
 
 /**
  * Countries for the phone code picker and "Where you live". Singapore and Malaysia come first:
- * that's where Airese launches. The rest is a short list of nearby and common countries.
- * Engineering: swap for the full ISO list (with localised names) when Airese opens elsewhere.
+ * that's where Snoraire launches. The rest is a short list of nearby and common countries.
+ * Engineering: swap for the full ISO list (with localised names) when Snoraire opens elsewhere.
  */
 export type Country = { code: CountryCode; name: string };
 

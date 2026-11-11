@@ -11,7 +11,7 @@ const KEYS = 9; // level keyframes per loop (first and last match, so the loop i
 
 /**
  * While recording: the stop button inside a ring of bars that rise and fall like a calm sound level,
- * the night counterpart of the record dial. Airese blues only (no red: nothing alarming at night).
+ * the night counterpart of the record dial. Snoraire blues only (no red: nothing alarming at night).
  *
  * Prototype: levels are simulated, drifting slowly over the ambient preset.
  * Engineering: drive each bar from the live input level instead (quiet room = short, even bars).

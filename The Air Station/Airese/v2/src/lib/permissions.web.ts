@@ -7,14 +7,14 @@ import { showSystemAlert } from '@ds/components/SystemAlertHost';
 
 export function requestMicrophone(): Promise<boolean> {
   return showSystemAlert({
-    title: '“Airese” Would Like to Access the Microphone',
-    message: 'Airese listens all night for snoring and breathing. Your recordings stay on your phone unless you choose to share them.',
+    title: '“Snoraire” Would Like to Access the Microphone',
+    message: 'Snoraire listens all night for snoring and breathing. Your recordings stay on your phone unless you choose to share them.',
   });
 }
 
 export function requestNotifications(): Promise<boolean> {
   return showSystemAlert({
-    title: '“Airese” Would Like to Send You Notifications',
+    title: '“Snoraire” Would Like to Send You Notifications',
     message: 'Notifications may include alerts, sounds and icon badges. These can be configured in Settings.',
   });
 }

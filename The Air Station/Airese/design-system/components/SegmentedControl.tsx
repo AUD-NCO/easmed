@@ -11,7 +11,7 @@ const HEIGHT = 44; // iOS uses 32; 44 keeps each segment a full touch target (WC
 const PAD = 2;
 
 /**
- * Segmented control: native shape and behaviour (iOS UISegmentedControl), Airese colours.
+ * Segmented control: native shape and behaviour (iOS UISegmentedControl), Snoraire colours.
  * Deep track; the selected segment is a Breath thumb with a Midnight label, like our buttons
  * (9.4:1). It slides between segments (fast ease-in-out). Others: Mist on Deep (7.6:1).
  * Reads as a radio group for screen readers.

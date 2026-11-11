@@ -18,7 +18,7 @@ export const TAB_BAR_CLEARANCE = 64 + space.lg * 2;
 /**
  * Floating "Liquid Glass" tab bar (iOS 26 style), for the web build and browser preview.
  * On iOS the app uses the system tab bar (NativeTabs), which is Liquid Glass on iOS 26;
- * this mirrors it in Airese colours so the preview reads the same.
+ * this mirrors it in Snoraire colours so the preview reads the same.
  *
  * A frosted, translucent pill floating above the content; the selected tab sits on a
  * Breath capsule with Midnight icon and label, like our buttons (9.4:1). Labels are 12 pt (our minimum).

@@ -235,7 +235,7 @@ export function QuietVerdict({ mood, title, body, action, secondary }: { mood: M
  * says "look here", not how bad it is (a severe night may be down to snoring alone).
  * Arrives with a flip. The ring breathes throughout (ambient). With `shine` (Layout Option 5), once the flip settles
  * a light runs around the card's border twice, then stops (glint). Reduce Motion: it fades in and all of it holds still.
- * Web preview: 'airese:replay' plays the arrival again (the page's tabs, as hidden reports load out of sight).
+ * Web preview: 'snoraire:replay' plays the arrival again (the page's tabs, as hidden reports load out of sight).
  */
 export function HighlightTile({ fraction, name, level, accessibilityLabel, action, infoLabel, onInfo, shine: shines = false }: { fraction: number; name: string; level: string; accessibilityLabel: string; action?: React.ReactNode; infoLabel: string; onInfo: () => void; shine?: boolean }) {
   const reduced = useReducedMotion();
@@ -271,10 +271,10 @@ export function HighlightTile({ fraction, name, level, accessibilityLabel, actio
       shining?.stop();
     };
     if (Platform.OS !== 'web') return stop;
-    window.addEventListener('airese:replay', play);
+    window.addEventListener('snoraire:replay', play);
     return () => {
       stop();
-      window.removeEventListener('airese:replay', play);
+      window.removeEventListener('snoraire:replay', play);
     };
   }, [arrive, breath, shine, shines, reduced]);
   const turn = reduced ? [] : [{ perspective: 800 }, { rotateY: arrive.interpolate({ inputRange: [0, 1], outputRange: ['90deg', '0deg'] }) }];

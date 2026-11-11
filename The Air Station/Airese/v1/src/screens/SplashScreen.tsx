@@ -89,7 +89,7 @@ export function SplashScreen({ onFinish }: { onFinish?: () => void }) {
               transform: [{ translateY: logoIn.interpolate({ inputRange: [0, 1], outputRange: [reduced ? 0 : 10, 0] }) }],
             }}
           >
-            <Logo width={128} color="white" />
+            <Logo width={172} color="white" />
           </Animated.View>
 
           <Animated.View style={{ opacity: subtextIn, marginTop: space.sm }}>

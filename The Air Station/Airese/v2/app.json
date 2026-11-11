@@ -1,18 +1,18 @@
 {
   "expo": {
-    "name": "Airese",
-    "slug": "airese",
-    "scheme": "airese",
+    "name": "Snoraire",
+    "slug": "snoraire",
+    "scheme": "snoraire",
     "version": "0.1.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
     "ios": {
       "supportsTablet": false,
-      "bundleIdentifier": "com.easmed.airese"
+      "bundleIdentifier": "com.easmed.snoraire"
     },
     "android": {
-      "package": "com.easmed.airese",
+      "package": "com.easmed.snoraire",
       "adaptiveIcon": {
         "backgroundColor": "#0B1020",
         "foregroundImage": "./assets/android-icon-foreground.png",
@@ -38,7 +38,7 @@
       [
         "expo-audio",
         {
-          "microphonePermission": "Airese listens all night for snoring and breathing. Your recordings stay on your phone unless you choose to share them."
+          "microphonePermission": "Snoraire listens all night for snoring and breathing. Your recordings stay on your phone unless you choose to share them."
         }
       ]
     ]

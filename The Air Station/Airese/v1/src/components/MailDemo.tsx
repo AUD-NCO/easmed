@@ -8,12 +8,12 @@ import { setFrameBars } from '../lib/previewFrame';
 import { space, useInsets } from '@ds/theme';
 
 /**
- * Browser preview only: stands in for the phone's mail app, open on the Airese code email
+ * Browser preview only: stands in for the phone's mail app, open on the Snoraire code email
  * (public/email-code.html, the template developers use). Laid out like a mail app's message view,
  * titled "Mail", no mail provider's branding. Copy OTP (a link in the email) copies the code and goes
  * straight back to the app, where the person pastes it.
  *
- * It's another app, so it's light, in a mail app's whites and greys, not Airese colours.
+ * It's another app, so it's light, in a mail app's whites and greys, not Snoraire colours.
  */
 const MAIL = { bg: '#FFFFFF', text: '#1F1F1F', muted: '#444746', chip: '#E9EEF6', line: '#C4C7C5' };
 
@@ -24,7 +24,7 @@ export function MailDemo({ onCopied, onBack }: { onCopied: () => void; onBack: (
   // Copy OTP is a link in the email: catch the tap, copy the code and go back to the app.
   // The shared preview (a file) can't reach inside the email; its copy of the email copies and tells us.
   useEffect(() => {
-    const onMessage = (e: MessageEvent) => e.data?.source === 'airese-mail' && e.data.action === 'copied' && onCopied();
+    const onMessage = (e: MessageEvent) => e.data?.source === 'snoraire-mail' && e.data.action === 'copied' && onCopied();
     window.addEventListener('message', onMessage);
     return () => window.removeEventListener('message', onMessage);
   }, [onCopied]);
@@ -50,7 +50,7 @@ export function MailDemo({ onCopied, onBack }: { onCopied: () => void; onBack: (
     <View style={[styles.root, { paddingTop: insets.top }]}>
       <StatusBar style="dark" />
       <View style={styles.bar}>
-        <Pressable onPress={onBack} accessibilityRole="button" accessibilityLabel="Back to Airese" style={styles.icon}>
+        <Pressable onPress={onBack} accessibilityRole="button" accessibilityLabel="Back to Snoraire" style={styles.icon}>
           <Icon name="chevron_left" size={28} color="midnight" />
         </Pressable>
         <AppText variant="heading" style={{ flex: 1, color: MAIL.text }} accessibilityRole="header">
@@ -66,7 +66,7 @@ export function MailDemo({ onCopied, onBack }: { onCopied: () => void; onBack: (
 
       <View style={styles.head}>
         <AppText variant="heading" style={{ color: MAIL.text }}>
-          {DEMO_CODE} is your Airese code{' '}
+          {DEMO_CODE} is your Snoraire code{' '}
         </AppText>
         <View style={styles.inbox}>
           <AppText variant="small" style={{ color: MAIL.muted }}>
@@ -79,7 +79,7 @@ export function MailDemo({ onCopied, onBack }: { onCopied: () => void; onBack: (
         <Image source={require('../../assets/icon.png')} style={styles.avatar} accessibilityIgnoresInvertColors />
         <View style={{ flex: 1 }}>
           <AppText style={{ color: MAIL.text }}>
-            Airese <AppText variant="small" style={{ color: MAIL.muted }}>  now</AppText>
+            Snoraire <AppText variant="small" style={{ color: MAIL.muted }}>  now</AppText>
           </AppText>
           <AppText variant="small" style={{ color: MAIL.muted }}>
             to me
@@ -88,7 +88,7 @@ export function MailDemo({ onCopied, onBack }: { onCopied: () => void; onBack: (
       </View>
 
       <View style={styles.body}>
-        {React.createElement('iframe', { src: 'email-code.html', title: 'Email: your Airese code', onLoad, style: { flex: 1, width: '100%', height: '100%', border: 0 } })}
+        {React.createElement('iframe', { src: 'email-code.html', title: 'Email: your Snoraire code', onLoad, style: { flex: 1, width: '100%', height: '100%', border: 0 } })}
       </View>
     </View>
   );

@@ -122,7 +122,7 @@ const usedIn = (name) =>
 const BLURB = {
   "AppText": "The only text component. Applies a type style and colour; scales to 200%.",
   "Icon": "A Material Symbol by name, size and colour token; a Health Icon where Material has none.",
-  "Logo": "The stacked Airese logo.",
+  "Logo": "The stacked Snoraire logo.",
   "PageTitle": "Large title for a tab's page, the same on every tab, with a control on the right (Home: avatar; Reports: calendar).",
   "PromptLayout": "Full-screen prompt: a 200 pt graphic, then headline, reason, an optional how-to-fix line with a Lamp lightbulb, one button. Skip or × top right. PromptBody is the same content inside a page with its own header.",
   "DetailPage": "Page template: back button (or none on a tab page), large title, subtitle with an optional tag, top-right control, sticky compact title on scroll, optional sticky footer.",
@@ -157,9 +157,9 @@ const BLURB = {
   "SettingRow": "Row with icon, title and detail. Chevron opens a page; an action pill acts in place.",
   "Card": "Deep surface with optional title and (i).",
   "InsightCard": "A plain-language takeaway. Tones: plain, hero (a no-data night), warm (what it means).",
-  "Spotlight": "A small Lamp star in a card's corner for something only Airese does (breathing pauses); a soft halo swells and fades now and then. Tap for the short story.",
+  "Spotlight": "A small Lamp star in a card's corner for something only Snoraire does (breathing pauses); a soft halo swells and fades now and then. Tap for the short story.",
   "VerdictActions": "The verdict's buttons, in the card and the sticky footer: the next step as a pill in the mood's colour, and optionally a round outlined icon button beside it (Unusual night: remedies).",
-  "CareConfirmSheet": "Before a callback from a night's report: the Airese logo, that the night's data will be shared, then Request a call back or Not now.",
+  "CareConfirmSheet": "Before a callback from a night's report: the Snoraire logo, that the night's data will be shared, then Request a call back or Not now.",
   "CareRequestSheet": "“Talk to our sleep care team”: one tap registers the request; this sheet thanks them and says when to expect a call.",
   "RemediesSheet": "Remedies to try: a full-height sheet of the Morning check-in remedies by group, each with one plain line.",
   "VerdictCard": "The night's verdict: headline, a sentence, one button by mood, and the week as a graph behind the words within a 7:1 contrast budget, drawn on load by a shine.",
@@ -257,7 +257,7 @@ const STORE = [
   ['2-home.png', 'Home: tap to start recording'],
   ['3-report.png', 'A night’s report, with the Morning check-in'],
   ['4-calendar.png', 'The calendar of nights'],
-  ['5-brand.png', 'Brand: Airese and The Air Station'],
+  ['5-brand.png', 'Brand: Snoraire and The Air Station'],
 ];
 mkdirSync(join(out, 'store'), { recursive: true });
 for (const [file] of STORE) copyFileSync(join(root, 'design-system/store', file), join(out, 'store', file));
@@ -270,9 +270,9 @@ const tile = (file, w, h, pad) => {
   const inner = svg.replace(/^[\s\S]*?<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '');
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${Number(vw) + pad * 2} ${Number(vh) + pad * 2}"><rect width="100%" height="100%" rx="${pad / 2}" fill="#0B1020"/><g transform="translate(${pad} ${pad})">${inner}</g></svg>`;
 };
-writeFileSync(join(root, 'design-system/img/logo-stacked.svg'), tile('airese-logo.svg', 160, 160, 24));
-const hv = read(`${APP}/assets/brand/airese-logo-hori.svg`).match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/);
-writeFileSync(join(root, 'design-system/img/logo-horizontal.svg'), tile('airese-logo-hori.svg', 260, Math.round((260 * (Number(hv[2]) + 48)) / (Number(hv[1]) + 48)), 24));
+writeFileSync(join(root, 'design-system/img/logo-stacked.svg'), tile('snoraire-logo.svg', 160, 160, 24));
+const hv = read(`${APP}/assets/brand/snoraire-logo-hori.svg`).match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/);
+writeFileSync(join(root, 'design-system/img/logo-horizontal.svg'), tile('snoraire-logo-hori.svg', 260, Math.round((260 * (Number(hv[2]) + 48)) / (Number(hv[1]) + 48)), 24));
 
 // Swatches for design-system/README.md, written from the tokens on every run (so they can't drift).
 mkdirSync(join(root, 'design-system/swatches'), { recursive: true });
@@ -323,8 +323,8 @@ const html = `<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Airese Design System</title>
-<meta name="description" content="Tokens, type, motion, icons, brand assets and React Native components used to build Airese.">
+<title>Snoraire Design System</title>
+<meta name="description" content="Tokens, type, motion, icons, brand assets and React Native components used to build Snoraire.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -434,8 +434,8 @@ const html = `<!doctype html>
 <body>
 <header class="top">
   <div class="wrap">
-    <div class="brand">${logo('airese-logo.svg')}<div><div class="muted" style="font-size:14px">Airese by Easmed · powered by The Air Station</div><h1>Design system</h1></div></div>
-    <p class="lead">Colour, type, spacing, motion, icons, brand assets and React Native components used in the Airese app. Generated from the code.</p>
+    <div class="brand">${logo('snoraire-logo.svg')}<div><div class="muted" style="font-size:14px">Snoraire by Easmed · powered by The Air Station</div><h1>Design system</h1></div></div>
+    <p class="lead">Colour, type, spacing, motion, icons, brand assets and React Native components used in the Snoraire app. Generated from the code.</p>
     <div class="links">
       <a href="../v2/">Open the prototype</a>
       <a href="${REPO}/design-system/docs/BRAND.md">Brand brief</a>
@@ -548,17 +548,17 @@ const html = `<!doctype html>
   <h2>Brand assets</h2>
   <h3>Logo</h3>
   <div class="logos">
-    <div class="logo-tile" style="background:var(--midnight);border:1px solid var(--line);color:var(--moon)"><div style="width:110px">${logo('airese-logo.svg')}</div></div>
-    <div class="logo-tile" style="background:linear-gradient(180deg,#0B1020,#1C3470 50%,#225ED8);color:#fff"><div style="width:110px">${logo('airese-logo.svg')}</div></div>
-    <div class="logo-tile" style="background:var(--midnight);border:1px solid var(--line);color:var(--mist)"><div style="width:240px">${logo('airese-logo-hori.svg')}</div></div>
+    <div class="logo-tile" style="background:var(--midnight);border:1px solid var(--line);color:var(--moon)"><div style="width:110px">${logo('snoraire-logo.svg')}</div></div>
+    <div class="logo-tile" style="background:linear-gradient(180deg,#0B1020,#1C3470 50%,#225ED8);color:#fff"><div style="width:110px">${logo('snoraire-logo.svg')}</div></div>
+    <div class="logo-tile" style="background:var(--midnight);border:1px solid var(--line);color:var(--mist)"><div style="width:240px">${logo('snoraire-logo-hori.svg')}</div></div>
   </div>
-  <p class="muted" style="margin-top:12px">Moon on dark, white on the splash gradient, Mist in footers. Horizontal logo not used yet. Files: <a href="${REPO}/v2/assets/brand/airese-logo.svg">airese-logo.svg</a>, <a href="${REPO}/v2/assets/brand/airese-logo-hori.svg">airese-logo-hori.svg</a>.</p>
+  <p class="muted" style="margin-top:12px">Moon on dark, white on the splash gradient, Mist in footers. Horizontal logo not used yet. Files: <a href="${REPO}/v2/assets/brand/snoraire-logo.svg">snoraire-logo.svg</a>, <a href="${REPO}/v2/assets/brand/snoraire-logo-hori.svg">snoraire-logo-hori.svg</a>.</p>
   <h3>App icon and splash</h3>
-  <p class="muted">The Airese mark in white on the splash gradient (Midnight to blue), 56% of the icon’s width. The icon’s mark has slightly thicker bars than the logo, so they stay visible at 29 pt. Native splash: plain Midnight, handing over to the animated splash screen. Play Store listing: <a href="${REPO}/v2/assets/store/play-store-512.png">play-store-512.png</a>.</p>
+  <p class="muted">The Snoraire mark in white on the splash gradient (Midnight to blue), 56% of the icon’s width. The icon’s mark has slightly thicker bars than the logo, so they stay visible at 29 pt. Native splash: plain Midnight, handing over to the animated splash screen. Play Store listing: <a href="${REPO}/v2/assets/store/play-store-512.png">play-store-512.png</a>.</p>
   <div class="appicons">
     <div class="group"><b>iOS · one icon</b>
       <div class="row">
-        <figure><img class="ai ios" src="img/icon.png" alt="Airese app icon on iOS"><figcaption>icon.png, 1024, no transparency. iOS rounds the corners.</figcaption></figure>
+        <figure><img class="ai ios" src="img/icon.png" alt="Snoraire app icon on iOS"><figcaption>icon.png, 1024, no transparency. iOS rounds the corners.</figcaption></figure>
       </div>
     </div>
     <div class="group"><b>Android · one adaptive icon, cut to the launcher’s shape</b>
@@ -585,7 +585,7 @@ const html = `<!doctype html>
     <figure><img src="img/start.png" alt="" loading="lazy"><figcaption>Couldn’t start recording</figcaption></figure>
     <figure><img src="img/faint.png" alt="" loading="lazy"><figcaption>Couldn’t hear clearly</figcaption></figure>
     <figure><img src="img/stopped.png" alt="" loading="lazy"><figcaption>Stopped in the night</figcaption></figure>
-    <figure><img src="img/app-closed.png" alt="" loading="lazy"><figcaption>Paused: another app closed Airese</figcaption></figure>
+    <figure><img src="img/app-closed.png" alt="" loading="lazy"><figcaption>Paused: another app closed Snoraire</figcaption></figure>
   </div>
   <h3>Fonts</h3>
   <p>Montserrat via <code>@expo-google-fonts/montserrat</code> and Inter via <code>@expo-google-fonts/inter</code>, 400 and 600 of each.</p>
@@ -651,7 +651,7 @@ ${STORE.map(([file, caption]) => `    <figure><img src="store/${file}" alt="App 
 </div>
 
 <footer>
-  ${logo('airese-logo.svg')}
+  ${logo('snoraire-logo.svg')}
   Powered by The Air Station<br>
   <span style="font-size:12px">Generated from the source on ${new Date().toISOString().slice(0, 10)}</span>
 </footer>

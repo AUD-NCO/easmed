@@ -5,7 +5,7 @@ import { AppText } from './AppText';
 import { Icon } from './Icon';
 
 /**
- * Native-style grouped form (the iOS Settings / Contacts pattern), in Airese colours.
+ * Native-style grouped form (the iOS Settings / Contacts pattern), in Snoraire colours.
  *
  *   <FormGroup title="Name">
  *     <FormInput placeholder="First name" />

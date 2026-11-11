@@ -20,7 +20,7 @@ const CONFIRM: Record<Confirm, { title: string; body: string; action: string }> 
   },
   erase: {
     title: 'Erase everything?',
-    body: 'Your details, recordings, Night Notes and settings are removed from this phone, and Airese starts again from the beginning. This can’t be undone.',
+    body: 'Your details, recordings, Night Notes and settings are removed from this phone, and Snoraire starts again from the beginning. This can’t be undone.',
     action: 'Erase everything',
   },
 };
@@ -28,8 +28,8 @@ const CONFIRM: Record<Confirm, { title: string; body: string; action: string }> 
 // PLACEHOLDERS: Legal and Product to supply the privacy policy and terms (link out once published).
 const ABOUT: Record<About, { title: string; body: string }> = {
   how: {
-    title: 'How Airese works',
-    body: 'Airese listens through your phone’s microphone while you sleep. It picks out snoring, pauses in breathing, coughs and movement, keeps short clips you can play back, and shows how each night compares with your usual. It all happens on your phone.',
+    title: 'How Snoraire works',
+    body: 'Snoraire listens through your phone’s microphone while you sleep. It picks out snoring, pauses in breathing, coughs and movement, keeps short clips you can play back, and shows how each night compares with your usual. It all happens on your phone.',
   },
   privacy: { title: 'Privacy policy', body: `${EXPLAIN.privacy.body} The full privacy policy will be linked here.` },
   terms: { title: 'Terms of use', body: 'The terms of use will be linked here.' },
@@ -42,9 +42,9 @@ const ABOUT: Record<About, { title: string; body: string }> = {
  *   you          initials (no photo), name, email · Edit details ›
  *   sleep care   Talk to a sleep care team (call) · Our centres ›   (same words as Recording Details)
  *   settings     Bedtime reminder (a switch; "Turn on" while notifications are off) · Microphone ("Turn on" while it's off)
- *   about        How Airese works · Privacy policy · Terms of use
+ *   about        How Snoraire works · Privacy policy · Terms of use
  *   your data    Delete all recordings · Erase everything and start again (each confirms; a toast after)
- *   brand        the Airese logo, "Powered by The Air Station", where your data lives, the version: quiet, at the end
+ *   brand        the Snoraire logo, "Powered by The Air Station", where your data lives, the version: quiet, at the end
  *
  * No sign-in or sign-out yet (so no "account" to delete: erase is what's on the phone).
  */
@@ -132,14 +132,14 @@ export function ProfileScreen({
             <SettingRow
               icon="mic"
               title="Microphone"
-              detail={micOn ? 'On · needed to record your night' : 'Off · Airese can’t record without it'}
+              detail={micOn ? 'On · needed to record your night' : 'Off · Snoraire can’t record without it'}
               action={micOn ? undefined : { label: 'Turn on', onPress: () => setMicSheet(true) }}
             />
           </FormGroup>
 
           {/* About */}
           <FormGroup title="About">
-            <SettingRow icon="info" title="How Airese works" chevron onPress={() => setAbout('how')} />
+            <SettingRow icon="info" title="How Snoraire works" chevron onPress={() => setAbout('how')} />
             <FormDivider />
             <SettingRow icon="lock" title="Privacy policy" chevron onPress={() => setAbout('privacy')} />
             <FormDivider />
@@ -160,13 +160,13 @@ export function ProfileScreen({
           </FormGroup>
 
           {/* Brand: quiet, at the end */}
-          <View style={styles.brand} accessible accessibilityLabel={`Airese, powered by The Air Station. Everything Airese keeps is on this phone. Version ${version}`}>
-            <Logo width={52} color="mist" />
+          <View style={styles.brand} accessible accessibilityLabel={`Snoraire, powered by The Air Station. Everything Snoraire keeps is on this phone. Version ${version}`}>
+            <Logo width={70} color="mist" />
             <AppText variant="small" color="textMuted" style={{ marginTop: space.lg }}>
               Powered by The Air Station
             </AppText>
             <AppText variant="small" color="textMuted" style={{ marginTop: space.xs, textAlign: 'center' }}>
-              Everything Airese keeps is on this phone.
+              Everything Snoraire keeps is on this phone.
             </AppText>
             {version ? (
               <AppText variant="caption" color="textMuted" style={{ marginTop: space.xs }}>

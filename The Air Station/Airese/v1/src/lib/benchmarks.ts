@@ -101,7 +101,7 @@ export function benchmarks(d: NightDetails): Benchmark[] {
       higherIsBetter: false,
       usual: d.baseline ? Math.round((d.baseline.snoringMinutes / d.night.minutes) * 100) : undefined,
       guide: 'Under 10% of the night is light',
-      explain: 'How much of the recording Airese heard snoring.',
+      explain: 'How much of the recording Snoraire heard snoring.',
     },
     {
       key: 'breathing',

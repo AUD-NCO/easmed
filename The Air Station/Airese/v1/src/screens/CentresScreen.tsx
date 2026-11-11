@@ -28,8 +28,8 @@ export function CentresScreen({ onBack }: { onBack: () => void }) {
             <Action icon={CARE_CTA.icon} label={CARE_CTA.label} onPress={() => setCareSheet(true)} style={{ marginTop: space.lg, alignSelf: 'flex-start' }} />
           </View>
 
-          <View style={styles.brand} accessible accessibilityLabel="Airese, powered by The Air Station">
-            <Logo width={44} color="mist" />
+          <View style={styles.brand} accessible accessibilityLabel="Snoraire, powered by The Air Station">
+            <Logo width={59} color="mist" />
             <AppText variant="small" color="textMuted" style={{ marginTop: space.md }}>
               Powered by The Air Station
             </AppText>

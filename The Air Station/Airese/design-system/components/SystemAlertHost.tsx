@@ -7,7 +7,7 @@ import { Platform, Pressable, StyleSheet, Text, View } from 'react-native';
  * the real system prompt appears instead.
  *
  * It imitates the operating system's UI on purpose, so it uses iOS's own styling
- * (system font, iOS dark-mode alert colours) rather than Airese tokens.
+ * (system font, iOS dark-mode alert colours) rather than Snoraire tokens.
  */
 type Alert = { title: string; message: string; resolve: (allowed: boolean) => void };
 

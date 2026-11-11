@@ -29,7 +29,7 @@ const EVENT_LABEL: Record<Event['kind'], string> = {
 
 /**
  * Snoring through the night: the sound level, every 20 seconds, as one filled shape. Faint guide
- * lines at 40, 60 and 80 dB, unlabelled. Built to match Engineering's interactive chart, in the Airese palette:
+ * lines at 40, 60 and 80 dB, unlabelled. Built to match Engineering's interactive chart, in the Snoraire palette:
  *   fill       the `loudness` ramp, cyan → yellow → orange → red, pinned to decibels (see LEVELS)
  *   lane       events above the plot, each its own shape: breathing pause (Iris pill), cough (Moon
  *              diamond), movement (Mist ring), so colour is never the only cue

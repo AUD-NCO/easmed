@@ -81,11 +81,11 @@ function PreviewApp() {
       }
       setRun((n) => n + 1);
     };
-    window.addEventListener('airese:jump', onJump);
-    return () => window.removeEventListener('airese:jump', onJump);
+    window.addEventListener('snoraire:jump', onJump);
+    return () => window.removeEventListener('snoraire:jump', onJump);
   }, []);
   useEffect(() => {
-    window.dispatchEvent(new CustomEvent('airese:screen', { detail: step === 'home' ? tab : step }));
+    window.dispatchEvent(new CustomEvent('snoraire:screen', { detail: step === 'home' ? tab : step }));
   }, [step, tab]);
 
   return (

@@ -24,17 +24,17 @@ type Slide = {
 const SLIDES: Slide[] = [
   {
     title: 'Record your sleep with just your phone.',
-    info: 'Put your phone by the bed and tap record. Airese listens for snoring and breathing, and keeps short moments you can play back in the morning.',
+    info: 'Put your phone by the bed and tap record. Snoraire listens for snoring and breathing, and keeps short moments you can play back in the morning.',
     illustration: { source: require('../../assets/onboarding/1-hear.jpg'), px: 1254, cx: 622, cy: 598, d: 1117 },
   },
   {
     title: 'Private. Recordings stay on your phone.',
-    info: 'Airese works out your night on your phone. Nothing leaves it unless you choose to share a report.',
+    info: 'Snoraire works out your night on your phone. Nothing leaves it unless you choose to share a report.',
     illustration: { source: require('../../assets/onboarding/2-private.jpg'), px: 1254, cx: 624, cy: 607, d: 1139 },
   },
   {
     title: 'Know when it’s worth getting checked.',
-    info: 'One night is hard to read on its own. Airese only suggests talking to a doctor when the same thing shows up night after night.',
+    info: 'One night is hard to read on its own. Snoraire only suggests talking to a doctor when the same thing shows up night after night.',
     illustration: { source: require('../../assets/onboarding/3-pattern.jpg'), px: 1254, cx: 633, cy: 592, d: 1100 },
     showContinue: true,
   },

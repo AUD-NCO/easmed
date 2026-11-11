@@ -1,6 +1,6 @@
-# Airese design system
+# Snoraire design system
 
-Everything used to build the Airese app: tokens, type, motion, icons, brand assets and every React Native component, with where each one is used.
+Everything used to build the Snoraire app: tokens, type, motion, icons, brand assets and every React Native component, with where each one is used.
 
 **Everything here is built in React Native** (Expo SDK 57, TypeScript). There is no separate Figma library or web component kit: the code is the source of truth. Voice, tone and visual rules are in [docs/BRAND.md](docs/BRAND.md).
 
@@ -79,7 +79,7 @@ The swatch images on this page are written from `tokens.ts` every time the desig
 | ![](swatches/error-mark.svg) | Error mark | `colors.errorMark` | Flare: the field ring and icon, never text |
 | ![](swatches/urgent-action.svg) | Urgent action | `colors.urgentAction` | Coral `#F4877B`, Flare lightened: **only** Book a call on a repeated pattern. Midnight label 7.8:1; 5.3:1 against the wine card |
 | ![](swatches/tint-accent.svg) | Breath wash | `colors.tintAccent` | Breath at 16%: profile tile badges, the selected gender tile, the missed-nights note, the Last night tag |
-| ![](swatches/brand.svg) | Airese navy | `colors.brand` | `#2E3A5A`: logo, decks |
+| ![](swatches/brand.svg) | Snoraire navy | `colors.brand` | `#2E3A5A`: logo, decks |
 | ![](swatches/white.svg) | White | `colors.white` | `#FFFFFF`: logo on the splash, switch thumbs |
 
 ### Data colours
@@ -263,8 +263,8 @@ The UI is flat: depth comes from colour (Midnight → Deep), not shadows.
 
 | Stacked (mark above wordmark) | Horizontal |
 | --- | --- |
-| <img src="img/logo-stacked.svg" width="120" alt="Airese logo, stacked"> | <img src="img/logo-horizontal.svg" width="240" alt="Airese logo, horizontal"> |
-| [`airese-logo.svg`](../v2/assets/brand/airese-logo.svg) · in code: `<Logo width color />` | [`airese-logo-hori.svg`](../v2/assets/brand/airese-logo-hori.svg) · not yet used in the app |
+| <img src="img/logo-stacked.svg" width="120" alt="Snoraire logo, stacked"> | <img src="img/logo-horizontal.svg" width="240" alt="Snoraire logo, horizontal"> |
+| [`snoraire-logo.svg`](../v2/assets/brand/snoraire-logo.svg) · in code: `<Logo width color />` | [`snoraire-logo-hori.svg`](../v2/assets/brand/snoraire-logo-hori.svg) · not yet used in the app |
 
 - **On the splash:** white on the gradient, with "Powered by The Air Station".
 - **In footers (Profile, Our centres):** Mist, 44 to 52 pt wide, with "Powered by The Air Station".
@@ -316,7 +316,7 @@ All in [`src/components/`](components/), imported from `'../components'`. Groupe
 | --- | --- | --- | --- |
 | [`AppText`](components/AppText.tsx) | The only text component. Applies a type variant and a colour token; scales to 200%. | `variant`, `color` | Everywhere |
 | [`Icon`](components/Icon.tsx) | A Material Symbol as SVG (a Health Icon where Material has none). | `name`, `size`, `color` | Everywhere |
-| [`Logo`](components/Logo.tsx) | The stacked Airese logo as SVG. | `width`, `color` | Splash, Profile, Our centres |
+| [`Logo`](components/Logo.tsx) | The stacked Snoraire logo as SVG. | `width`, `color` | Splash, Profile, Our centres |
 
 ### Page structure and templates
 
@@ -396,7 +396,7 @@ All in [`src/components/`](components/), imported from `'../components'`. Groupe
 
 | Component | What it is | Key props | Used in |
 | --- | --- | --- | --- |
-| [`MonthCalendar`](../v2/src/components/MonthCalendar.tsx) | A month of nights, weeks from Sunday. Each recorded night has a Sound Score ring (dashed if Airese couldn't hear clearly; none if nothing was recorded). ‹ › for months; tap the title for a month-and-year grid. Only recorded nights can be picked. v1: a small Moon dot by the ring where the night's Sleep Diary was filled in. | `nights`, `selected`, `onPick`, `first`, `diary` | Reports (in a `TopSheet`) |
+| [`MonthCalendar`](../v2/src/components/MonthCalendar.tsx) | A month of nights, weeks from Sunday. Each recorded night has a Sound Score ring (dashed if Snoraire couldn't hear clearly; none if nothing was recorded). ‹ › for months; tap the title for a month-and-year grid. Only recorded nights can be picked. v1: a small Moon dot by the ring where the night's Sleep Diary was filled in. | `nights`, `selected`, `onPick`, `first`, `diary` | Reports (in a `TopSheet`) |
 
 ### Data visualisation
 
@@ -508,8 +508,8 @@ Design-relevant packages (all Expo SDK 57 compatible):
 
 Things to tidy or decide before handover:
 
-- **App icon:** the Airese mark is in place (section 6). Check it on a release build; iOS dark and tinted variants aren't made yet.
-- **Unused:** `Screen` and the horizontal logo (`airese-logo-hori.svg`). Keep them or remove them.
+- **App icon:** the Snoraire mark is in place (section 6). Check it on a release build; iOS dark and tinted variants aren't made yet.
+- **Unused:** `Screen` and the horizontal logo (`snoraire-logo-hori.svg`). Keep them or remove them.
 - **Overlaps:** `NightTimeline` and `SnoringChart` both draw the night. The timeline now only appears in the All clips sheet.
 - **Lint:** the React Compiler rules (`react-hooks/refs`, `set-state-in-effect`) flag the `Animated.Value` refs used across the animation code. It's a known pattern, not a bug; moving animations to Reanimated would clear it.
 - **Brand navy:** its role in the dark UI is still open (BRAND.md).
