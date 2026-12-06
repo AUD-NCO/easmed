@@ -251,17 +251,6 @@ const IMAGES = [
 ];
 for (const img of IMAGES) copyFileSync(join(root, APP, 'assets', img), join(out, 'img', basename(img)));
 
-// App Store screenshots (design-system/store/), offered for download on the page
-const STORE = [
-  ['1-recording.png', 'Recording, with the Bedtime check-in'],
-  ['2-home.png', 'Home: tap to start recording'],
-  ['3-report.png', 'A night’s report, with the Morning check-in'],
-  ['4-calendar.png', 'The calendar of nights'],
-  ['5-brand.png', 'Brand: Snoraire and The Air Station'],
-];
-mkdirSync(join(out, 'store'), { recursive: true });
-for (const [file] of STORE) copyFileSync(join(root, 'design-system/store', file), join(out, 'store', file));
-
 // Logos on a Midnight tile for the README (white logos vanish on GitHub's light theme).
 mkdirSync(join(root, 'design-system/img'), { recursive: true });
 const tile = (file, w, h, pad) => {
@@ -589,14 +578,6 @@ const html = `<!doctype html>
   </div>
   <h3>Fonts</h3>
   <p>Montserrat via <code>@expo-google-fonts/montserrat</code> and Inter via <code>@expo-google-fonts/inter</code>, 400 and 600 of each.</p>
-</section>
-
-<section id="store">
-  <h2>App Store screenshots</h2>
-  <p class="muted">1320 × 2868 PNG, the 6.9" iPhone size the App Store asks for (it scales them for smaller iPhones). Headlines and supporting text are still placeholders. Files: <code>design-system/store/</code>.</p>
-  <div class="images">
-${STORE.map(([file, caption]) => `    <figure><img src="store/${file}" alt="App Store screenshot: ${esc(caption)}" loading="lazy"><figcaption>${esc(caption)} · <a href="store/${file}" download>Download</a></figcaption></figure>`).join('\n')}
-  </div>
 </section>
 
 <section id="components">
