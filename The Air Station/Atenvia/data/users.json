@@ -1,0 +1,5 @@
+[
+  { "id": "u1", "name": "Dr. Alicia Tan", "role": "Doctor", "email": "alicia.tan@novenaheart.sg", "clinicIds": ["c1", "c2"] },
+  { "id": "u2", "name": "Nurse Joanne Lim", "role": "Nurse", "email": "joanne.lim@novenaheart.sg", "clinicIds": ["c1"] },
+  { "id": "u3", "name": "Kevin Ho", "role": "Sleep technologist", "email": "kevin.ho@orchardent.sg", "clinicIds": ["c2"] }
+]

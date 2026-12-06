@@ -1,0 +1,4621 @@
+[
+  {
+    "id": "10231",
+    "name": "Tan Wei Ming",
+    "sex": "M",
+    "age": 54,
+    "dob": "1972-01-10",
+    "phone": "+65 9339 3004",
+    "email": "tan.10231@example.com",
+    "clinicId": "c1",
+    "referringDoctor": "Dr. Alicia Tan",
+    "referredOn": "2026-03-22",
+    "status": "non_compliant",
+    "trialDay": null,
+    "device": {
+      "brand": "ResMed",
+      "model": "AirSense 11 AutoSet",
+      "cloud": "AirView",
+      "serial": "2321102310"
+    },
+    "mask": {
+      "type": "Full face",
+      "model": "JOYCEone",
+      "size": "S"
+    },
+    "diagnosis": {
+      "studyType": "Home sleep test",
+      "vendor": "Itamar WatchPAT",
+      "date": "2026-04-03",
+      "ahi": 20,
+      "odi": 17.4,
+      "lowestSpo2": 84,
+      "totalSleepHrs": 6.9,
+      "severity": "Moderate"
+    },
+    "therapy": {
+      "periodDays": 30,
+      "daysUsed": 30,
+      "daysOver4h": 7,
+      "compliancePct": 23,
+      "avgUsageHrs": 2.6,
+      "avgAhi": 6.9,
+      "leak95": 26.3,
+      "pressure95": 12.4,
+      "pressureRange": "5–15 cmH2O",
+      "lastNight": {
+        "date": "2026-12-04",
+        "hours": 2.3,
+        "ahi": 2.7,
+        "leak": 29.2
+      }
+    },
+    "nights": [
+      {
+        "date": "2026-11-05",
+        "hours": 1.9,
+        "ahi": 7.8,
+        "leak": 18.1
+      },
+      {
+        "date": "2026-11-06",
+        "hours": 4.9,
+        "ahi": 8.4,
+        "leak": 10.3
+      },
+      {
+        "date": "2026-11-07",
+        "hours": 1.8,
+        "ahi": 7.3,
+        "leak": 5.4
+      },
+      {
+        "date": "2026-11-08",
+        "hours": 4.4,
+        "ahi": 9.3,
+        "leak": 25
+      },
+      {
+        "date": "2026-11-09",
+        "hours": 1.3,
+        "ahi": 9.3,
+        "leak": 21.9
+      },
+      {
+        "date": "2026-11-10",
+        "hours": 4.7,
+        "ahi": 9.2,
+        "leak": 27.6
+      },
+      {
+        "date": "2026-11-11",
+        "hours": 0.8,
+        "ahi": 8.5,
+        "leak": 12.6
+      },
+      {
+        "date": "2026-11-12",
+        "hours": 0.7,
+        "ahi": 4.9,
+        "leak": 11.7
+      },
+      {
+        "date": "2026-11-13",
+        "hours": 4.7,
+        "ahi": 7.6,
+        "leak": 26.8
+      },
+      {
+        "date": "2026-11-14",
+        "hours": 0.7,
+        "ahi": 6,
+        "leak": 17.2
+      },
+      {
+        "date": "2026-11-15",
+        "hours": 0.5,
+        "ahi": 9.2,
+        "leak": 5.4
+      },
+      {
+        "date": "2026-11-16",
+        "hours": 0.9,
+        "ahi": 7,
+        "leak": 28
+      },
+      {
+        "date": "2026-11-17",
+        "hours": 3.5,
+        "ahi": 4.7,
+        "leak": 11.4
+      },
+      {
+        "date": "2026-11-18",
+        "hours": 1.1,
+        "ahi": 4,
+        "leak": 17.8
+      },
+      {
+        "date": "2026-11-19",
+        "hours": 3.7,
+        "ahi": 9.2,
+        "leak": 15.9
+      },
+      {
+        "date": "2026-11-20",
+        "hours": 4.9,
+        "ahi": 6.7,
+        "leak": 17.4
+      },
+      {
+        "date": "2026-11-21",
+        "hours": 5.1,
+        "ahi": 9.5,
+        "leak": 14.3
+      },
+      {
+        "date": "2026-11-22",
+        "hours": 3.8,
+        "ahi": 6.3,
+        "leak": 13.1
+      },
+      {
+        "date": "2026-11-23",
+        "hours": 1,
+        "ahi": 8.2,
+        "leak": 26.8
+      },
+      {
+        "date": "2026-11-24",
+        "hours": 2,
+        "ahi": 1.7,
+        "leak": 14.6
+      },
+      {
+        "date": "2026-11-25",
+        "hours": 0.2,
+        "ahi": 10,
+        "leak": 9.7
+      },
+      {
+        "date": "2026-11-26",
+        "hours": 3.4,
+        "ahi": 5.1,
+        "leak": 19.4
+      },
+      {
+        "date": "2026-11-27",
+        "hours": 2.3,
+        "ahi": 9,
+        "leak": 27.2
+      },
+      {
+        "date": "2026-11-28",
+        "hours": 5.7,
+        "ahi": 7.9,
+        "leak": 11.2
+      },
+      {
+        "date": "2026-11-29",
+        "hours": 0.6,
+        "ahi": 1.7,
+        "leak": 4
+      },
+      {
+        "date": "2026-11-30",
+        "hours": 3.7,
+        "ahi": 7.7,
+        "leak": 16.7
+      },
+      {
+        "date": "2026-12-01",
+        "hours": 3.7,
+        "ahi": 8.9,
+        "leak": 10.1
+      },
+      {
+        "date": "2026-12-02",
+        "hours": 2.2,
+        "ahi": 2.1,
+        "leak": 16.7
+      },
+      {
+        "date": "2026-12-03",
+        "hours": 2.3,
+        "ahi": 6.7,
+        "leak": 28
+      },
+      {
+        "date": "2026-12-04",
+        "hours": 2.3,
+        "ahi": 2.7,
+        "leak": 29.2
+      }
+    ],
+    "lastSync": "2026-12-05T10:00:00.000Z",
+    "journey": [
+      {
+        "stage": "Referred to The Air Station",
+        "date": "2026-03-22",
+        "done": true
+      },
+      {
+        "stage": "Home sleep test (Itamar WatchPAT)",
+        "date": "2026-04-03",
+        "done": true
+      },
+      {
+        "stage": "Mask fitting",
+        "date": "2026-04-09",
+        "done": true
+      },
+      {
+        "stage": "CPAP trial started",
+        "date": "2026-04-09",
+        "done": true
+      },
+      {
+        "stage": "Day 3 check-in",
+        "date": "2026-04-12",
+        "done": true
+      },
+      {
+        "stage": "Day 10 check-in",
+        "date": "2026-04-19",
+        "done": true
+      },
+      {
+        "stage": "Day 17 check-in",
+        "date": "2026-04-26",
+        "done": true
+      },
+      {
+        "stage": "Trial review",
+        "date": "2026-05-09",
+        "done": true
+      },
+      {
+        "stage": "On long-term therapy",
+        "date": null,
+        "done": false
+      }
+    ],
+    "followUp": {
+      "cause": "High mask leak, air blowing into the eyes",
+      "action": "Refit booked to try a smaller cushion size",
+      "updatedAt": "2026-12-02T16:00:00.000Z",
+      "by": "Rachel Koh"
+    },
+    "notes": [
+      {
+        "id": "10231-n1",
+        "author": "Rachel Koh",
+        "org": "The Air Station",
+        "role": "Clinical support",
+        "date": "2026-04-19T19:00:00.000Z",
+        "body": "Day 10 call done. Patient reports dry mouth in the mornings. Advised to turn humidity up by one step. Will review again on day 17."
+      },
+      {
+        "id": "10231-n2",
+        "author": "Rachel Koh",
+        "org": "The Air Station",
+        "role": "Clinical support",
+        "date": "2026-12-02T16:00:00.000Z",
+        "body": "High mask leak on most nights and air blowing into the eyes. Booked a refit to try a smaller cushion size. Usage below 4 hours on most nights so far."
+      }
+    ],
+    "reports": [
+      {
+        "id": "10231-r1",
+        "kind": "Sleep study",
+        "title": "Home sleep test report",
+        "source": "Itamar WatchPAT",
+        "date": "2026-04-03",
+        "format": "PDF"
+      },
+      {
+        "id": "10231-r2",
+        "kind": "CPAP",
+        "title": "30-day compliance report",
+        "source": "AirView",
+        "date": "2026-12-04",
+        "format": "PDF"
+      }
+    ]
+  },
+  {
+    "id": "10238",
+    "name": "Siti Nurhaliza binte Ahmad",
+    "sex": "F",
+    "age": 47,
+    "dob": "1979-02-11",
+    "phone": "+65 9994 6691",
+    "email": "siti.10238@example.com",
+    "clinicId": "c1",
+    "referringDoctor": "Dr. Marcus Lee",
+    "referredOn": "2026-11-04",
+    "status": "trial",
+    "trialDay": 6,
+    "device": {
+      "brand": "Löwenstein",
+      "model": "prisma SMART max",
+      "cloud": "prisma CLOUD",
+      "serial": "LW102381"
+    },
+    "mask": {
+      "type": "Nasal pillows",
+      "model": "AirFit P10",
+      "size": "L"
+    },
+    "diagnosis": {
+      "studyType": "Home sleep test",
+      "vendor": "Somfit",
+      "date": "2026-11-20",
+      "ahi": 13.2,
+      "odi": 12.9,
+      "lowestSpo2": 86,
+      "totalSleepHrs": 6.6,
+      "severity": "Mild"
+    },
+    "therapy": {
+      "periodDays": 6,
+      "daysUsed": 6,
+      "daysOver4h": 6,
+      "compliancePct": 100,
+      "avgUsageHrs": 5.7,
+      "avgAhi": 3.1,
+      "leak95": 14.8,
+      "pressure95": 10.9,
+      "pressureRange": "5–15 cmH2O",
+      "lastNight": {
+        "date": "2026-12-04",
+        "hours": 6.2,
+        "ahi": 2.7,
+        "leak": 6.8
+      }
+    },
+    "nights": [
+      {
+        "date": "2026-11-29",
+        "hours": 6.7,
+        "ahi": 1.1,
+        "leak": 16.4
+      },
+      {
+        "date": "2026-11-30",
+        "hours": 7,
+        "ahi": 4.8,
+        "leak": 14.7
+      },
+      {
+        "date": "2026-12-01",
+        "hours": 4.7,
+        "ahi": 3.9,
+        "leak": 16.4
+      },
+      {
+        "date": "2026-12-02",
+        "hours": 4.7,
+        "ahi": 2.6,
+        "leak": 16.4
+      },
+      {
+        "date": "2026-12-03",
+        "hours": 5.1,
+        "ahi": 3.5,
+        "leak": 14.3
+      },
+      {
+        "date": "2026-12-04",
+        "hours": 6.2,
+        "ahi": 2.7,
+        "leak": 6.8
+      }
+    ],
+    "lastSync": "2026-12-05T04:00:00.000Z",
+    "journey": [
+      {
+        "stage": "Referred to The Air Station",
+        "date": "2026-11-04",
+        "done": true
+      },
+      {
+        "stage": "Home sleep test (Somfit)",
+        "date": "2026-11-20",
+        "done": true
+      },
+      {
+        "stage": "Mask fitting",
+        "date": "2026-11-29",
+        "done": true
+      },
+      {
+        "stage": "CPAP trial started",
+        "date": "2026-11-29",
+        "done": true
+      },
+      {
+        "stage": "Day 3 check-in",
+        "date": "2026-12-02",
+        "done": true
+      },
+      {
+        "stage": "Day 10 check-in",
+        "date": "2026-12-09",
+        "done": false
+      },
+      {
+        "stage": "Day 17 check-in",
+        "date": "2026-12-16",
+        "done": false
+      },
+      {
+        "stage": "Trial review",
+        "date": "2026-12-29",
+        "done": false
+      },
+      {
+        "stage": "On long-term therapy",
+        "date": null,
+        "done": false
+      }
+    ],
+    "followUp": null,
+    "notes": [],
+    "reports": [
+      {
+        "id": "10238-r1",
+        "kind": "Sleep study",
+        "title": "Home sleep test report",
+        "source": "Somfit",
+        "date": "2026-11-20",
+        "format": "PDF"
+      }
+    ]
+  },
+  {
+    "id": "10245",
+    "name": "Rajesh Kumar",
+    "sex": "M",
+    "age": 61,
+    "dob": "1965-03-12",
+    "phone": "+65 9343 7179",
+    "email": "rajesh.10245@example.com",
+    "clinicId": "c1",
+    "referringDoctor": "Dr. Farah Hassan",
+    "referredOn": "2026-01-16",
+    "status": "compliant",
+    "trialDay": null,
+    "device": {
+      "brand": "ResMed",
+      "model": "AirSense 11 AutoSet",
+      "cloud": "AirView",
+      "serial": "2321102452"
+    },
+    "mask": {
+      "type": "Full face",
+      "model": "AirFit F30",
+      "size": "M"
+    },
+    "diagnosis": {
+      "studyType": "Home sleep test",
+      "vendor": "Somfit",
+      "date": "2026-01-27",
+      "ahi": 41.3,
+      "odi": 33.8,
+      "lowestSpo2": 74,
+      "totalSleepHrs": 6.5,
+      "severity": "Severe"
+    },
+    "therapy": {
+      "periodDays": 30,
+      "daysUsed": 30,
+      "daysOver4h": 27,
+      "compliancePct": 90,
+      "avgUsageHrs": 5.8,
+      "avgAhi": 3,
+      "leak95": 26.8,
+      "pressure95": 12.4,
+      "pressureRange": "5–15 cmH2O",
+      "lastNight": {
+        "date": "2026-12-04",
+        "hours": 6.2,
+        "ahi": 2.8,
+        "leak": 26.7
+      }
+    },
+    "nights": [
+      {
+        "date": "2026-11-05",
+        "hours": 5.9,
+        "ahi": 1.7,
+        "leak": 21.2
+      },
+      {
+        "date": "2026-11-06",
+        "hours": 6.3,
+        "ahi": 3,
+        "leak": 23.7
+      },
+      {
+        "date": "2026-11-07",
+        "hours": 6.9,
+        "ahi": 1.1,
+        "leak": 11.8
+      },
+      {
+        "date": "2026-11-08",
+        "hours": 5.1,
+        "ahi": 3.9,
+        "leak": 11.6
+      },
+      {
+        "date": "2026-11-09",
+        "hours": 6.6,
+        "ahi": 2.7,
+        "leak": 6
+      },
+      {
+        "date": "2026-11-10",
+        "hours": 7.1,
+        "ahi": 4.7,
+        "leak": 27.7
+      },
+      {
+        "date": "2026-11-11",
+        "hours": 7.6,
+        "ahi": 1.1,
+        "leak": 23.8
+      },
+      {
+        "date": "2026-11-12",
+        "hours": 6.8,
+        "ahi": 4.6,
+        "leak": 5
+      },
+      {
+        "date": "2026-11-13",
+        "hours": 4.8,
+        "ahi": 1.4,
+        "leak": 6.2
+      },
+      {
+        "date": "2026-11-14",
+        "hours": 1.8,
+        "ahi": 4.8,
+        "leak": 9
+      },
+      {
+        "date": "2026-11-15",
+        "hours": 5.1,
+        "ahi": 3.7,
+        "leak": 10.3
+      },
+      {
+        "date": "2026-11-16",
+        "hours": 7.7,
+        "ahi": 2.7,
+        "leak": 21.5
+      },
+      {
+        "date": "2026-11-17",
+        "hours": 5.8,
+        "ahi": 2.7,
+        "leak": 5.6
+      },
+      {
+        "date": "2026-11-18",
+        "hours": 7.1,
+        "ahi": 4.9,
+        "leak": 8
+      },
+      {
+        "date": "2026-11-19",
+        "hours": 6.1,
+        "ahi": 1.5,
+        "leak": 9.5
+      },
+      {
+        "date": "2026-11-20",
+        "hours": 5,
+        "ahi": 1.3,
+        "leak": 11.1
+      },
+      {
+        "date": "2026-11-21",
+        "hours": 6.3,
+        "ahi": 2.9,
+        "leak": 29.8
+      },
+      {
+        "date": "2026-11-22",
+        "hours": 1.2,
+        "ahi": 2.3,
+        "leak": 4.1
+      },
+      {
+        "date": "2026-11-23",
+        "hours": 1.2,
+        "ahi": 1.4,
+        "leak": 10.1
+      },
+      {
+        "date": "2026-11-24",
+        "hours": 7,
+        "ahi": 4.1,
+        "leak": 15.4
+      },
+      {
+        "date": "2026-11-25",
+        "hours": 7.6,
+        "ahi": 4.2,
+        "leak": 21.2
+      },
+      {
+        "date": "2026-11-26",
+        "hours": 5.6,
+        "ahi": 2.6,
+        "leak": 16.9
+      },
+      {
+        "date": "2026-11-27",
+        "hours": 6.3,
+        "ahi": 3.9,
+        "leak": 21.3
+      },
+      {
+        "date": "2026-11-28",
+        "hours": 6.8,
+        "ahi": 4.5,
+        "leak": 26
+      },
+      {
+        "date": "2026-11-29",
+        "hours": 5.9,
+        "ahi": 2.9,
+        "leak": 28.9
+      },
+      {
+        "date": "2026-11-30",
+        "hours": 5.6,
+        "ahi": 1.3,
+        "leak": 12.9
+      },
+      {
+        "date": "2026-12-01",
+        "hours": 6.8,
+        "ahi": 4,
+        "leak": 28.8
+      },
+      {
+        "date": "2026-12-02",
+        "hours": 5.2,
+        "ahi": 2,
+        "leak": 24.8
+      },
+      {
+        "date": "2026-12-03",
+        "hours": 7.4,
+        "ahi": 4.2,
+        "leak": 20.5
+      },
+      {
+        "date": "2026-12-04",
+        "hours": 6.2,
+        "ahi": 2.8,
+        "leak": 26.7
+      }
+    ],
+    "lastSync": "2026-12-05T06:00:00.000Z",
+    "journey": [
+      {
+        "stage": "Referred to The Air Station",
+        "date": "2026-01-16",
+        "done": true
+      },
+      {
+        "stage": "Home sleep test (Somfit)",
+        "date": "2026-01-27",
+        "done": true
+      },
+      {
+        "stage": "Mask fitting",
+        "date": "2026-02-02",
+        "done": true
+      },
+      {
+        "stage": "CPAP trial started",
+        "date": "2026-02-02",
+        "done": true
+      },
+      {
+        "stage": "Day 3 check-in",
+        "date": "2026-02-05",
+        "done": true
+      },
+      {
+        "stage": "Day 10 check-in",
+        "date": "2026-02-12",
+        "done": true
+      },
+      {
+        "stage": "Day 17 check-in",
+        "date": "2026-02-19",
+        "done": true
+      },
+      {
+        "stage": "Trial review",
+        "date": "2026-03-04",
+        "done": true
+      },
+      {
+        "stage": "On long-term therapy",
+        "date": null,
+        "done": true
+      }
+    ],
+    "followUp": null,
+    "notes": [
+      {
+        "id": "10245-n1",
+        "author": "Rachel Koh",
+        "org": "The Air Station",
+        "role": "Clinical support",
+        "date": "2026-02-12T19:00:00.000Z",
+        "body": "Day 10 call done. Patient reports dry mouth in the mornings. Advised to turn humidity up by one step. Will review again on day 17."
+      },
+      {
+        "id": "10245-n2",
+        "author": "Dr. Farah Hassan",
+        "org": "Clinic",
+        "role": "Doctor",
+        "date": "2026-11-30T16:00:00.000Z",
+        "body": "Seen in clinic. Reports better daytime alertness and BP is down on home readings. Continue current settings."
+      }
+    ],
+    "reports": [
+      {
+        "id": "10245-r1",
+        "kind": "Sleep study",
+        "title": "Home sleep test report",
+        "source": "Somfit",
+        "date": "2026-01-27",
+        "format": "PDF"
+      },
+      {
+        "id": "10245-r2",
+        "kind": "CPAP",
+        "title": "30-day compliance report",
+        "source": "AirView",
+        "date": "2026-12-04",
+        "format": "PDF"
+      },
+      {
+        "id": "10245-r3",
+        "kind": "CPAP",
+        "title": "30-day compliance report",
+        "source": "AirView",
+        "date": "2026-11-04",
+        "format": "PDF"
+      }
+    ]
+  },
+  {
+    "id": "10252",
+    "name": "Lim Mei Ling",
+    "sex": "F",
+    "age": 58,
+    "dob": "1968-04-13",
+    "phone": "+65 9959 5930",
+    "email": "lim.10252@example.com",
+    "clinicId": "c1",
+    "referringDoctor": "Dr. Alicia Tan",
+    "referredOn": "2026-11-06",
+    "status": "trial",
+    "trialDay": 5,
+    "device": {
+      "brand": "ResMed",
+      "model": "AirSense 11 AutoSet",
+      "cloud": "AirView",
+      "serial": "2321102523"
+    },
+    "mask": {
+      "type": "Full face",
+      "model": "JOYCEone",
+      "size": "M"
+    },
+    "diagnosis": {
+      "studyType": "In-lab polysomnography",
+      "vendor": "Hospital sleep lab",
+      "date": "2026-11-21",
+      "ahi": 24.8,
+      "odi": 23.1,
+      "lowestSpo2": 78,
+      "totalSleepHrs": 6.8,
+      "severity": "Moderate"
+    },
+    "therapy": {
+      "periodDays": 5,
+      "daysUsed": 5,
+      "daysOver4h": 3,
+      "compliancePct": 60,
+      "avgUsageHrs": 3.6,
+      "avgAhi": 3.4,
+      "leak95": 24.6,
+      "pressure95": 11,
+      "pressureRange": "5–15 cmH2O",
+      "lastNight": {
+        "date": "2026-12-04",
+        "hours": 5.8,
+        "ahi": 4,
+        "leak": 7.3
+      }
+    },
+    "nights": [
+      {
+        "date": "2026-11-30",
+        "hours": 6.8,
+        "ahi": 1,
+        "leak": 7.4
+      },
+      {
+        "date": "2026-12-01",
+        "hours": 4.1,
+        "ahi": 3.8,
+        "leak": 27.3
+      },
+      {
+        "date": "2026-12-02",
+        "hours": 0.7,
+        "ahi": 4.8,
+        "leak": 22.2
+      },
+      {
+        "date": "2026-12-03",
+        "hours": 0.4,
+        "ahi": 3.5,
+        "leak": 4.4
+      },
+      {
+        "date": "2026-12-04",
+        "hours": 5.8,
+        "ahi": 4,
+        "leak": 7.3
+      }
+    ],
+    "lastSync": "2026-12-05T09:00:00.000Z",
+    "journey": [
+      {
+        "stage": "Referred to The Air Station",
+        "date": "2026-11-06",
+        "done": true
+      },
+      {
+        "stage": "In-lab polysomnography (Hospital sleep lab)",
+        "date": "2026-11-21",
+        "done": true
+      },
+      {
+        "stage": "Mask fitting",
+        "date": "2026-11-30",
+        "done": true
+      },
+      {
+        "stage": "CPAP trial started",
+        "date": "2026-11-30",
+        "done": true
+      },
+      {
+        "stage": "Day 3 check-in",
+        "date": "2026-12-03",
+        "done": true
+      },
+      {
+        "stage": "Day 10 check-in",
+        "date": "2026-12-10",
+        "done": false
+      },
+      {
+        "stage": "Day 17 check-in",
+        "date": "2026-12-17",
+        "done": false
+      },
+      {
+        "stage": "Trial review",
+        "date": "2026-12-30",
+        "done": false
+      },
+      {
+        "stage": "On long-term therapy",
+        "date": null,
+        "done": false
+      }
+    ],
+    "followUp": null,
+    "notes": [],
+    "reports": [
+      {
+        "id": "10252-r1",
+        "kind": "Sleep study",
+        "title": "In-lab polysomnography report",
+        "source": "Hospital sleep lab",
+        "date": "2026-11-21",
+        "format": "PDF"
+      }
+    ]
+  },
+  {
+    "id": "10259",
+    "name": "Chua Boon Keng",
+    "sex": "M",
+    "age": 66,
+    "dob": "1960-05-14",
+    "phone": "+65 9816 8458",
+    "email": "chua.10259@example.com",
+    "clinicId": "c2",
+    "referringDoctor": "Dr. Marcus Lee",
+    "referredOn": "2026-08-20",
+    "status": "non_compliant",
+    "trialDay": null,
+    "device": {
+      "brand": "Löwenstein",
+      "model": "prisma SMART max",
+      "cloud": "prisma CLOUD",
+      "serial": "LW102594"
+    },
+    "mask": {
+      "type": "Nasal",
+      "model": "AirFit N30i",
+      "size": "S"
+    },
+    "diagnosis": {
+      "studyType": "Home sleep test",
+      "vendor": "Itamar WatchPAT",
+      "date": "2026-09-01",
+      "ahi": 35.3,
+      "odi": 27.2,
+      "lowestSpo2": 77,
+      "totalSleepHrs": 5.1,
+      "severity": "Severe"
+    },
+    "therapy": {
+      "periodDays": 30,
+      "daysUsed": 30,
+      "daysOver4h": 9,
+      "compliancePct": 30,
+      "avgUsageHrs": 2.9,
+      "avgAhi": 6.1,
+      "leak95": 15.8,
+      "pressure95": 13.9,
+      "pressureRange": "5–15 cmH2O",
+      "lastNight": {
+        "date": "2026-12-04",
+        "hours": 3.5,
+        "ahi": 8.6,
+        "leak": 13.2
+      }
+    },
+    "nights": [
+      {
+        "date": "2026-11-05",
+        "hours": 0.6,
+        "ahi": 6.6,
+        "leak": 12.8
+      },
+      {
+        "date": "2026-11-06",
+        "hours": 3.7,
+        "ahi": 9.1,
+        "leak": 4.7
+      },
+      {
+        "date": "2026-11-07",
+        "hours": 4.2,
+        "ahi": 8.1,
+        "leak": 13.2
+      },
+      {
+        "date": "2026-11-08",
+        "hours": 3.3,
+        "ahi": 9.3,
+        "leak": 11
+      },
+      {
+        "date": "2026-11-09",
+        "hours": 4.3,
+        "ahi": 8.8,
+        "leak": 15.1
+      },
+      {
+        "date": "2026-11-10",
+        "hours": 5.7,
+        "ahi": 8.7,
+        "leak": 6.7
+      },
+      {
+        "date": "2026-11-11",
+        "hours": 3.5,
+        "ahi": 2.1,
+        "leak": 17.3
+      },
+      {
+        "date": "2026-11-12",
+        "hours": 3.2,
+        "ahi": 1.7,
+        "leak": 7.7
+      },
+      {
+        "date": "2026-11-13",
+        "hours": 5.6,
+        "ahi": 9.6,
+        "leak": 7.9
+      },
+      {
+        "date": "2026-11-14",
+        "hours": 0.1,
+        "ahi": 5.2,
+        "leak": 11.8
+      },
+      {
+        "date": "2026-11-15",
+        "hours": 0.8,
+        "ahi": 5.3,
+        "leak": 7.2
+      },
+      {
+        "date": "2026-11-16",
+        "hours": 0.1,
+        "ahi": 1.8,
+        "leak": 12.8
+      },
+      {
+        "date": "2026-11-17",
+        "hours": 2,
+        "ahi": 7.6,
+        "leak": 11.2
+      },
+      {
+        "date": "2026-11-18",
+        "hours": 4.2,
+        "ahi": 6.5,
+        "leak": 17.5
+      },
+      {
+        "date": "2026-11-19",
+        "hours": 5.9,
+        "ahi": 7.4,
+        "leak": 12.4
+      },
+      {
+        "date": "2026-11-20",
+        "hours": 3.5,
+        "ahi": 1.6,
+        "leak": 14.2
+      },
+      {
+        "date": "2026-11-21",
+        "hours": 4.3,
+        "ahi": 5.9,
+        "leak": 9.4
+      },
+      {
+        "date": "2026-11-22",
+        "hours": 0.3,
+        "ahi": 1.6,
+        "leak": 5.1
+      },
+      {
+        "date": "2026-11-23",
+        "hours": 0.9,
+        "ahi": 2.8,
+        "leak": 13
+      },
+      {
+        "date": "2026-11-24",
+        "hours": 0.1,
+        "ahi": 1,
+        "leak": 15.7
+      },
+      {
+        "date": "2026-11-25",
+        "hours": 3.1,
+        "ahi": 7.9,
+        "leak": 8.5
+      },
+      {
+        "date": "2026-11-26",
+        "hours": 2.3,
+        "ahi": 8.2,
+        "leak": 4.2
+      },
+      {
+        "date": "2026-11-27",
+        "hours": 3.6,
+        "ahi": 6.8,
+        "leak": 10
+      },
+      {
+        "date": "2026-11-28",
+        "hours": 0.4,
+        "ahi": 7.8,
+        "leak": 14.6
+      },
+      {
+        "date": "2026-11-29",
+        "hours": 2.1,
+        "ahi": 8.3,
+        "leak": 8.5
+      },
+      {
+        "date": "2026-11-30",
+        "hours": 0.7,
+        "ahi": 3.3,
+        "leak": 16.3
+      },
+      {
+        "date": "2026-12-01",
+        "hours": 5,
+        "ahi": 5.5,
+        "leak": 16.1
+      },
+      {
+        "date": "2026-12-02",
+        "hours": 5.4,
+        "ahi": 7.8,
+        "leak": 17.6
+      },
+      {
+        "date": "2026-12-03",
+        "hours": 3.9,
+        "ahi": 7.4,
+        "leak": 8.5
+      },
+      {
+        "date": "2026-12-04",
+        "hours": 3.5,
+        "ahi": 8.6,
+        "leak": 13.2
+      }
+    ],
+    "lastSync": "2026-12-05T14:00:00.000Z",
+    "journey": [
+      {
+        "stage": "Referred to The Air Station",
+        "date": "2026-08-20",
+        "done": true
+      },
+      {
+        "stage": "Home sleep test (Itamar WatchPAT)",
+        "date": "2026-09-01",
+        "done": true
+      },
+      {
+        "stage": "Mask fitting",
+        "date": "2026-09-07",
+        "done": true
+      },
+      {
+        "stage": "CPAP trial started",
+        "date": "2026-09-07",
+        "done": true
+      },
+      {
+        "stage": "Day 3 check-in",
+        "date": "2026-09-10",
+        "done": true
+      },
+      {
+        "stage": "Day 10 check-in",
+        "date": "2026-09-17",
+        "done": true
+      },
+      {
+        "stage": "Day 17 check-in",
+        "date": "2026-09-24",
+        "done": true
+      },
+      {
+        "stage": "Trial review",
+        "date": "2026-10-07",
+        "done": true
+      },
+      {
+        "stage": "On long-term therapy",
+        "date": null,
+        "done": false
+      }
+    ],
+    "followUp": {
+      "cause": "High mask leak, air blowing into the eyes",
+      "action": "Refit booked to try a smaller cushion size",
+      "updatedAt": "2026-12-02T16:00:00.000Z",
+      "by": "Rachel Koh"
+    },
+    "notes": [
+      {
+        "id": "10259-n1",
+        "author": "Rachel Koh",
+        "org": "The Air Station",
+        "role": "Clinical support",
+        "date": "2026-09-17T19:00:00.000Z",
+        "body": "Day 10 call done. Patient reports dry mouth in the mornings. Advised to turn humidity up by one step. Will review again on day 17."
+      },
+      {
+        "id": "10259-n2",
+        "author": "Rachel Koh",
+        "org": "The Air Station",
+        "role": "Clinical support",
+        "date": "2026-12-02T16:00:00.000Z",
+        "body": "High mask leak on most nights and air blowing into the eyes. Booked a refit to try a smaller cushion size. Usage below 4 hours on most nights so far."
+      }
+    ],
+    "reports": [
+      {
+        "id": "10259-r1",
+        "kind": "Sleep study",
+        "title": "Home sleep test report",
+        "source": "Itamar WatchPAT",
+        "date": "2026-09-01",
+        "format": "PDF"
+      },
+      {
+        "id": "10259-r2",
+        "kind": "CPAP",
+        "title": "30-day compliance report",
+        "source": "prisma CLOUD",
+        "date": "2026-12-04",
+        "format": "PDF"
+      }
+    ]
+  },
+  {
+    "id": "10266",
+    "name": "Nur Aisyah Rahman",
+    "sex": "F",
+    "age": 39,
+    "dob": "1987-06-15",
+    "phone": "+65 9488 6715",
+    "email": "nur.10266@example.com",
+    "clinicId": "c1",
+    "referringDoctor": "Dr. Farah Hassan",
+    "referredOn": "2026-02-09",
+    "status": "compliant",
+    "trialDay": null,
+    "device": {
+      "brand": "Löwenstein",
+      "model": "prisma SMART max",
+      "cloud": "prisma CLOUD",
+      "serial": "LW102665"
+    },
+    "mask": {
+      "type": "Full face",
+      "model": "JOYCEone",
+      "size": "M"
+    },
+    "diagnosis": {
+      "studyType": "Home sleep test",
+      "vendor": "Somfit",
+      "date": "2026-02-24",
+      "ahi": 44.4,
+      "odi": 38.3,
+      "lowestSpo2": 72,
+      "totalSleepHrs": 6.6,
+      "severity": "Severe"
+    },
+    "therapy": {
+      "periodDays": 30,
+      "daysUsed": 30,
+      "daysOver4h": 30,
+      "compliancePct": 100,
+      "avgUsageHrs": 5.9,
+      "avgAhi": 2.9,
+      "leak95": 25.8,
+      "pressure95": 9.4,
+      "pressureRange": "5–15 cmH2O",
+      "lastNight": {
+        "date": "2026-12-04",
+        "hours": 5.9,
+        "ahi": 2.3,
+        "leak": 11.5
+      }
+    },
+    "nights": [
+      {
+        "date": "2026-11-05",
+        "hours": 6.3,
+        "ahi": 2.8,
+        "leak": 14
+      },
+      {
+        "date": "2026-11-06",
+        "hours": 6.9,
+        "ahi": 3.1,
+        "leak": 14
+      },
+      {
+        "date": "2026-11-07",
+        "hours": 5.3,
+        "ahi": 3.8,
+        "leak": 24.1
+      },
+      {
+        "date": "2026-11-08",
+        "hours": 5.3,
+        "ahi": 3.5,
+        "leak": 18.3
+      },
+      {
+        "date": "2026-11-09",
+        "hours": 6.3,
+        "ahi": 2.3,
+        "leak": 19.6
+      },
+      {
+        "date": "2026-11-10",
+        "hours": 6.5,
+        "ahi": 3.3,
+        "leak": 8.2
+      },
+      {
+        "date": "2026-11-11",
+        "hours": 4.9,
+        "ahi": 2.3,
+        "leak": 20.5
+      },
+      {
+        "date": "2026-11-12",
+        "hours": 6.6,
+        "ahi": 2.6,
+        "leak": 13
+      },
+      {
+        "date": "2026-11-13",
+        "hours": 4.9,
+        "ahi": 1.6,
+        "leak": 5.4
+      },
+      {
+        "date": "2026-11-14",
+        "hours": 5.7,
+        "ahi": 1.4,
+        "leak": 20.5
+      },
+      {
+        "date": "2026-11-15",
+        "hours": 6,
+        "ahi": 1.4,
+        "leak": 25.8
+      },
+      {
+        "date": "2026-11-16",
+        "hours": 5.5,
+        "ahi": 1.5,
+        "leak": 9.3
+      },
+      {
+        "date": "2026-11-17",
+        "hours": 5.1,
+        "ahi": 3.4,
+        "leak": 19
+      },
+      {
+        "date": "2026-11-18",
+        "hours": 7,
+        "ahi": 3,
+        "leak": 26.5
+      },
+      {
+        "date": "2026-11-19",
+        "hours": 4.9,
+        "ahi": 3.5,
+        "leak": 23.1
+      },
+      {
+        "date": "2026-11-20",
+        "hours": 6.4,
+        "ahi": 4.9,
+        "leak": 11.6
+      },
+      {
+        "date": "2026-11-21",
+        "hours": 4.6,
+        "ahi": 1.4,
+        "leak": 12
+      },
+      {
+        "date": "2026-11-22",
+        "hours": 7.4,
+        "ahi": 3.9,
+        "leak": 18.2
+      },
+      {
+        "date": "2026-11-23",
+        "hours": 6.2,
+        "ahi": 4.1,
+        "leak": 8.8
+      },
+      {
+        "date": "2026-11-24",
+        "hours": 6.7,
+        "ahi": 3.3,
+        "leak": 28.7
+      },
+      {
+        "date": "2026-11-25",
+        "hours": 4.6,
+        "ahi": 3.9,
+        "leak": 17.4
+      },
+      {
+        "date": "2026-11-26",
+        "hours": 6.7,
+        "ahi": 3.7,
+        "leak": 5.2
+      },
+      {
+        "date": "2026-11-27",
+        "hours": 7.6,
+        "ahi": 4.4,
+        "leak": 21.7
+      },
+      {
+        "date": "2026-11-28",
+        "hours": 5.2,
+        "ahi": 3.5,
+        "leak": 18.8
+      },
+      {
+        "date": "2026-11-29",
+        "hours": 4.6,
+        "ahi": 4.5,
+        "leak": 21
+      },
+      {
+        "date": "2026-11-30",
+        "hours": 5.5,
+        "ahi": 4,
+        "leak": 28.4
+      },
+      {
+        "date": "2026-12-01",
+        "hours": 6.5,
+        "ahi": 1.8,
+        "leak": 10.3
+      },
+      {
+        "date": "2026-12-02",
+        "hours": 5.9,
+        "ahi": 1.2,
+        "leak": 18.8
+      },
+      {
+        "date": "2026-12-03",
+        "hours": 7.2,
+        "ahi": 1.3,
+        "leak": 12
+      },
+      {
+        "date": "2026-12-04",
+        "hours": 5.9,
+        "ahi": 2.3,
+        "leak": 11.5
+      }
+    ],
+    "lastSync": "2026-12-05T16:00:00.000Z",
+    "journey": [
+      {
+        "stage": "Referred to The Air Station",
+        "date": "2026-02-09",
+        "done": true
+      },
+      {
+        "stage": "Home sleep test (Somfit)",
+        "date": "2026-02-24",
+        "done": true
+      },
+      {
+        "stage": "Mask fitting",
+        "date": "2026-03-02",
+        "done": true
+      },
+      {
+        "stage": "CPAP trial started",
+        "date": "2026-03-02",
+        "done": true
+      },
+      {
+        "stage": "Day 3 check-in",
+        "date": "2026-03-05",
+        "done": true
+      },
+      {
+        "stage": "Day 10 check-in",
+        "date": "2026-03-12",
+        "done": true
+      },
+      {
+        "stage": "Day 17 check-in",
+        "date": "2026-03-19",
+        "done": true
+      },
+      {
+        "stage": "Trial review",
+        "date": "2026-04-01",
+        "done": true
+      },
+      {
+        "stage": "On long-term therapy",
+        "date": null,
+        "done": true
+      }
+    ],
+    "followUp": null,
+    "notes": [
+      {
+        "id": "10266-n1",
+        "author": "Rachel Koh",
+        "org": "The Air Station",
+        "role": "Clinical support",
+        "date": "2026-03-12T19:00:00.000Z",
+        "body": "Day 10 call done. Patient reports dry mouth in the mornings. Advised to turn humidity up by one step. Will review again on day 17."
+      },
+      {
+        "id": "10266-n2",
+        "author": "Dr. Farah Hassan",
+        "org": "Clinic",
+        "role": "Doctor",
+        "date": "2026-11-30T16:00:00.000Z",
+        "body": "Seen in clinic. Reports better daytime alertness and BP is down on home readings. Continue current settings."
+      }
+    ],
+    "reports": [
+      {
+        "id": "10266-r1",
+        "kind": "Sleep study",
+        "title": "Home sleep test report",
+        "source": "Somfit",
+        "date": "2026-02-24",
+        "format": "PDF"
+      },
+      {
+        "id": "10266-r2",
+        "kind": "CPAP",
+        "title": "30-day compliance report",
+        "source": "prisma CLOUD",
+        "date": "2026-12-04",
+        "format": "PDF"
+      },
+      {
+        "id": "10266-r3",
+        "kind": "CPAP",
+        "title": "30-day compliance report",
+        "source": "prisma CLOUD",
+        "date": "2026-11-04",
+        "format": "PDF"
+      }
+    ]
+  },
+  {
+    "id": "10273",
+    "name": "David Ong",
+    "sex": "M",
+    "age": 45,
+    "dob": "1981-07-16",
+    "phone": "+65 9665 1474",
+    "email": "david.10273@example.com",
+    "clinicId": "c1",
+    "referringDoctor": "Dr. Alicia Tan",
+    "referredOn": "2026-11-28",
+    "status": "awaiting_study",
+    "trialDay": null,
+    "device": null,
+    "mask": null,
+    "diagnosis": null,
+    "therapy": null,
+    "nights": [],
+    "lastSync": null,
+    "journey": [
+      {
+        "stage": "Referred to The Air Station",
+        "date": "2026-11-28",
+        "done": true
+      },
+      {
+        "stage": "Home sleep test (Somfit)",
+        "date": "2026-12-08",
+        "done": false
+      },
+      {
+        "stage": "Mask fitting",
+        "date": null,
+        "done": false
+      },
+      {
+        "stage": "CPAP trial started",
+        "date": null,
+        "done": false
+      },
+      {
+        "stage": "Day 3 check-in",
+        "date": null,
+        "done": false
+      },
+      {
+        "stage": "Day 10 check-in",
+        "date": null,
+        "done": false
+      },
+      {
+        "stage": "Day 17 check-in",
+        "date": null,
+        "done": false
+      },
+      {
+        "stage": "Trial review",
+        "date": null,
+        "done": false
+      },
+      {
+        "stage": "On long-term therapy",
+        "date": null,
+        "done": false
+      }
+    ],
+    "followUp": null,
+    "notes": [],
+    "reports": []
+  },
+  {
+    "id": "10280",
+    "name": "Wong Kah Wai",
+    "sex": "M",
+    "age": 52,
+    "dob": "1974-08-17",
+    "phone": "+65 9656 7494",
+    "email": "wong.10280@example.com",
+    "clinicId": "c1",
+    "referringDoctor": "Dr. Marcus Lee",
+    "referredOn": "2026-11-05",
+    "status": "trial",
+    "trialDay": 8,
+    "device": {
+      "brand": "ResMed",
+      "model": "AirSense 10 AutoSet",
+      "cloud": "AirView",
+      "serial": "2321102807"
+    },
+    "mask": {
+      "type": "Nasal",
+      "model": "AirFit N30i",
+      "size": "S"
+    },
+    "diagnosis": {
+      "studyType": "In-lab polysomnography",
+      "vendor": "Hospital sleep lab",
+      "date": "2026-11-18",
+      "ahi": 16.2,
+      "odi": 15.7,
+      "lowestSpo2": 85,
+      "totalSleepHrs": 5.9,
+      "severity": "Moderate"
+    },
+    "therapy": {
+      "periodDays": 8,
+      "daysUsed": 8,
+      "daysOver4h": 7,
+      "compliancePct": 88,
+      "avgUsageHrs": 4.6,
+      "avgAhi": 3.3,
+      "leak95": 14,
+      "pressure95": 14.6,
+      "pressureRange": "5–15 cmH2O",
+      "lastNight": {
+        "date": "2026-12-04",
+        "hours": 6,
+        "ahi": 3.5,
+        "leak": 6.2
+      }
+    },
+    "nights": [
+      {
+        "date": "2026-11-27",
+        "hours": 4.4,
+        "ahi": 4,
+        "leak": 8.3
+      },
+      {
+        "date": "2026-11-28",
+        "hours": 6.3,
+        "ahi": 1.1,
+        "leak": 15.6
+      },
+      {
+        "date": "2026-11-29",
+        "hours": 6.3,
+        "ahi": 4.8,
+        "leak": 5
+      },
+      {
+        "date": "2026-11-30",
+        "hours": 0.1,
+        "ahi": 4.9,
+        "leak": 10.7
+      },
+      {
+        "date": "2026-12-01",
+        "hours": 5.6,
+        "ahi": 4.3,
+        "leak": 13.9
+      },
+      {
+        "date": "2026-12-02",
+        "hours": 4,
+        "ahi": 1.5,
+        "leak": 12.6
+      },
+      {
+        "date": "2026-12-03",
+        "hours": 4.3,
+        "ahi": 2.2,
+        "leak": 9.7
+      },
+      {
+        "date": "2026-12-04",
+        "hours": 6,
+        "ahi": 3.5,
+        "leak": 6.2
+      }
+    ],
+    "lastSync": "2026-12-05T04:00:00.000Z",
+    "journey": [
+      {
+        "stage": "Referred to The Air Station",
+        "date": "2026-11-05",
+        "done": true
+      },
+      {
+        "stage": "In-lab polysomnography (Hospital sleep lab)",
+        "date": "2026-11-18",
+        "done": true
+      },
+      {
+        "stage": "Mask fitting",
+        "date": "2026-11-27",
+        "done": true
+      },
+      {
+        "stage": "CPAP trial started",
+        "date": "2026-11-27",
+        "done": true
+      },
+      {
+        "stage": "Day 3 check-in",
+        "date": "2026-11-30",
+        "done": true
+      },
+      {
+        "stage": "Day 10 check-in",
+        "date": "2026-12-07",
+        "done": false
+      },
+      {
+        "stage": "Day 17 check-in",
+        "date": "2026-12-14",
+        "done": false
+      },
+      {
+        "stage": "Trial review",
+        "date": "2026-12-27",
+        "done": false
+      },
+      {
+        "stage": "On long-term therapy",
+        "date": null,
+        "done": false
+      }
+    ],
+    "followUp": null,
+    "notes": [],
+    "reports": [
+      {
+        "id": "10280-r1",
+        "kind": "Sleep study",
+        "title": "In-lab polysomnography report",
+        "source": "Hospital sleep lab",
+        "date": "2026-11-18",
+        "format": "PDF"
+      }
+    ]
+  },
+  {
+    "id": "10287",
+    "name": "Priya Nair",
+    "sex": "F",
+    "age": 50,
+    "dob": "1976-09-18",
+    "phone": "+65 9492 3776",
+    "email": "priya.10287@example.com",
+    "clinicId": "c1",
+    "referringDoctor": "Dr. Farah Hassan",
+    "referredOn": "2026-06-14",
+    "status": "compliant",
+    "trialDay": null,
+    "device": {
+      "brand": "Löwenstein",
+      "model": "prisma SMART max",
+      "cloud": "prisma CLOUD",
+      "serial": "LW102878"
+    },
+    "mask": {
+      "type": "Full face",
+      "model": "AirFit F30",
+      "size": "M"
+    },
+    "diagnosis": {
+      "studyType": "Home sleep test",
+      "vendor": "Somfit",
+      "date": "2026-06-26",
+      "ahi": 49.4,
+      "odi": 37.5,
+      "lowestSpo2": 72,
+      "totalSleepHrs": 5.5,
+      "severity": "Severe"
+    },
+    "therapy": {
+      "periodDays": 30,
+      "daysUsed": 30,
+      "daysOver4h": 27,
+      "compliancePct": 90,
+      "avgUsageHrs": 5.7,
+      "avgAhi": 3.1,
+      "leak95": 26.3,
+      "pressure95": 13.2,
+      "pressureRange": "5–15 cmH2O",
+      "lastNight": {
+        "date": "2026-12-04",
+        "hours": 6.3,
+        "ahi": 1.6,
+        "leak": 14.9
+      }
+    },
+    "nights": [
+      {
+        "date": "2026-11-05",
+        "hours": 4.8,
+        "ahi": 1.7,
+        "leak": 8.8
+      },
+      {
+        "date": "2026-11-06",
+        "hours": 5.6,
+        "ahi": 5,
+        "leak": 18.1
+      },
+      {
+        "date": "2026-11-07",
+        "hours": 6,
+        "ahi": 3,
+        "leak": 4.3
+      },
+      {
+        "date": "2026-11-08",
+        "hours": 7.1,
+        "ahi": 2.7,
+        "leak": 9.5
+      },
+      {
+        "date": "2026-11-09",
+        "hours": 1.9,
+        "ahi": 2.7,
+        "leak": 7.4
+      },
+      {
+        "date": "2026-11-10",
+        "hours": 4.6,
+        "ahi": 4.7,
+        "leak": 22.7
+      },
+      {
+        "date": "2026-11-11",
+        "hours": 6.6,
+        "ahi": 3.7,
+        "leak": 25.9
+      },
+      {
+        "date": "2026-11-12",
+        "hours": 6.7,
+        "ahi": 2.9,
+        "leak": 4
+      },
+      {
+        "date": "2026-11-13",
+        "hours": 4.8,
+        "ahi": 1.2,
+        "leak": 17.4
+      },
+      {
+        "date": "2026-11-14",
+        "hours": 5.2,
+        "ahi": 2.4,
+        "leak": 21
+      },
+      {
+        "date": "2026-11-15",
+        "hours": 5.3,
+        "ahi": 3.9,
+        "leak": 23.5
+      },
+      {
+        "date": "2026-11-16",
+        "hours": 7.3,
+        "ahi": 1.7,
+        "leak": 11.2
+      },
+      {
+        "date": "2026-11-17",
+        "hours": 5.8,
+        "ahi": 3.4,
+        "leak": 14.6
+      },
+      {
+        "date": "2026-11-18",
+        "hours": 7.3,
+        "ahi": 4.4,
+        "leak": 14.6
+      },
+      {
+        "date": "2026-11-19",
+        "hours": 7.6,
+        "ahi": 4,
+        "leak": 28.3
+      },
+      {
+        "date": "2026-11-20",
+        "hours": 7.6,
+        "ahi": 4.7,
+        "leak": 22.5
+      },
+      {
+        "date": "2026-11-21",
+        "hours": 6.6,
+        "ahi": 4.6,
+        "leak": 8.7
+      },
+      {
+        "date": "2026-11-22",
+        "hours": 5.9,
+        "ahi": 4.1,
+        "leak": 23.5
+      },
+      {
+        "date": "2026-11-23",
+        "hours": 6.5,
+        "ahi": 1,
+        "leak": 11.7
+      },
+      {
+        "date": "2026-11-24",
+        "hours": 6.3,
+        "ahi": 1.1,
+        "leak": 18.3
+      },
+      {
+        "date": "2026-11-25",
+        "hours": 4.5,
+        "ahi": 4.8,
+        "leak": 21.3
+      },
+      {
+        "date": "2026-11-26",
+        "hours": 7.3,
+        "ahi": 4.7,
+        "leak": 27.8
+      },
+      {
+        "date": "2026-11-27",
+        "hours": 2.3,
+        "ahi": 2.5,
+        "leak": 22.2
+      },
+      {
+        "date": "2026-11-28",
+        "hours": 5.8,
+        "ahi": 1.3,
+        "leak": 11.9
+      },
+      {
+        "date": "2026-11-29",
+        "hours": 5.5,
+        "ahi": 2.6,
+        "leak": 4.3
+      },
+      {
+        "date": "2026-11-30",
+        "hours": 5.8,
+        "ahi": 4.2,
+        "leak": 25.3
+      },
+      {
+        "date": "2026-12-01",
+        "hours": 1.3,
+        "ahi": 3.3,
+        "leak": 20.5
+      },
+      {
+        "date": "2026-12-02",
+        "hours": 4.9,
+        "ahi": 2.6,
+        "leak": 5.2
+      },
+      {
+        "date": "2026-12-03",
+        "hours": 6.6,
+        "ahi": 1.7,
+        "leak": 29.2
+      },
+      {
+        "date": "2026-12-04",
+        "hours": 6.3,
+        "ahi": 1.6,
+        "leak": 14.9
+      }
+    ],
+    "lastSync": "2026-12-05T18:00:00.000Z",
+    "journey": [
+      {
+        "stage": "Referred to The Air Station",
+        "date": "2026-06-14",
+        "done": true
+      },
+      {
+        "stage": "Home sleep test (Somfit)",
+        "date": "2026-06-26",
+        "done": true
+      },
+      {
+        "stage": "Mask fitting",
+        "date": "2026-07-02",
+        "done": true
+      },
+      {
+        "stage": "CPAP trial started",
+        "date": "2026-07-02",
+        "done": true
+      },
+      {
+        "stage": "Day 3 check-in",
+        "date": "2026-07-05",
+        "done": true
+      },
+      {
+        "stage": "Day 10 check-in",
+        "date": "2026-07-12",
+        "done": true
+      },
+      {
+        "stage": "Day 17 check-in",
+        "date": "2026-07-19",
+        "done": true
+      },
+      {
+        "stage": "Trial review",
+        "date": "2026-08-01",
+        "done": true
+      },
+      {
+        "stage": "On long-term therapy",
+        "date": null,
+        "done": true
+      }
+    ],
+    "followUp": null,
+    "notes": [
+      {
+        "id": "10287-n1",
+        "author": "Rachel Koh",
+        "org": "The Air Station",
+        "role": "Clinical support",
+        "date": "2026-07-12T19:00:00.000Z",
+        "body": "Day 10 call done. Patient reports dry mouth in the mornings. Advised to turn humidity up by one step. Will review again on day 17."
+      },
+      {
+        "id": "10287-n2",
+        "author": "Dr. Farah Hassan",
+        "org": "Clinic",
+        "role": "Doctor",
+        "date": "2026-11-30T16:00:00.000Z",
+        "body": "Seen in clinic. Reports better daytime alertness and BP is down on home readings. Continue current settings."
+      }
+    ],
+    "reports": [
+      {
+        "id": "10287-r1",
+        "kind": "Sleep study",
+        "title": "Home sleep test report",
+        "source": "Somfit",
+        "date": "2026-06-26",
+        "format": "PDF"
+      },
+      {
+        "id": "10287-r2",
+        "kind": "CPAP",
+        "title": "30-day compliance report",
+        "source": "prisma CLOUD",
+        "date": "2026-12-04",
+        "format": "PDF"
+      },
+      {
+        "id": "10287-r3",
+        "kind": "CPAP",
+        "title": "30-day compliance report",
+        "source": "prisma CLOUD",
+        "date": "2026-11-04",
+        "format": "PDF"
+      }
+    ]
+  },
+  {
+    "id": "10294",
+    "name": "Goh Swee Lan",
+    "sex": "F",
+    "age": 63,
+    "dob": "1963-01-10",
+    "phone": "+65 9964 6994",
+    "email": "goh.10294@example.com",
+    "clinicId": "c2",
+    "referringDoctor": "Dr. Alicia Tan",
+    "referredOn": "2026-08-30",
+    "status": "dropped_off",
+    "trialDay": null,
+    "device": {
+      "brand": "Löwenstein",
+      "model": "prisma SMART max",
+      "cloud": "prisma CLOUD",
+      "serial": "LW102949"
+    },
+    "mask": {
+      "type": "Nasal pillows",
+      "model": "AirFit P10",
+      "size": "L"
+    },
+    "diagnosis": {
+      "studyType": "Home sleep test",
+      "vendor": "Itamar WatchPAT",
+      "date": "2026-09-07",
+      "ahi": 47.7,
+      "odi": 45.3,
+      "lowestSpo2": 71,
+      "totalSleepHrs": 6.9,
+      "severity": "Severe"
+    },
+    "therapy": {
+      "periodDays": 30,
+      "daysUsed": 12,
+      "daysOver4h": 5,
+      "compliancePct": 17,
+      "avgUsageHrs": 1.5,
+      "avgAhi": 3.3,
+      "leak95": 15.8,
+      "pressure95": 9,
+      "pressureRange": "5–15 cmH2O",
+      "lastNight": {
+        "date": "2026-12-04",
+        "hours": 0,
+        "ahi": null,
+        "leak": null
+      }
+    },
+    "nights": [
+      {
+        "date": "2026-11-05",
+        "hours": 4.9,
+        "ahi": 3.7,
+        "leak": 13.5
+      },
+      {
+        "date": "2026-11-06",
+        "hours": 4.3,
+        "ahi": 4.8,
+        "leak": 4.8
+      },
+      {
+        "date": "2026-11-07",
+        "hours": 3,
+        "ahi": 1.7,
+        "leak": 9.1
+      },
+      {
+        "date": "2026-11-08",
+        "hours": 3.3,
+        "ahi": 1.8,
+        "leak": 4.5
+      },
+      {
+        "date": "2026-11-09",
+        "hours": 2.6,
+        "ahi": 3,
+        "leak": 17.6
+      },
+      {
+        "date": "2026-11-10",
+        "hours": 2.6,
+        "ahi": 3.1,
+        "leak": 12.8
+      },
+      {
+        "date": "2026-11-11",
+        "hours": 2.5,
+        "ahi": 4.7,
+        "leak": 13.4
+      },
+      {
+        "date": "2026-11-12",
+        "hours": 4.9,
+        "ahi": 4.8,
+        "leak": 13.7
+      },
+      {
+        "date": "2026-11-13",
+        "hours": 2.6,
+        "ahi": 2.5,
+        "leak": 10.3
+      },
+      {
+        "date": "2026-11-14",
+        "hours": 3.1,
+        "ahi": 1.6,
+        "leak": 9.7
+      },
+      {
+        "date": "2026-11-15",
+        "hours": 5.2,
+        "ahi": 3.6,
+        "leak": 13.5
+      },
+      {
+        "date": "2026-11-16",
+        "hours": 5.3,
+        "ahi": 4.4,
+        "leak": 11.5
+      },
+      {
+        "date": "2026-11-17",
+        "hours": 0,
+        "ahi": null,
+        "leak": null
+      },
+      {
+        "date": "2026-11-18",
+        "hours": 0,
+        "ahi": null,
+        "leak": null
+      },
+      {
+        "date": "2026-11-19",
+        "hours": 0,
+        "ahi": null,
+        "leak": null
+      },
+      {
+        "date": "2026-11-20",
+        "hours": 0,
+        "ahi": null,
+        "leak": null
+      },
+      {
+        "date": "2026-11-21",
+        "hours": 0,
+        "ahi": null,
+        "leak": null
+      },
+      {
+        "date": "2026-11-22",
+        "hours": 0,
+        "ahi": null,
+        "leak": null
+      },
+      {
+        "date": "2026-11-23",
+        "hours": 0,
+        "ahi": null,
+        "leak": null
+      },
+      {
+        "date": "2026-11-24",
+        "hours": 0,
+        "ahi": null,
+        "leak": null
+      },
+      {
+        "date": "2026-11-25",
+        "hours": 0,
+        "ahi": null,
+        "leak": null
+      },
+      {
+        "date": "2026-11-26",
+        "hours": 0,
+        "ahi": null,
+        "leak": null
+      },
+      {
+        "date": "2026-11-27",
+        "hours": 0,
+        "ahi": null,
+        "leak": null
+      },
+      {
+        "date": "2026-11-28",
+        "hours": 0,
+        "ahi": null,
+        "leak": null
+      },
+      {
+        "date": "2026-11-29",
+        "hours": 0,
+        "ahi": null,
+        "leak": null
+      },
+      {
+        "date": "2026-11-30",
+        "hours": 0,
+        "ahi": null,
+        "leak": null
+      },
+      {
+        "date": "2026-12-01",
+        "hours": 0,
+        "ahi": null,
+        "leak": null
+      },
+      {
+        "date": "2026-12-02",
+        "hours": 0,
+        "ahi": null,
+        "leak": null
+      },
+      {
+        "date": "2026-12-03",
+        "hours": 0,
+        "ahi": null,
+        "leak": null
+      },
+      {
+        "date": "2026-12-04",
+        "hours": 0,
+        "ahi": null,
+        "leak": null
+      }
+    ],
+    "lastSync": "2026-11-17T16:00:00.000Z",
+    "journey": [
+      {
+        "stage": "Referred to The Air Station",
+        "date": "2026-08-30",
+        "done": true
+      },
+      {
+        "stage": "Home sleep test (Itamar WatchPAT)",
+        "date": "2026-09-07",
+        "done": true
+      },
+      {
+        "stage": "Mask fitting",
+        "date": "2026-09-13",
+        "done": true
+      },
+      {
+        "stage": "CPAP trial started",
+        "date": "2026-09-13",
+        "done": true
+      },
+      {
+        "stage": "Day 3 check-in",
+        "date": "2026-09-16",
+        "done": true
+      },
+      {
+        "stage": "Day 10 check-in",
+        "date": "2026-09-23",
+        "done": true
+      },
+      {
+        "stage": "Day 17 check-in",
+        "date": "2026-09-30",
+        "done": true
+      },
+      {
+        "stage": "Trial review",
+        "date": "2026-10-13",
+        "done": true
+      },
+      {
+        "stage": "Stopped therapy",
+        "date": null,
+        "done": true
+      }
+    ],
+    "followUp": {
+      "cause": "No use for over 2 weeks, calls unanswered",
+      "action": "Message sent to reschedule a check-in",
+      "updatedAt": "2026-11-20T16:00:00.000Z",
+      "by": "Rachel Koh"
+    },
+    "notes": [
+      {
+        "id": "10294-n1",
+        "author": "Rachel Koh",
+        "org": "The Air Station",
+        "role": "Clinical support",
+        "date": "2026-09-23T19:00:00.000Z",
+        "body": "Day 10 call done. Patient reports dry mouth in the mornings. Advised to turn humidity up by one step. Will review again on day 17."
+      },
+      {
+        "id": "10294-n2",
+        "author": "Rachel Koh",
+        "org": "The Air Station",
+        "role": "Clinical support",
+        "date": "2026-11-20T16:00:00.000Z",
+        "body": "No usage for over two weeks. Two calls unanswered. Sent a message to reschedule a check-in."
+      }
+    ],
+    "reports": [
+      {
+        "id": "10294-r1",
+        "kind": "Sleep study",
+        "title": "Home sleep test report",
+        "source": "Itamar WatchPAT",
+        "date": "2026-09-07",
+        "format": "PDF"
+      },
+      {
+        "id": "10294-r2",
+        "kind": "CPAP",
+        "title": "30-day compliance report",
+        "source": "prisma CLOUD",
+        "date": "2026-12-04",
+        "format": "PDF"
+      }
+    ]
+  },
+  {
+    "id": "10301",
+    "name": "Muhammad Faiz",
+    "sex": "M",
+    "age": 42,
+    "dob": "1984-02-11",
+    "phone": "+65 9864 1332",
+    "email": "muhammad.10301@example.com",
+    "clinicId": "c1",
+    "referringDoctor": "Dr. Marcus Lee",
+    "referredOn": "2026-10-31",
+    "status": "trial",
+    "trialDay": 14,
+    "device": {
+      "brand": "ResMed",
+      "model": "AirSense 10 AutoSet",
+      "cloud": "AirView",
+      "serial": "23211030110"
+    },
+    "mask": {
+      "type": "Nasal pillows",
+      "model": "AirFit P10",
+      "size": "L"
+    },
+    "diagnosis": {
+      "studyType": "Home sleep test",
+      "vendor": "Itamar WatchPAT",
+      "date": "2026-11-12",
+      "ahi": 33.3,
+      "odi": 32,
+      "lowestSpo2": 76,
+      "totalSleepHrs": 5.9,
+      "severity": "Severe"
+    },
+    "therapy": {
+      "periodDays": 14,
+      "daysUsed": 14,
+      "daysOver4h": 13,
+      "compliancePct": 93,
+      "avgUsageHrs": 5.2,
+      "avgAhi": 2.6,
+      "leak95": 15.5,
+      "pressure95": 12.7,
+      "pressureRange": "5–15 cmH2O",
+      "lastNight": {
+        "date": "2026-12-04",
+        "hours": 4.1,
+        "ahi": 2.8,
+        "leak": 13.4
+      }
+    },
+    "nights": [
+      {
+        "date": "2026-11-21",
+        "hours": 4.5,
+        "ahi": 3,
+        "leak": 6.6
+      },
+      {
+        "date": "2026-11-22",
+        "hours": 4.3,
+        "ahi": 1.1,
+        "leak": 14.8
+      },
+      {
+        "date": "2026-11-23",
+        "hours": 6.4,
+        "ahi": 4.4,
+        "leak": 13.4
+      },
+      {
+        "date": "2026-11-24",
+        "hours": 6.5,
+        "ahi": 2.5,
+        "leak": 16.7
+      },
+      {
+        "date": "2026-11-25",
+        "hours": 5.1,
+        "ahi": 1.1,
+        "leak": 5.1
+      },
+      {
+        "date": "2026-11-26",
+        "hours": 0.1,
+        "ahi": 3.3,
+        "leak": 13.5
+      },
+      {
+        "date": "2026-11-27",
+        "hours": 4,
+        "ahi": 1.2,
+        "leak": 13.7
+      },
+      {
+        "date": "2026-11-28",
+        "hours": 6.7,
+        "ahi": 4.3,
+        "leak": 17.2
+      },
+      {
+        "date": "2026-11-29",
+        "hours": 5.7,
+        "ahi": 3.5,
+        "leak": 4.9
+      },
+      {
+        "date": "2026-11-30",
+        "hours": 5.4,
+        "ahi": 3.1,
+        "leak": 11.2
+      },
+      {
+        "date": "2026-12-01",
+        "hours": 5.9,
+        "ahi": 3,
+        "leak": 14.2
+      },
+      {
+        "date": "2026-12-02",
+        "hours": 6.6,
+        "ahi": 1.1,
+        "leak": 4.6
+      },
+      {
+        "date": "2026-12-03",
+        "hours": 6.9,
+        "ahi": 1.8,
+        "leak": 4.1
+      },
+      {
+        "date": "2026-12-04",
+        "hours": 4.1,
+        "ahi": 2.8,
+        "leak": 13.4
+      }
+    ],
+    "lastSync": "2026-12-05T15:00:00.000Z",
+    "journey": [
+      {
+        "stage": "Referred to The Air Station",
+        "date": "2026-10-31",
+        "done": true
+      },
+      {
+        "stage": "Home sleep test (Itamar WatchPAT)",
+        "date": "2026-11-12",
+        "done": true
+      },
+      {
+        "stage": "Mask fitting",
+        "date": "2026-11-21",
+        "done": true
+      },
+      {
+        "stage": "CPAP trial started",
+        "date": "2026-11-21",
+        "done": true
+      },
+      {
+        "stage": "Day 3 check-in",
+        "date": "2026-11-24",
+        "done": true
+      },
+      {
+        "stage": "Day 10 check-in",
+        "date": "2026-12-01",
+        "done": true
+      },
+      {
+        "stage": "Day 17 check-in",
+        "date": "2026-12-08",
+        "done": false
+      },
+      {
+        "stage": "Trial review",
+        "date": "2026-12-21",
+        "done": false
+      },
+      {
+        "stage": "On long-term therapy",
+        "date": null,
+        "done": false
+      }
+    ],
+    "followUp": null,
+    "notes": [
+      {
+        "id": "10301-n1",
+        "author": "Rachel Koh",
+        "org": "The Air Station",
+        "role": "Clinical support",
+        "date": "2026-12-01T19:00:00.000Z",
+        "body": "Day 10 call done. Patient reports dry mouth in the mornings. Advised to turn humidity up by one step. Will review again on day 17."
+      }
+    ],
+    "reports": [
+      {
+        "id": "10301-r1",
+        "kind": "Sleep study",
+        "title": "Home sleep test report",
+        "source": "Itamar WatchPAT",
+        "date": "2026-11-12",
+        "format": "PDF"
+      }
+    ]
+  },
+  {
+    "id": "10308",
+    "name": "Teo Jun Hao",
+    "sex": "M",
+    "age": 36,
+    "dob": "1990-03-12",
+    "phone": "+65 9404 9005",
+    "email": "teo.10308@example.com",
+    "clinicId": "c1",
+    "referringDoctor": "Dr. Farah Hassan",
+    "referredOn": "2026-04-11",
+    "status": "compliant",
+    "trialDay": null,
+    "device": {
+      "brand": "ResMed",
+      "model": "AirSense 11 AutoSet",
+      "cloud": "AirView",
+      "serial": "23211030811"
+    },
+    "mask": {
+      "type": "Nasal pillows",
+      "model": "AirFit P10",
+      "size": "L"
+    },
+    "diagnosis": {
+      "studyType": "Home sleep test",
+      "vendor": "Itamar WatchPAT",
+      "date": "2026-04-18",
+      "ahi": 23.1,
+      "odi": 16.2,
+      "lowestSpo2": 80,
+      "totalSleepHrs": 5.1,
+      "severity": "Moderate"
+    },
+    "therapy": {
+      "periodDays": 30,
+      "daysUsed": 30,
+      "daysOver4h": 29,
+      "compliancePct": 97,
+      "avgUsageHrs": 5.9,
+      "avgAhi": 2.7,
+      "leak95": 15.6,
+      "pressure95": 13.3,
+      "pressureRange": "5–15 cmH2O",
+      "lastNight": {
+        "date": "2026-12-04",
+        "hours": 5.7,
+        "ahi": 4.6,
+        "leak": 12.8
+      }
+    },
+    "nights": [
+      {
+        "date": "2026-11-05",
+        "hours": 7.5,
+        "ahi": 1.1,
+        "leak": 16.7
+      },
+      {
+        "date": "2026-11-06",
+        "hours": 6.4,
+        "ahi": 1.1,
+        "leak": 16.5
+      },
+      {
+        "date": "2026-11-07",
+        "hours": 5.3,
+        "ahi": 3.5,
+        "leak": 8.9
+      },
+      {
+        "date": "2026-11-08",
+        "hours": 5.8,
+        "ahi": 4.9,
+        "leak": 15.5
+      },
+      {
+        "date": "2026-11-09",
+        "hours": 7.3,
+        "ahi": 1.2,
+        "leak": 7.8
+      },
+      {
+        "date": "2026-11-10",
+        "hours": 6.2,
+        "ahi": 1.5,
+        "leak": 12.2
+      },
+      {
+        "date": "2026-11-11",
+        "hours": 5.8,
+        "ahi": 3.4,
+        "leak": 15.8
+      },
+      {
+        "date": "2026-11-12",
+        "hours": 4.9,
+        "ahi": 1.7,
+        "leak": 7.3
+      },
+      {
+        "date": "2026-11-13",
+        "hours": 2.8,
+        "ahi": 3.9,
+        "leak": 13.2
+      },
+      {
+        "date": "2026-11-14",
+        "hours": 4.7,
+        "ahi": 3.4,
+        "leak": 16.2
+      },
+      {
+        "date": "2026-11-15",
+        "hours": 5.9,
+        "ahi": 2.5,
+        "leak": 14.8
+      },
+      {
+        "date": "2026-11-16",
+        "hours": 7.5,
+        "ahi": 1.2,
+        "leak": 5.9
+      },
+      {
+        "date": "2026-11-17",
+        "hours": 7.2,
+        "ahi": 3.5,
+        "leak": 5.6
+      },
+      {
+        "date": "2026-11-18",
+        "hours": 5.9,
+        "ahi": 4,
+        "leak": 13.1
+      },
+      {
+        "date": "2026-11-19",
+        "hours": 4.8,
+        "ahi": 1.4,
+        "leak": 10
+      },
+      {
+        "date": "2026-11-20",
+        "hours": 6.6,
+        "ahi": 4.3,
+        "leak": 16.8
+      },
+      {
+        "date": "2026-11-21",
+        "hours": 6.9,
+        "ahi": 2.3,
+        "leak": 13.6
+      },
+      {
+        "date": "2026-11-22",
+        "hours": 6.8,
+        "ahi": 3,
+        "leak": 13
+      },
+      {
+        "date": "2026-11-23",
+        "hours": 6.4,
+        "ahi": 1.7,
+        "leak": 16.4
+      },
+      {
+        "date": "2026-11-24",
+        "hours": 5.2,
+        "ahi": 2.5,
+        "leak": 6
+      },
+      {
+        "date": "2026-11-25",
+        "hours": 5.2,
+        "ahi": 2.5,
+        "leak": 16.2
+      },
+      {
+        "date": "2026-11-26",
+        "hours": 6.9,
+        "ahi": 1.4,
+        "leak": 13.4
+      },
+      {
+        "date": "2026-11-27",
+        "hours": 4.5,
+        "ahi": 3.9,
+        "leak": 9.6
+      },
+      {
+        "date": "2026-11-28",
+        "hours": 4.6,
+        "ahi": 1.9,
+        "leak": 10.4
+      },
+      {
+        "date": "2026-11-29",
+        "hours": 6.4,
+        "ahi": 3.5,
+        "leak": 4.5
+      },
+      {
+        "date": "2026-11-30",
+        "hours": 5.2,
+        "ahi": 4.8,
+        "leak": 5.4
+      },
+      {
+        "date": "2026-12-01",
+        "hours": 6.6,
+        "ahi": 2.1,
+        "leak": 17.3
+      },
+      {
+        "date": "2026-12-02",
+        "hours": 5.2,
+        "ahi": 4.3,
+        "leak": 9.7
+      },
+      {
+        "date": "2026-12-03",
+        "hours": 5.4,
+        "ahi": 1.2,
+        "leak": 15.5
+      },
+      {
+        "date": "2026-12-04",
+        "hours": 5.7,
+        "ahi": 4.6,
+        "leak": 12.8
+      }
+    ],
+    "lastSync": "2026-12-05T10:00:00.000Z",
+    "journey": [
+      {
+        "stage": "Referred to The Air Station",
+        "date": "2026-04-11",
+        "done": true
+      },
+      {
+        "stage": "Home sleep test (Itamar WatchPAT)",
+        "date": "2026-04-18",
+        "done": true
+      },
+      {
+        "stage": "Mask fitting",
+        "date": "2026-04-24",
+        "done": true
+      },
+      {
+        "stage": "CPAP trial started",
+        "date": "2026-04-24",
+        "done": true
+      },
+      {
+        "stage": "Day 3 check-in",
+        "date": "2026-04-27",
+        "done": true
+      },
+      {
+        "stage": "Day 10 check-in",
+        "date": "2026-05-04",
+        "done": true
+      },
+      {
+        "stage": "Day 17 check-in",
+        "date": "2026-05-11",
+        "done": true
+      },
+      {
+        "stage": "Trial review",
+        "date": "2026-05-24",
+        "done": true
+      },
+      {
+        "stage": "On long-term therapy",
+        "date": null,
+        "done": true
+      }
+    ],
+    "followUp": null,
+    "notes": [
+      {
+        "id": "10308-n1",
+        "author": "Rachel Koh",
+        "org": "The Air Station",
+        "role": "Clinical support",
+        "date": "2026-05-04T19:00:00.000Z",
+        "body": "Day 10 call done. Patient reports dry mouth in the mornings. Advised to turn humidity up by one step. Will review again on day 17."
+      },
+      {
+        "id": "10308-n2",
+        "author": "Dr. Farah Hassan",
+        "org": "Clinic",
+        "role": "Doctor",
+        "date": "2026-11-30T16:00:00.000Z",
+        "body": "Seen in clinic. Reports better daytime alertness and BP is down on home readings. Continue current settings."
+      }
+    ],
+    "reports": [
+      {
+        "id": "10308-r1",
+        "kind": "Sleep study",
+        "title": "Home sleep test report",
+        "source": "Itamar WatchPAT",
+        "date": "2026-04-18",
+        "format": "PDF"
+      },
+      {
+        "id": "10308-r2",
+        "kind": "CPAP",
+        "title": "30-day compliance report",
+        "source": "AirView",
+        "date": "2026-12-04",
+        "format": "PDF"
+      },
+      {
+        "id": "10308-r3",
+        "kind": "CPAP",
+        "title": "30-day compliance report",
+        "source": "AirView",
+        "date": "2026-11-04",
+        "format": "PDF"
+      }
+    ]
+  },
+  {
+    "id": "10315",
+    "name": "Ang Li Hua",
+    "sex": "F",
+    "age": 69,
+    "dob": "1957-04-13",
+    "phone": "+65 9893 4777",
+    "email": "ang.10315@example.com",
+    "clinicId": "c1",
+    "referringDoctor": "Dr. Alicia Tan",
+    "referredOn": "2026-08-21",
+    "status": "non_compliant",
+    "trialDay": null,
+    "device": {
+      "brand": "ResMed",
+      "model": "AirSense 10 AutoSet",
+      "cloud": "AirView",
+      "serial": "23211031512"
+    },
+    "mask": {
+      "type": "Full face",
+      "model": "AirFit F30",
+      "size": "S"
+    },
+    "diagnosis": {
+      "studyType": "In-lab polysomnography",
+      "vendor": "Hospital sleep lab",
+      "date": "2026-09-06",
+      "ahi": 30.6,
+      "odi": 26,
+      "lowestSpo2": 78,
+      "totalSleepHrs": 6.9,
+      "severity": "Severe"
+    },
+    "therapy": {
+      "periodDays": 30,
+      "daysUsed": 30,
+      "daysOver4h": 13,
+      "compliancePct": 43,
+      "avgUsageHrs": 2.9,
+      "avgAhi": 5.9,
+      "leak95": 26.8,
+      "pressure95": 14.6,
+      "pressureRange": "5–15 cmH2O",
+      "lastNight": {
+        "date": "2026-12-04",
+        "hours": 0.6,
+        "ahi": 8.9,
+        "leak": 20
+      }
+    },
+    "nights": [
+      {
+        "date": "2026-11-05",
+        "hours": 5.3,
+        "ahi": 5.6,
+        "leak": 19.4
+      },
+      {
+        "date": "2026-11-06",
+        "hours": 5.1,
+        "ahi": 8.5,
+        "leak": 12.4
+      },
+      {
+        "date": "2026-11-07",
+        "hours": 5.8,
+        "ahi": 7.4,
+        "leak": 23.3
+      },
+      {
+        "date": "2026-11-08",
+        "hours": 5.1,
+        "ahi": 8.8,
+        "leak": 6.6
+      },
+      {
+        "date": "2026-11-09",
+        "hours": 4.2,
+        "ahi": 9.5,
+        "leak": 8.1
+      },
+      {
+        "date": "2026-11-10",
+        "hours": 3.9,
+        "ahi": 5.7,
+        "leak": 15.9
+      },
+      {
+        "date": "2026-11-11",
+        "hours": 1.7,
+        "ahi": 1.6,
+        "leak": 15.9
+      },
+      {
+        "date": "2026-11-12",
+        "hours": 0.1,
+        "ahi": 2.7,
+        "leak": 18.7
+      },
+      {
+        "date": "2026-11-13",
+        "hours": 5.5,
+        "ahi": 2.9,
+        "leak": 5.4
+      },
+      {
+        "date": "2026-11-14",
+        "hours": 0.2,
+        "ahi": 9.1,
+        "leak": 25.8
+      },
+      {
+        "date": "2026-11-15",
+        "hours": 5.8,
+        "ahi": 9.8,
+        "leak": 26.2
+      },
+      {
+        "date": "2026-11-16",
+        "hours": 1.8,
+        "ahi": 5.6,
+        "leak": 29.8
+      },
+      {
+        "date": "2026-11-17",
+        "hours": 2.1,
+        "ahi": 2.4,
+        "leak": 29.4
+      },
+      {
+        "date": "2026-11-18",
+        "hours": 1.2,
+        "ahi": 1.3,
+        "leak": 10
+      },
+      {
+        "date": "2026-11-19",
+        "hours": 5.2,
+        "ahi": 8.8,
+        "leak": 13.7
+      },
+      {
+        "date": "2026-11-20",
+        "hours": 5.4,
+        "ahi": 5.5,
+        "leak": 29.4
+      },
+      {
+        "date": "2026-11-21",
+        "hours": 4.4,
+        "ahi": 5.5,
+        "leak": 13.1
+      },
+      {
+        "date": "2026-11-22",
+        "hours": 0.1,
+        "ahi": 5.4,
+        "leak": 13.2
+      },
+      {
+        "date": "2026-11-23",
+        "hours": 2,
+        "ahi": 5.8,
+        "leak": 27.1
+      },
+      {
+        "date": "2026-11-24",
+        "hours": 0.6,
+        "ahi": 8.2,
+        "leak": 10.9
+      },
+      {
+        "date": "2026-11-25",
+        "hours": 4.3,
+        "ahi": 7.1,
+        "leak": 17.1
+      },
+      {
+        "date": "2026-11-26",
+        "hours": 0.3,
+        "ahi": 4.6,
+        "leak": 17
+      },
+      {
+        "date": "2026-11-27",
+        "hours": 3.3,
+        "ahi": 8.4,
+        "leak": 7.8
+      },
+      {
+        "date": "2026-11-28",
+        "hours": 4.2,
+        "ahi": 6.4,
+        "leak": 17.9
+      },
+      {
+        "date": "2026-11-29",
+        "hours": 1.4,
+        "ahi": 1,
+        "leak": 15.3
+      },
+      {
+        "date": "2026-11-30",
+        "hours": 4.4,
+        "ahi": 7.5,
+        "leak": 17
+      },
+      {
+        "date": "2026-12-01",
+        "hours": 1.2,
+        "ahi": 5,
+        "leak": 29.2
+      },
+      {
+        "date": "2026-12-02",
+        "hours": 1,
+        "ahi": 2.9,
+        "leak": 6.7
+      },
+      {
+        "date": "2026-12-03",
+        "hours": 1.9,
+        "ahi": 3.6,
+        "leak": 29.5
+      },
+      {
+        "date": "2026-12-04",
+        "hours": 0.6,
+        "ahi": 8.9,
+        "leak": 20
+      }
+    ],
+    "lastSync": "2026-12-05T07:00:00.000Z",
+    "journey": [
+      {
+        "stage": "Referred to The Air Station",
+        "date": "2026-08-21",
+        "done": true
+      },
+      {
+        "stage": "In-lab polysomnography (Hospital sleep lab)",
+        "date": "2026-09-06",
+        "done": true
+      },
+      {
+        "stage": "Mask fitting",
+        "date": "2026-09-12",
+        "done": true
+      },
+      {
+        "stage": "CPAP trial started",
+        "date": "2026-09-12",
+        "done": true
+      },
+      {
+        "stage": "Day 3 check-in",
+        "date": "2026-09-15",
+        "done": true
+      },
+      {
+        "stage": "Day 10 check-in",
+        "date": "2026-09-22",
+        "done": true
+      },
+      {
+        "stage": "Day 17 check-in",
+        "date": "2026-09-29",
+        "done": true
+      },
+      {
+        "stage": "Trial review",
+        "date": "2026-10-12",
+        "done": true
+      },
+      {
+        "stage": "On long-term therapy",
+        "date": null,
+        "done": false
+      }
+    ],
+    "followUp": {
+      "cause": "High mask leak, air blowing into the eyes",
+      "action": "Refit booked to try a smaller cushion size",
+      "updatedAt": "2026-12-02T16:00:00.000Z",
+      "by": "Rachel Koh"
+    },
+    "notes": [
+      {
+        "id": "10315-n1",
+        "author": "Rachel Koh",
+        "org": "The Air Station",
+        "role": "Clinical support",
+        "date": "2026-09-22T19:00:00.000Z",
+        "body": "Day 10 call done. Patient reports dry mouth in the mornings. Advised to turn humidity up by one step. Will review again on day 17."
+      },
+      {
+        "id": "10315-n2",
+        "author": "Rachel Koh",
+        "org": "The Air Station",
+        "role": "Clinical support",
+        "date": "2026-12-02T16:00:00.000Z",
+        "body": "High mask leak on most nights and air blowing into the eyes. Booked a refit to try a smaller cushion size. Usage below 4 hours on most nights so far."
+      }
+    ],
+    "reports": [
+      {
+        "id": "10315-r1",
+        "kind": "Sleep study",
+        "title": "In-lab polysomnography report",
+        "source": "Hospital sleep lab",
+        "date": "2026-09-06",
+        "format": "PDF"
+      },
+      {
+        "id": "10315-r2",
+        "kind": "CPAP",
+        "title": "30-day compliance report",
+        "source": "AirView",
+        "date": "2026-12-04",
+        "format": "PDF"
+      }
+    ]
+  },
+  {
+    "id": "10322",
+    "name": "Ravi Shankar",
+    "sex": "M",
+    "age": 57,
+    "dob": "1969-05-14",
+    "phone": "+65 9819 7855",
+    "email": "ravi.10322@example.com",
+    "clinicId": "c1",
+    "referringDoctor": "Dr. Marcus Lee",
+    "referredOn": "2026-01-06",
+    "status": "compliant",
+    "trialDay": null,
+    "device": {
+      "brand": "Löwenstein",
+      "model": "prisma SMART max",
+      "cloud": "prisma CLOUD",
+      "serial": "LW1032213"
+    },
+    "mask": {
+      "type": "Full face",
+      "model": "AirFit F30",
+      "size": "M"
+    },
+    "diagnosis": {
+      "studyType": "In-lab polysomnography",
+      "vendor": "Hospital sleep lab",
+      "date": "2026-01-13",
+      "ahi": 33.6,
+      "odi": 23.8,
+      "lowestSpo2": 75,
+      "totalSleepHrs": 5.6,
+      "severity": "Severe"
+    },
+    "therapy": {
+      "periodDays": 30,
+      "daysUsed": 30,
+      "daysOver4h": 30,
+      "compliancePct": 100,
+      "avgUsageHrs": 6.3,
+      "avgAhi": 3,
+      "leak95": 27,
+      "pressure95": 11.4,
+      "pressureRange": "5–15 cmH2O",
+      "lastNight": {
+        "date": "2026-12-04",
+        "hours": 5.1,
+        "ahi": 2.8,
+        "leak": 19
+      }
+    },
+    "nights": [
+      {
+        "date": "2026-11-05",
+        "hours": 6.6,
+        "ahi": 3.4,
+        "leak": 12.3
+      },
+      {
+        "date": "2026-11-06",
+        "hours": 7.1,
+        "ahi": 5,
+        "leak": 19.8
+      },
+      {
+        "date": "2026-11-07",
+        "hours": 7,
+        "ahi": 1.8,
+        "leak": 19.2
+      },
+      {
+        "date": "2026-11-08",
+        "hours": 7.4,
+        "ahi": 3.7,
+        "leak": 27.3
+      },
+      {
+        "date": "2026-11-09",
+        "hours": 6.9,
+        "ahi": 4.3,
+        "leak": 5.8
+      },
+      {
+        "date": "2026-11-10",
+        "hours": 7.2,
+        "ahi": 3.7,
+        "leak": 4.5
+      },
+      {
+        "date": "2026-11-11",
+        "hours": 6.3,
+        "ahi": 3.4,
+        "leak": 4.3
+      },
+      {
+        "date": "2026-11-12",
+        "hours": 7.3,
+        "ahi": 3.1,
+        "leak": 8.1
+      },
+      {
+        "date": "2026-11-13",
+        "hours": 6.5,
+        "ahi": 1.1,
+        "leak": 18.5
+      },
+      {
+        "date": "2026-11-14",
+        "hours": 5.5,
+        "ahi": 2.5,
+        "leak": 19
+      },
+      {
+        "date": "2026-11-15",
+        "hours": 7.1,
+        "ahi": 1.7,
+        "leak": 27.6
+      },
+      {
+        "date": "2026-11-16",
+        "hours": 6.1,
+        "ahi": 4.7,
+        "leak": 20.6
+      },
+      {
+        "date": "2026-11-17",
+        "hours": 5,
+        "ahi": 4.9,
+        "leak": 6.6
+      },
+      {
+        "date": "2026-11-18",
+        "hours": 5.7,
+        "ahi": 1.8,
+        "leak": 18.9
+      },
+      {
+        "date": "2026-11-19",
+        "hours": 6.8,
+        "ahi": 1.4,
+        "leak": 27.2
+      },
+      {
+        "date": "2026-11-20",
+        "hours": 7,
+        "ahi": 4.2,
+        "leak": 22
+      },
+      {
+        "date": "2026-11-21",
+        "hours": 7.3,
+        "ahi": 1.6,
+        "leak": 16.9
+      },
+      {
+        "date": "2026-11-22",
+        "hours": 6.8,
+        "ahi": 2.1,
+        "leak": 13.2
+      },
+      {
+        "date": "2026-11-23",
+        "hours": 6.1,
+        "ahi": 2.1,
+        "leak": 20.9
+      },
+      {
+        "date": "2026-11-24",
+        "hours": 6.4,
+        "ahi": 2.2,
+        "leak": 27.4
+      },
+      {
+        "date": "2026-11-25",
+        "hours": 5.2,
+        "ahi": 4.3,
+        "leak": 28.8
+      },
+      {
+        "date": "2026-11-26",
+        "hours": 5.1,
+        "ahi": 1.9,
+        "leak": 7.3
+      },
+      {
+        "date": "2026-11-27",
+        "hours": 6.7,
+        "ahi": 4.7,
+        "leak": 4.6
+      },
+      {
+        "date": "2026-11-28",
+        "hours": 6.1,
+        "ahi": 1.2,
+        "leak": 5
+      },
+      {
+        "date": "2026-11-29",
+        "hours": 6.4,
+        "ahi": 1,
+        "leak": 14.3
+      },
+      {
+        "date": "2026-11-30",
+        "hours": 5.5,
+        "ahi": 2.8,
+        "leak": 22.4
+      },
+      {
+        "date": "2026-12-01",
+        "hours": 4.5,
+        "ahi": 4.9,
+        "leak": 24.6
+      },
+      {
+        "date": "2026-12-02",
+        "hours": 7.5,
+        "ahi": 2.6,
+        "leak": 9.2
+      },
+      {
+        "date": "2026-12-03",
+        "hours": 4.7,
+        "ahi": 3.9,
+        "leak": 30
+      },
+      {
+        "date": "2026-12-04",
+        "hours": 5.1,
+        "ahi": 2.8,
+        "leak": 19
+      }
+    ],
+    "lastSync": "2026-12-05T19:00:00.000Z",
+    "journey": [
+      {
+        "stage": "Referred to The Air Station",
+        "date": "2026-01-06",
+        "done": true
+      },
+      {
+        "stage": "In-lab polysomnography (Hospital sleep lab)",
+        "date": "2026-01-13",
+        "done": true
+      },
+      {
+        "stage": "Mask fitting",
+        "date": "2026-01-19",
+        "done": true
+      },
+      {
+        "stage": "CPAP trial started",
+        "date": "2026-01-19",
+        "done": true
+      },
+      {
+        "stage": "Day 3 check-in",
+        "date": "2026-01-22",
+        "done": true
+      },
+      {
+        "stage": "Day 10 check-in",
+        "date": "2026-01-29",
+        "done": true
+      },
+      {
+        "stage": "Day 17 check-in",
+        "date": "2026-02-05",
+        "done": true
+      },
+      {
+        "stage": "Trial review",
+        "date": "2026-02-18",
+        "done": true
+      },
+      {
+        "stage": "On long-term therapy",
+        "date": null,
+        "done": true
+      }
+    ],
+    "followUp": null,
+    "notes": [
+      {
+        "id": "10322-n1",
+        "author": "Rachel Koh",
+        "org": "The Air Station",
+        "role": "Clinical support",
+        "date": "2026-01-29T19:00:00.000Z",
+        "body": "Day 10 call done. Patient reports dry mouth in the mornings. Advised to turn humidity up by one step. Will review again on day 17."
+      },
+      {
+        "id": "10322-n2",
+        "author": "Dr. Marcus Lee",
+        "org": "Clinic",
+        "role": "Doctor",
+        "date": "2026-11-30T16:00:00.000Z",
+        "body": "Seen in clinic. Reports better daytime alertness and BP is down on home readings. Continue current settings."
+      }
+    ],
+    "reports": [
+      {
+        "id": "10322-r1",
+        "kind": "Sleep study",
+        "title": "In-lab polysomnography report",
+        "source": "Hospital sleep lab",
+        "date": "2026-01-13",
+        "format": "PDF"
+      },
+      {
+        "id": "10322-r2",
+        "kind": "CPAP",
+        "title": "30-day compliance report",
+        "source": "prisma CLOUD",
+        "date": "2026-12-04",
+        "format": "PDF"
+      },
+      {
+        "id": "10322-r3",
+        "kind": "CPAP",
+        "title": "30-day compliance report",
+        "source": "prisma CLOUD",
+        "date": "2026-11-04",
+        "format": "PDF"
+      }
+    ]
+  },
+  {
+    "id": "10329",
+    "name": "Koh Siew Ping",
+    "sex": "F",
+    "age": 48,
+    "dob": "1978-06-15",
+    "phone": "+65 9340 9779",
+    "email": "koh.10329@example.com",
+    "clinicId": "c2",
+    "referringDoctor": "Dr. Farah Hassan",
+    "referredOn": "2026-10-25",
+    "status": "trial",
+    "trialDay": 18,
+    "device": {
+      "brand": "ResMed",
+      "model": "AirSense 10 AutoSet",
+      "cloud": "AirView",
+      "serial": "23211032914"
+    },
+    "mask": {
+      "type": "Full face",
+      "model": "JOYCEone",
+      "size": "S"
+    },
+    "diagnosis": {
+      "studyType": "Home sleep test",
+      "vendor": "Somfit",
+      "date": "2026-11-08",
+      "ahi": 45.6,
+      "odi": 32.1,
+      "lowestSpo2": 73,
+      "totalSleepHrs": 6,
+      "severity": "Severe"
+    },
+    "therapy": {
+      "periodDays": 18,
+      "daysUsed": 17,
+      "daysOver4h": 14,
+      "compliancePct": 78,
+      "avgUsageHrs": 4.8,
+      "avgAhi": 3.3,
+      "leak95": 26.6,
+      "pressure95": 11.9,
+      "pressureRange": "5–15 cmH2O",
+      "lastNight": {
+        "date": "2026-12-04",
+        "hours": 4.6,
+        "ahi": 4.9,
+        "leak": 15.4
+      }
+    },
+    "nights": [
+      {
+        "date": "2026-11-17",
+        "hours": 4,
+        "ahi": 2.4,
+        "leak": 23.5
+      },
+      {
+        "date": "2026-11-18",
+        "hours": 6.7,
+        "ahi": 1.5,
+        "leak": 12.4
+      },
+      {
+        "date": "2026-11-19",
+        "hours": 0.7,
+        "ahi": 3.5,
+        "leak": 25.3
+      },
+      {
+        "date": "2026-11-20",
+        "hours": 3.1,
+        "ahi": 2.8,
+        "leak": 11.8
+      },
+      {
+        "date": "2026-11-21",
+        "hours": 4.9,
+        "ahi": 4.2,
+        "leak": 11.2
+      },
+      {
+        "date": "2026-11-22",
+        "hours": 5.2,
+        "ahi": 1.7,
+        "leak": 9.2
+      },
+      {
+        "date": "2026-11-23",
+        "hours": 6.9,
+        "ahi": 4.9,
+        "leak": 6.9
+      },
+      {
+        "date": "2026-11-24",
+        "hours": 5.7,
+        "ahi": 3.5,
+        "leak": 19.8
+      },
+      {
+        "date": "2026-11-25",
+        "hours": 3.2,
+        "ahi": 4.1,
+        "leak": 11.2
+      },
+      {
+        "date": "2026-11-26",
+        "hours": 6.8,
+        "ahi": 1.4,
+        "leak": 22.8
+      },
+      {
+        "date": "2026-11-27",
+        "hours": 5.3,
+        "ahi": 2.3,
+        "leak": 24
+      },
+      {
+        "date": "2026-11-28",
+        "hours": 6.5,
+        "ahi": 4.6,
+        "leak": 27.2
+      },
+      {
+        "date": "2026-11-29",
+        "hours": 5.2,
+        "ahi": 1.5,
+        "leak": 15.1
+      },
+      {
+        "date": "2026-11-30",
+        "hours": 0,
+        "ahi": null,
+        "leak": null
+      },
+      {
+        "date": "2026-12-01",
+        "hours": 6.5,
+        "ahi": 4.5,
+        "leak": 28
+      },
+      {
+        "date": "2026-12-02",
+        "hours": 6,
+        "ahi": 3.4,
+        "leak": 25.1
+      },
+      {
+        "date": "2026-12-03",
+        "hours": 4.3,
+        "ahi": 4.9,
+        "leak": 29.6
+      },
+      {
+        "date": "2026-12-04",
+        "hours": 4.6,
+        "ahi": 4.9,
+        "leak": 15.4
+      }
+    ],
+    "lastSync": "2026-12-05T11:00:00.000Z",
+    "journey": [
+      {
+        "stage": "Referred to The Air Station",
+        "date": "2026-10-25",
+        "done": true
+      },
+      {
+        "stage": "Home sleep test (Somfit)",
+        "date": "2026-11-08",
+        "done": true
+      },
+      {
+        "stage": "Mask fitting",
+        "date": "2026-11-17",
+        "done": true
+      },
+      {
+        "stage": "CPAP trial started",
+        "date": "2026-11-17",
+        "done": true
+      },
+      {
+        "stage": "Day 3 check-in",
+        "date": "2026-11-20",
+        "done": true
+      },
+      {
+        "stage": "Day 10 check-in",
+        "date": "2026-11-27",
+        "done": true
+      },
+      {
+        "stage": "Day 17 check-in",
+        "date": "2026-12-04",
+        "done": true
+      },
+      {
+        "stage": "Trial review",
+        "date": "2026-12-17",
+        "done": false
+      },
+      {
+        "stage": "On long-term therapy",
+        "date": null,
+        "done": false
+      }
+    ],
+    "followUp": null,
+    "notes": [
+      {
+        "id": "10329-n1",
+        "author": "Rachel Koh",
+        "org": "The Air Station",
+        "role": "Clinical support",
+        "date": "2026-11-27T19:00:00.000Z",
+        "body": "Day 10 call done. Patient reports dry mouth in the mornings. Advised to turn humidity up by one step. Will review again on day 17."
+      }
+    ],
+    "reports": [
+      {
+        "id": "10329-r1",
+        "kind": "Sleep study",
+        "title": "Home sleep test report",
+        "source": "Somfit",
+        "date": "2026-11-08",
+        "format": "PDF"
+      }
+    ]
+  },
+  {
+    "id": "10336",
+    "name": "Low Chee Keong",
+    "sex": "M",
+    "age": 60,
+    "dob": "1966-07-16",
+    "phone": "+65 9980 8600",
+    "email": "low.10336@example.com",
+    "clinicId": "c1",
+    "referringDoctor": "Dr. Alicia Tan",
+    "referredOn": "2026-08-12",
+    "status": "compliant",
+    "trialDay": null,
+    "device": {
+      "brand": "Löwenstein",
+      "model": "prisma SMART max",
+      "cloud": "prisma CLOUD",
+      "serial": "LW1033615"
+    },
+    "mask": {
+      "type": "Full face",
+      "model": "AirFit F30",
+      "size": "S"
+    },
+    "diagnosis": {
+      "studyType": "In-lab polysomnography",
+      "vendor": "Hospital sleep lab",
+      "date": "2026-08-26",
+      "ahi": 38.9,
+      "odi": 38.5,
+      "lowestSpo2": 72,
+      "totalSleepHrs": 7.3,
+      "severity": "Severe"
+    },
+    "therapy": {
+      "periodDays": 30,
+      "daysUsed": 30,
+      "daysOver4h": 28,
+      "compliancePct": 93,
+      "avgUsageHrs": 5.7,
+      "avgAhi": 2.8,
+      "leak95": 24.1,
+      "pressure95": 9.4,
+      "pressureRange": "5–15 cmH2O",
+      "lastNight": {
+        "date": "2026-12-04",
+        "hours": 6.2,
+        "ahi": 3.8,
+        "leak": 24.3
+      }
+    },
+    "nights": [
+      {
+        "date": "2026-11-05",
+        "hours": 5.1,
+        "ahi": 4.3,
+        "leak": 15.6
+      },
+      {
+        "date": "2026-11-06",
+        "hours": 4.6,
+        "ahi": 1.9,
+        "leak": 10.4
+      },
+      {
+        "date": "2026-11-07",
+        "hours": 6.7,
+        "ahi": 3.9,
+        "leak": 20.2
+      },
+      {
+        "date": "2026-11-08",
+        "hours": 5.4,
+        "ahi": 2,
+        "leak": 21
+      },
+      {
+        "date": "2026-11-09",
+        "hours": 4.9,
+        "ahi": 1.1,
+        "leak": 18.7
+      },
+      {
+        "date": "2026-11-10",
+        "hours": 5.1,
+        "ahi": 3.5,
+        "leak": 15.1
+      },
+      {
+        "date": "2026-11-11",
+        "hours": 4.9,
+        "ahi": 1.6,
+        "leak": 23.9
+      },
+      {
+        "date": "2026-11-12",
+        "hours": 7.5,
+        "ahi": 4,
+        "leak": 22.7
+      },
+      {
+        "date": "2026-11-13",
+        "hours": 5.2,
+        "ahi": 1.8,
+        "leak": 9.3
+      },
+      {
+        "date": "2026-11-14",
+        "hours": 7.2,
+        "ahi": 1.8,
+        "leak": 14.6
+      },
+      {
+        "date": "2026-11-15",
+        "hours": 6.3,
+        "ahi": 1.3,
+        "leak": 25.9
+      },
+      {
+        "date": "2026-11-16",
+        "hours": 5.4,
+        "ahi": 2.3,
+        "leak": 9.4
+      },
+      {
+        "date": "2026-11-17",
+        "hours": 6.6,
+        "ahi": 4.2,
+        "leak": 24
+      },
+      {
+        "date": "2026-11-18",
+        "hours": 0.3,
+        "ahi": 1.7,
+        "leak": 10.1
+      },
+      {
+        "date": "2026-11-19",
+        "hours": 6.9,
+        "ahi": 1.5,
+        "leak": 26.8
+      },
+      {
+        "date": "2026-11-20",
+        "hours": 7.6,
+        "ahi": 4.4,
+        "leak": 21.8
+      },
+      {
+        "date": "2026-11-21",
+        "hours": 6.6,
+        "ahi": 4.3,
+        "leak": 16.3
+      },
+      {
+        "date": "2026-11-22",
+        "hours": 5,
+        "ahi": 2.2,
+        "leak": 11.7
+      },
+      {
+        "date": "2026-11-23",
+        "hours": 6.2,
+        "ahi": 2.2,
+        "leak": 6.1
+      },
+      {
+        "date": "2026-11-24",
+        "hours": 5.1,
+        "ahi": 3.9,
+        "leak": 7.6
+      },
+      {
+        "date": "2026-11-25",
+        "hours": 7.3,
+        "ahi": 1.9,
+        "leak": 8.4
+      },
+      {
+        "date": "2026-11-26",
+        "hours": 7.4,
+        "ahi": 4.9,
+        "leak": 12.7
+      },
+      {
+        "date": "2026-11-27",
+        "hours": 6,
+        "ahi": 1.6,
+        "leak": 10.6
+      },
+      {
+        "date": "2026-11-28",
+        "hours": 6.1,
+        "ahi": 1.9,
+        "leak": 10.9
+      },
+      {
+        "date": "2026-11-29",
+        "hours": 6.3,
+        "ahi": 4.2,
+        "leak": 15.4
+      },
+      {
+        "date": "2026-11-30",
+        "hours": 2.3,
+        "ahi": 1.3,
+        "leak": 19.9
+      },
+      {
+        "date": "2026-12-01",
+        "hours": 4.5,
+        "ahi": 4.2,
+        "leak": 22.4
+      },
+      {
+        "date": "2026-12-02",
+        "hours": 6.7,
+        "ahi": 2.8,
+        "leak": 8.1
+      },
+      {
+        "date": "2026-12-03",
+        "hours": 7.1,
+        "ahi": 2.2,
+        "leak": 22.9
+      },
+      {
+        "date": "2026-12-04",
+        "hours": 6.2,
+        "ahi": 3.8,
+        "leak": 24.3
+      }
+    ],
+    "lastSync": "2026-12-05T09:00:00.000Z",
+    "journey": [
+      {
+        "stage": "Referred to The Air Station",
+        "date": "2026-08-12",
+        "done": true
+      },
+      {
+        "stage": "In-lab polysomnography (Hospital sleep lab)",
+        "date": "2026-08-26",
+        "done": true
+      },
+      {
+        "stage": "Mask fitting",
+        "date": "2026-09-01",
+        "done": true
+      },
+      {
+        "stage": "CPAP trial started",
+        "date": "2026-09-01",
+        "done": true
+      },
+      {
+        "stage": "Day 3 check-in",
+        "date": "2026-09-04",
+        "done": true
+      },
+      {
+        "stage": "Day 10 check-in",
+        "date": "2026-09-11",
+        "done": true
+      },
+      {
+        "stage": "Day 17 check-in",
+        "date": "2026-09-18",
+        "done": true
+      },
+      {
+        "stage": "Trial review",
+        "date": "2026-10-01",
+        "done": true
+      },
+      {
+        "stage": "On long-term therapy",
+        "date": null,
+        "done": true
+      }
+    ],
+    "followUp": null,
+    "notes": [
+      {
+        "id": "10336-n1",
+        "author": "Rachel Koh",
+        "org": "The Air Station",
+        "role": "Clinical support",
+        "date": "2026-09-11T19:00:00.000Z",
+        "body": "Day 10 call done. Patient reports dry mouth in the mornings. Advised to turn humidity up by one step. Will review again on day 17."
+      },
+      {
+        "id": "10336-n2",
+        "author": "Dr. Alicia Tan",
+        "org": "Clinic",
+        "role": "Doctor",
+        "date": "2026-11-30T16:00:00.000Z",
+        "body": "Seen in clinic. Reports better daytime alertness and BP is down on home readings. Continue current settings."
+      }
+    ],
+    "reports": [
+      {
+        "id": "10336-r1",
+        "kind": "Sleep study",
+        "title": "In-lab polysomnography report",
+        "source": "Hospital sleep lab",
+        "date": "2026-08-26",
+        "format": "PDF"
+      },
+      {
+        "id": "10336-r2",
+        "kind": "CPAP",
+        "title": "30-day compliance report",
+        "source": "prisma CLOUD",
+        "date": "2026-12-04",
+        "format": "PDF"
+      },
+      {
+        "id": "10336-r3",
+        "kind": "CPAP",
+        "title": "30-day compliance report",
+        "source": "prisma CLOUD",
+        "date": "2026-11-04",
+        "format": "PDF"
+      }
+    ]
+  },
+  {
+    "id": "10343",
+    "name": "Hannah Yeo",
+    "sex": "F",
+    "age": 33,
+    "dob": "1993-08-17",
+    "phone": "+65 9662 1868",
+    "email": "hannah.10343@example.com",
+    "clinicId": "c1",
+    "referringDoctor": "Dr. Marcus Lee",
+    "referredOn": "2026-11-28",
+    "status": "awaiting_study",
+    "trialDay": null,
+    "device": null,
+    "mask": null,
+    "diagnosis": null,
+    "therapy": null,
+    "nights": [],
+    "lastSync": null,
+    "journey": [
+      {
+        "stage": "Referred to The Air Station",
+        "date": "2026-11-28",
+        "done": true
+      },
+      {
+        "stage": "In-lab polysomnography (Hospital sleep lab)",
+        "date": "2026-12-08",
+        "done": false
+      },
+      {
+        "stage": "Mask fitting",
+        "date": null,
+        "done": false
+      },
+      {
+        "stage": "CPAP trial started",
+        "date": null,
+        "done": false
+      },
+      {
+        "stage": "Day 3 check-in",
+        "date": null,
+        "done": false
+      },
+      {
+        "stage": "Day 10 check-in",
+        "date": null,
+        "done": false
+      },
+      {
+        "stage": "Day 17 check-in",
+        "date": null,
+        "done": false
+      },
+      {
+        "stage": "Trial review",
+        "date": null,
+        "done": false
+      },
+      {
+        "stage": "On long-term therapy",
+        "date": null,
+        "done": false
+      }
+    ],
+    "followUp": null,
+    "notes": [],
+    "reports": []
+  },
+  {
+    "id": "10350",
+    "name": "Ismail bin Osman",
+    "sex": "M",
+    "age": 71,
+    "dob": "1955-09-18",
+    "phone": "+65 9687 7227",
+    "email": "ismail.10350@example.com",
+    "clinicId": "c1",
+    "referringDoctor": "Dr. Farah Hassan",
+    "referredOn": "2026-06-01",
+    "status": "compliant",
+    "trialDay": null,
+    "device": {
+      "brand": "ResMed",
+      "model": "AirSense 11 AutoSet",
+      "cloud": "AirView",
+      "serial": "23211035017"
+    },
+    "mask": {
+      "type": "Full face",
+      "model": "JOYCEone",
+      "size": "M"
+    },
+    "diagnosis": {
+      "studyType": "Home sleep test",
+      "vendor": "Somfit",
+      "date": "2026-06-10",
+      "ahi": 12,
+      "odi": 11.7,
+      "lowestSpo2": 84,
+      "totalSleepHrs": 5.2,
+      "severity": "Mild"
+    },
+    "therapy": {
+      "periodDays": 30,
+      "daysUsed": 30,
+      "daysOver4h": 29,
+      "compliancePct": 97,
+      "avgUsageHrs": 6.2,
+      "avgAhi": 3.2,
+      "leak95": 24.6,
+      "pressure95": 12.1,
+      "pressureRange": "5–15 cmH2O",
+      "lastNight": {
+        "date": "2026-12-04",
+        "hours": 7.4,
+        "ahi": 3.1,
+        "leak": 22.4
+      }
+    },
+    "nights": [
+      {
+        "date": "2026-11-05",
+        "hours": 5.4,
+        "ahi": 1.2,
+        "leak": 17.6
+      },
+      {
+        "date": "2026-11-06",
+        "hours": 5.4,
+        "ahi": 1.2,
+        "leak": 14.5
+      },
+      {
+        "date": "2026-11-07",
+        "hours": 7.1,
+        "ahi": 4.3,
+        "leak": 14
+      },
+      {
+        "date": "2026-11-08",
+        "hours": 7.1,
+        "ahi": 2.4,
+        "leak": 6.3
+      },
+      {
+        "date": "2026-11-09",
+        "hours": 6.5,
+        "ahi": 3.5,
+        "leak": 24.5
+      },
+      {
+        "date": "2026-11-10",
+        "hours": 6.4,
+        "ahi": 1.7,
+        "leak": 11.2
+      },
+      {
+        "date": "2026-11-11",
+        "hours": 6.4,
+        "ahi": 2.8,
+        "leak": 14.3
+      },
+      {
+        "date": "2026-11-12",
+        "hours": 5.7,
+        "ahi": 1.7,
+        "leak": 17
+      },
+      {
+        "date": "2026-11-13",
+        "hours": 7.3,
+        "ahi": 3,
+        "leak": 25.1
+      },
+      {
+        "date": "2026-11-14",
+        "hours": 6.5,
+        "ahi": 4.3,
+        "leak": 13.9
+      },
+      {
+        "date": "2026-11-15",
+        "hours": 6.8,
+        "ahi": 4.9,
+        "leak": 13.7
+      },
+      {
+        "date": "2026-11-16",
+        "hours": 7.5,
+        "ahi": 4.2,
+        "leak": 8.7
+      },
+      {
+        "date": "2026-11-17",
+        "hours": 6,
+        "ahi": 4.4,
+        "leak": 19.8
+      },
+      {
+        "date": "2026-11-18",
+        "hours": 6.6,
+        "ahi": 3.6,
+        "leak": 19.9
+      },
+      {
+        "date": "2026-11-19",
+        "hours": 6.6,
+        "ahi": 1.7,
+        "leak": 10.5
+      },
+      {
+        "date": "2026-11-20",
+        "hours": 5,
+        "ahi": 3.9,
+        "leak": 20.7
+      },
+      {
+        "date": "2026-11-21",
+        "hours": 7,
+        "ahi": 1.9,
+        "leak": 18.4
+      },
+      {
+        "date": "2026-11-22",
+        "hours": 5.1,
+        "ahi": 4.4,
+        "leak": 22.4
+      },
+      {
+        "date": "2026-11-23",
+        "hours": 6.1,
+        "ahi": 3.5,
+        "leak": 26.1
+      },
+      {
+        "date": "2026-11-24",
+        "hours": 5.8,
+        "ahi": 1.4,
+        "leak": 25.3
+      },
+      {
+        "date": "2026-11-25",
+        "hours": 5.9,
+        "ahi": 2.3,
+        "leak": 7.9
+      },
+      {
+        "date": "2026-11-26",
+        "hours": 5.7,
+        "ahi": 4.5,
+        "leak": 7.8
+      },
+      {
+        "date": "2026-11-27",
+        "hours": 4.8,
+        "ahi": 1.9,
+        "leak": 15.7
+      },
+      {
+        "date": "2026-11-28",
+        "hours": 7.1,
+        "ahi": 3,
+        "leak": 27.3
+      },
+      {
+        "date": "2026-11-29",
+        "hours": 5.7,
+        "ahi": 3.9,
+        "leak": 26.4
+      },
+      {
+        "date": "2026-11-30",
+        "hours": 6.4,
+        "ahi": 4.6,
+        "leak": 7.3
+      },
+      {
+        "date": "2026-12-01",
+        "hours": 2.9,
+        "ahi": 3.8,
+        "leak": 9.7
+      },
+      {
+        "date": "2026-12-02",
+        "hours": 7.3,
+        "ahi": 4.5,
+        "leak": 25.3
+      },
+      {
+        "date": "2026-12-03",
+        "hours": 6,
+        "ahi": 3.6,
+        "leak": 26.4
+      },
+      {
+        "date": "2026-12-04",
+        "hours": 7.4,
+        "ahi": 3.1,
+        "leak": 22.4
+      }
+    ],
+    "lastSync": "2026-12-05T18:00:00.000Z",
+    "journey": [
+      {
+        "stage": "Referred to The Air Station",
+        "date": "2026-06-01",
+        "done": true
+      },
+      {
+        "stage": "Home sleep test (Somfit)",
+        "date": "2026-06-10",
+        "done": true
+      },
+      {
+        "stage": "Mask fitting",
+        "date": "2026-06-16",
+        "done": true
+      },
+      {
+        "stage": "CPAP trial started",
+        "date": "2026-06-16",
+        "done": true
+      },
+      {
+        "stage": "Day 3 check-in",
+        "date": "2026-06-19",
+        "done": true
+      },
+      {
+        "stage": "Day 10 check-in",
+        "date": "2026-06-26",
+        "done": true
+      },
+      {
+        "stage": "Day 17 check-in",
+        "date": "2026-07-03",
+        "done": true
+      },
+      {
+        "stage": "Trial review",
+        "date": "2026-07-16",
+        "done": true
+      },
+      {
+        "stage": "On long-term therapy",
+        "date": null,
+        "done": true
+      }
+    ],
+    "followUp": null,
+    "notes": [
+      {
+        "id": "10350-n1",
+        "author": "Rachel Koh",
+        "org": "The Air Station",
+        "role": "Clinical support",
+        "date": "2026-06-26T19:00:00.000Z",
+        "body": "Day 10 call done. Patient reports dry mouth in the mornings. Advised to turn humidity up by one step. Will review again on day 17."
+      },
+      {
+        "id": "10350-n2",
+        "author": "Dr. Farah Hassan",
+        "org": "Clinic",
+        "role": "Doctor",
+        "date": "2026-11-30T16:00:00.000Z",
+        "body": "Seen in clinic. Reports better daytime alertness and BP is down on home readings. Continue current settings."
+      }
+    ],
+    "reports": [
+      {
+        "id": "10350-r1",
+        "kind": "Sleep study",
+        "title": "Home sleep test report",
+        "source": "Somfit",
+        "date": "2026-06-10",
+        "format": "PDF"
+      },
+      {
+        "id": "10350-r2",
+        "kind": "CPAP",
+        "title": "30-day compliance report",
+        "source": "AirView",
+        "date": "2026-12-04",
+        "format": "PDF"
+      },
+      {
+        "id": "10350-r3",
+        "kind": "CPAP",
+        "title": "30-day compliance report",
+        "source": "AirView",
+        "date": "2026-11-04",
+        "format": "PDF"
+      }
+    ]
+  }
+]
