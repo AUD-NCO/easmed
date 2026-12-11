@@ -29,7 +29,7 @@ export default function TopNav({ session }) {
 
   return (
     <Header aria-label="Atenvia">
-      <NextLink href="/dashboard" className="topbar-logo" aria-label="Atenvia, go to dashboard">
+      <NextLink href="/dashboard" className="at-topbar-logo" aria-label="Atenvia, go to dashboard">
         <img src="/atenvia-logo.svg" alt="" width={103} height={24} />
       </NextLink>
 

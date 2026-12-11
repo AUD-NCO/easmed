@@ -5,8 +5,8 @@
 // content switcher and pagination share one height (48 px) and one text size, one short value per cell, every row one line.
 // A grey tag always means the same thing: this patient needs attention.
 //
-// Carbon only: Grid/Column, ContentSwitcher, DataTable (sorting, toolbar, search), Tag (lg),
-// Link (lg), Button. The at-* classes come from app/carbon.scss (Carbon tokens).
+// Carbon only: Grid/Column, ContentSwitcher, DataTable (sorting, toolbar, search), Dropdown (inline),
+// Pagination, Tag, Link, Button. The at-* classes come from app/carbon.scss (Carbon tokens).
 
 import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -37,7 +37,6 @@ import { useAppSession } from "@/components/AppShell";
 import { TODAY, formatDate, formatShortDate } from "@/lib/format";
 import { dueItems, flagOf, isLongTerm, isOverdue } from "@/lib/patient";
 
-const daysSince = (d) => Math.round((TODAY - new Date(d)) / 864e5);
 
 // Same groups, names and order as the dashboard tiles.
 const ALL_DOCTORS = "All referring doctors";

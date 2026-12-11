@@ -143,21 +143,21 @@ export default function LoginPage() {
   }
 
   const back = (to, label = "Back to log in") => (
-    <p className="login-alt">
-      <Link href="#" renderIcon={ArrowLeft} onClick={(e) => { e.preventDefault(); go(to); }}>{label}</Link>
+    <p>
+      <Link href="#" size="lg" renderIcon={ArrowLeft} onClick={(e) => { e.preventDefault(); go(to); }}>{label}</Link>
     </p>
   );
 
   return (
-    <main className="login">
-      <section className="login-left">
-        <img className="login-logo" src="/atenvia-logo.svg" alt="Atenvia" width={137} height={32} />
+    <main className="at-login">
+      <section className="at-login-left">
+        <img className="at-login-logo" src="/atenvia-logo.svg" alt="Atenvia" width={137} height={32} />
 
-        <div className="login-form-wrap">
+        <div className="at-login-form-wrap">
           {step === "login" && (
-            <Form className="login-form" onSubmit={submitLogin} noValidate>
+            <Form className="at-login-form" onSubmit={submitLogin} noValidate>
               <Stack gap={6}>
-                <h1>Log in to Atenvia</h1>
+                <h1 className="at-page-title">Log in to Atenvia</h1>
                 <TextInput
                   id="email"
                   ref={focusRef}
@@ -171,7 +171,7 @@ export default function LoginPage() {
                   invalidText={errors.email}
                   size="lg"
                 />
-                <div>
+                <div className="at-stack-03">
                   <PasswordInput
                     id="password"
                     labelText="Password"
@@ -182,13 +182,13 @@ export default function LoginPage() {
                     invalidText={errors.password}
                     size="lg"
                   />
-                  <Link href="#" className="login-under" onClick={(e) => { e.preventDefault(); go("forgot"); }}>
-                    Forgot password?
-                  </Link>
+                  <div>
+                    <Link href="#" onClick={(e) => { e.preventDefault(); go("forgot"); }}>Forgot password?</Link>
+                  </div>
                 </div>
-                <Button type="submit" renderIcon={ArrowRight} className="login-btn">Log in</Button>
-                <p className="login-alt">
-                  <Link href="#" onClick={(e) => { e.preventDefault(); go("mobile"); }}>
+                <Button type="submit" renderIcon={ArrowRight}>Log in</Button>
+                <p>
+                  <Link href="#" size="lg" onClick={(e) => { e.preventDefault(); go("mobile"); }}>
                     Log in with a code sent to your mobile instead
                   </Link>
                 </p>
@@ -197,11 +197,11 @@ export default function LoginPage() {
           )}
 
           {step === "mobile" && (
-            <Form className="login-form" onSubmit={submitMobile} noValidate>
+            <Form className="at-login-form" onSubmit={submitMobile} noValidate>
               <Stack gap={6}>
                 <div>
-                  <h1>Log in with a code</h1>
-                  <p className="login-lede">We&apos;ll text a 6-digit code to the mobile number on your account.</p>
+                  <h1 className="at-page-title">Log in with a code</h1>
+                  <p className="at-body">We&apos;ll text a 6-digit code to the mobile number on your account.</p>
                 </div>
                 <TextInput
                   id="mobile"
@@ -216,39 +216,38 @@ export default function LoginPage() {
                   invalidText={errors.mobile}
                   size="lg"
                 />
-                <Button type="submit" renderIcon={ArrowRight} className="login-btn">Send code</Button>
+                <Button type="submit" renderIcon={ArrowRight}>Send code</Button>
                 {back("login", "Log in with email and password")}
               </Stack>
             </Form>
           )}
 
           {step === "otp" && (
-            <Form className="login-form" onSubmit={submitCode} noValidate>
+            <Form className="at-login-form" onSubmit={submitCode} noValidate>
               <Stack gap={6}>
                 <div>
-                  <h1>Enter the code we texted you</h1>
-                  <p className="login-who">
+                  <h1 className="at-page-title">Enter the code we texted you</h1>
+                  <p className="at-cluster at-body">
                     <span>Sent to {maskPhone(phone)}. It expires in 5 minutes.</span>
                     <Link href="#" onClick={(e) => { e.preventDefault(); go("mobile"); }}>Change number</Link>
                   </p>
                 </div>
-                <div>
+                <div className="at-stack-03">
                   <TextInput
                     id="code"
                     ref={focusRef}
                     labelText="6-digit code"
                     inputMode="numeric"
                     autoComplete="one-time-code"
-                    className="login-code"
                     value={code}
                     onChange={(e) => onCodeChange(e.target.value)}
                     invalid={!!errors.code}
                     invalidText={errors.code}
                     size="lg"
                   />
-                  <p className="login-under">
+                  <p>
                     {resendIn > 0 ? (
-                      <span className="muted">{codeResent ? "Code sent again. " : ""}Resend code in 0:{String(resendIn).padStart(2, "0")}</span>
+                      <span className="at-helper">{codeResent ? "Code sent again. " : ""}Resend code in 0:{String(resendIn).padStart(2, "0")}</span>
                     ) : (
                       <Link href="#" onClick={(e) => { e.preventDefault(); setCodeResent(true); setResendIn(RESEND_SECONDS); }}>
                         Resend code
@@ -256,18 +255,18 @@ export default function LoginPage() {
                     )}
                   </p>
                 </div>
-                <Button type="submit" renderIcon={ArrowRight} className="login-btn">Log in</Button>
+                <Button type="submit" renderIcon={ArrowRight}>Log in</Button>
                 {back("login", "Log in with email and password")}
               </Stack>
             </Form>
           )}
 
           {step === "forgot" && (
-            <Form className="login-form" onSubmit={submitForgot} noValidate>
+            <Form className="at-login-form" onSubmit={submitForgot} noValidate>
               <Stack gap={6}>
                 <div>
-                  <h1>Reset your password</h1>
-                  <p className="login-lede">We&apos;ll email you a link to set a new one.</p>
+                  <h1 className="at-page-title">Reset your password</h1>
+                  <p className="at-body">We&apos;ll email you a link to set a new one.</p>
                 </div>
                 <TextInput
                   id="forgot-email"
@@ -281,22 +280,22 @@ export default function LoginPage() {
                   invalidText={errors.email}
                   size="lg"
                 />
-                <Button type="submit" renderIcon={ArrowRight} className="login-btn">Send reset link</Button>
+                <Button type="submit" renderIcon={ArrowRight}>Send reset link</Button>
                 {back("login")}
               </Stack>
             </Form>
           )}
 
           {step === "sent" && (
-            <div className="login-form">
+            <div className="at-login-form">
               <Stack gap={6}>
                 <div>
-                  <h1>Check your email</h1>
-                  <p className="login-lede">
+                  <h1 className="at-page-title">Check your email</h1>
+                  <p className="at-body">
                     We sent a reset link to <strong>{email.trim()}</strong>. It works for 30 minutes. If it isn&apos;t there, check your spam folder.
                   </p>
                 </div>
-                <Button kind="tertiary" ref={focusRef} className="login-btn" onClick={() => go("reset")}>
+                <Button kind="tertiary" ref={focusRef} onClick={() => go("reset")}>
                   Open the reset link (prototype only)
                 </Button>
                 {back("login")}
@@ -305,11 +304,11 @@ export default function LoginPage() {
           )}
 
           {step === "reset" && (
-            <Form className="login-form" onSubmit={submitReset} noValidate>
+            <Form className="at-login-form" onSubmit={submitReset} noValidate>
               <Stack gap={6}>
                 <div>
-                  <h1>Set a new password</h1>
-                  <p className="login-lede">For {email.trim()}</p>
+                  <h1 className="at-page-title">Set a new password</h1>
+                  <p className="at-body">For {email.trim()}</p>
                 </div>
                 <PasswordInput
                   id="new-password"
@@ -332,19 +331,19 @@ export default function LoginPage() {
                 {errors.reset && (
                   <InlineNotification kind="error" lowContrast hideCloseButton title={errors.reset} />
                 )}
-                <Button type="submit" renderIcon={ArrowRight} className="login-btn">Save and log in</Button>
+                <Button type="submit" renderIcon={ArrowRight}>Save and log in</Button>
               </Stack>
             </Form>
           )}
         </div>
 
-        <div className="login-foot">
-          <div className="login-legal">
+        <div className="at-login-foot">
+          <div className="at-cluster at-helper">
             <span>© 2026 The Air Station</span>
             <Link href="#" size="sm">Privacy</Link>
             <Link href="#" size="sm">Terms</Link>
           </div>
-          <div className="login-demo">
+          <div className="at-login-demo">
             <Select
               id="demo"
               size="sm"
@@ -361,10 +360,10 @@ export default function LoginPage() {
         </div>
       </section>
 
-      <aside className="login-right" aria-label="Image placeholder">
-        <svg className="x" preserveAspectRatio="none" viewBox="0 0 100 100" aria-hidden="true">
-          <line x1="0" y1="0" x2="100" y2="100" stroke="#c6c6c6" strokeWidth="0.15" vectorEffect="non-scaling-stroke" />
-          <line x1="100" y1="0" x2="0" y2="100" stroke="#c6c6c6" strokeWidth="0.15" vectorEffect="non-scaling-stroke" />
+      <aside className="at-login-right" aria-label="Image placeholder">
+        <svg preserveAspectRatio="none" viewBox="0 0 100 100" aria-hidden="true">
+          <line x1="0" y1="0" x2="100" y2="100" stroke="currentColor" strokeWidth="0.15" vectorEffect="non-scaling-stroke" />
+          <line x1="100" y1="0" x2="0" y2="100" stroke="currentColor" strokeWidth="0.15" vectorEffect="non-scaling-stroke" />
         </svg>
       </aside>
     </main>

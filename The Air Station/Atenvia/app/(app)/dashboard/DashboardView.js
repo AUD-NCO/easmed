@@ -6,8 +6,8 @@
 //   2. Who isn't using CPAP enough?    → not compliant, and why
 //   3. What's happening to the rest?   → waiting for a sleep test, on a CPAP trial
 //
-// Carbon only: Grid/Column for layout, ClickableTile, Table (size lg), Tag (lg), Link.
-// The few at-* classes come from app/carbon.scss and use Carbon type and spacing tokens.
+// Carbon only: Grid/Column, ClickableTile, Table (size lg) in TableContainer, Tag, Link.
+// The at-* classes come from app/carbon.scss (Carbon type and spacing tokens).
 
 import { useRouter } from "next/navigation";
 import {

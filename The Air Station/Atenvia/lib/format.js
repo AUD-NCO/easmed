@@ -1,14 +1,6 @@
 // Shared display helpers. Prototype "today" is fixed so mock data stays stable.
 export const TODAY = new Date("2026-12-06T09:00:00");
 
-export const STATUS = {
-  non_compliant: { label: "Non-compliant", tone: "alert", order: 0 },
-  dropped_off: { label: "Dropped off", tone: "alert", order: 1 },
-  trial: { label: "On trial", tone: "active", order: 2 },
-  awaiting_study: { label: "Awaiting sleep study", tone: "pending", order: 3 },
-  compliant: { label: "Compliant", tone: "ok", order: 4 },
-};
-
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
 export function formatDate(value) {
@@ -44,14 +36,4 @@ export function hrs(value) {
 export function num(value, unit = "") {
   if (value == null) return "—";
   return `${Math.round(value * 10) / 10}${unit}`;
-}
-
-export function initials(name) {
-  return name
-    .replace(/^(Dr\.|Nurse)\s+/, "")
-    .split(" ")
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((s) => s[0])
-    .join("");
 }

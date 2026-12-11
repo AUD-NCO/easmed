@@ -1,53 +1,65 @@
-// Carbon Design System base, kept black and white for the wireframe stage.
-// Fonts are loaded separately (@fontsource/ibm-plex-sans in layout.js).
+// Atenvia design system: IBM Carbon, used as is, with three system-level choices.
+//   1. Theme: Carbon white, with its grey surfaces one step lighter so the app reads brighter.
+//   2. Ink instead of blue: interactive colours (buttons, links, focus, selection) are black.
+//   3. A reduced type scale (below).
+// Everything else is Carbon's own components with their built-in sizes and variants.
+// Fonts are loaded in app/layout.js (@fontsource/ibm-plex-sans).
+@use 'sass:map';
 @use '@carbon/react/scss/config' with (
   $css--font-face: false
 );
 @use '@carbon/react/scss/themes';
 @use '@carbon/react/scss/theme' with (
-  $theme: themes.$white
+  $theme: map.merge(themes.$white, (
+    // Lighter grey surfaces (Carbon white uses #f4f4f4, #e0e0e0 and their hovers)
+    layer-01: #f8f8f8,
+    layer-hover-01: #f0f0f0,
+    field-01: #f8f8f8,
+    field-hover-01: #f0f0f0,
+    layer-accent-01: #e8e8e8,
+    layer-accent-hover-01: #dedede,
+    // Ink in place of blue
+    interactive: #161616,
+    focus: #161616,
+    focus-inset: #ffffff,
+    border-interactive: #161616,
+    link-primary: #161616,
+    link-primary-hover: #525252,
+    link-secondary: #393939,
+    link-visited: #161616,
+    icon-interactive: #161616,
+    highlight: #e0e0e0,
+    background-brand: #161616,
+    support-info: #525252,
+  ))
 );
 @use '@carbon/react';
 @use '@carbon/react/scss/type';
 @use '@carbon/react/scss/spacing' as *;
 
-// Black and white: replace Carbon's blue with ink, focus ring included. Swap these for the
-// Atenvia brand blue (#1D4ED8 / #25346E) when we leave wireframes.
+// Declare the theme on the page, so every part of Carbon (including prebuilt CSS such as
+// Carbon Charts and the base reset) reads the same values. Button colours are component tokens,
+// outside the theme map.
 :root {
-  --cds-interactive: #161616;
-  --cds-focus: #161616;
-  --cds-focus-inset: #ffffff;
-  --cds-border-interactive: #161616;
+  @include theme.theme();
   --cds-button-primary: #161616;
   --cds-button-primary-hover: #393939;
   --cds-button-primary-active: #525252;
   --cds-button-tertiary: #161616;
   --cds-button-tertiary-hover: #393939;
   --cds-button-tertiary-active: #525252;
-  --cds-link-primary: #161616;
-  --cds-link-primary-hover: #525252;
-  --cds-link-secondary: #393939;
-  --cds-link-visited: #161616;
-  --cds-icon-interactive: #161616;
-  --cds-highlight: #e0e0e0;
-  --cds-background-brand: #161616;
-  --cds-support-info: #525252;
-  --cds-border-strong-01: #8d8d8d;
 }
 
 // ---------------------------------------------------------------------------
-// Atenvia type scale. Five sizes, two weights, nothing below 14px.
-//   sm   14/20  labels, helper text, meta lines, table headers
-//   base 16/24  body, table cells, inputs, buttons  (the default)
+// Type scale. Five sizes, two weights, nothing below 14px.
+//   sm   14/20  labels, helper text, meta lines
+//   base 16/24  reading text and headings inside panels
 //   lg   20/28  section titles
 //   xl   28/36  page titles
 //   2xl  40/48  big numbers on tiles
 // Weights: 400 regular, 600 for titles, names and emphasis.
-// Carbon reads its type tokens from CSS variables. We remap only the tokens for
-// flowing text (labels, helper text, body, headings). The "compact" tokens that
-// size Carbon's fixed-height controls (buttons, inputs, menus, table cells) keep
-// Carbon's own 14px, or the controls break. For 16px text inside a control,
-// use the control's own size option (e.g. Link size="lg") or the at-body class.
+// Only the tokens for flowing text are remapped. The "compact" tokens that size Carbon's
+// fixed-height controls (buttons, inputs, menus, tables) keep Carbon's 14px.
 // ---------------------------------------------------------------------------
 :root {
   --at-size-sm: 14px;  --at-lh-sm: 20px;
@@ -60,7 +72,6 @@
 }
 
 $at-type-map: (
-  // small
   'label-01': (sm, regular),
   'label-02': (sm, regular),
   'helper-text-01': (sm, regular),
@@ -69,7 +80,6 @@ $at-type-map: (
   'legal-02': (sm, regular),
   'caption-01': (sm, regular),
   'caption-02': (sm, regular),
-  // base
   'body-01': (base, regular),
   'body-02': (base, regular),
   'body-long-01': (base, regular),
@@ -80,17 +90,15 @@ $at-type-map: (
   'productive-heading-02': (base, bold),
   'expressive-heading-01': (base, bold),
   'expressive-heading-02': (base, bold),
-  // large
   'heading-03': (lg, bold),
   'productive-heading-03': (lg, bold),
   'expressive-heading-03': (lg, bold),
   'fluid-heading-03': (lg, bold),
-  // x-large
-  'heading-05': (2xl, bold),
   'heading-04': (xl, bold),
   'productive-heading-04': (xl, bold),
   'expressive-heading-04': (xl, bold),
   'fluid-heading-04': (xl, bold),
+  'heading-05': (2xl, bold),
 );
 
 :root {
@@ -105,43 +113,76 @@ $at-type-map: (
 }
 
 // ---------------------------------------------------------------------------
-// App classes. Rule: no overrides of Carbon component classes (.cds--*).
-// Only layout and text roles, built from Carbon type and spacing tokens.
+// App classes: text roles and layout only, built from Carbon type and spacing tokens.
+// No overrides of Carbon component classes (.cds--*), except where noted as approved.
 // ---------------------------------------------------------------------------
-.at-page-head { display: flex; align-items: flex-end; justify-content: space-between; gap: $spacing-05; margin-block-end: $spacing-07; }
+
+// Text roles
 .at-page-title { @include type.type-style('heading-04'); }
-.at-section-title { @include type.type-style('heading-03'); }
 .at-heading { @include type.type-style('heading-02'); }
 .at-body { @include type.type-style('body-01'); }
 .at-helper { @include type.type-style('label-01'); color: var(--cds-text-secondary); }
+.at-tile-value { @include type.type-style('heading-05'); }
+
+// Spacing
 .at-stack-02 > * + * { margin-block-start: $spacing-02; }
 .at-stack-03 > * + * { margin-block-start: $spacing-03; }
 .at-stack-05 > * + * { margin-block-start: $spacing-05; }
 .at-stack-07 > * + * { margin-block-start: $spacing-07; }
 .at-section { margin-block-start: $spacing-09; }
 .at-section-sm { margin-block-start: $spacing-07; }
-// Notes panel on the patient page: takes exactly the height of the data panel beside it (never
-// sets it), so both columns end on the same line and adding notes never makes the page longer.
-// History scrolls inside; the note box stays at the bottom. A minimum keeps it usable on short tabs.
+
+// Layout
+.at-page-head { display: flex; align-items: flex-end; justify-content: space-between; gap: $spacing-05; margin-block-end: $spacing-07; }
+// One line, ends apart: e.g. Attach PDF on the left, Post note on the right.
+.at-row { display: flex; align-items: center; justify-content: space-between; gap: $spacing-05; }
+// An icon or tag next to its text, centred.
+.at-cluster { display: flex; align-items: center; gap: $spacing-04; }
+// Controls side by side from the left, lined up on their bottom edge (the field).
+.at-inline { display: flex; flex-wrap: wrap; align-items: flex-end; gap: $spacing-05; }
+// A form field at a readable width instead of the full panel width.
+.at-field { inline-size: 18rem; max-inline-size: 100%; }
+// Plain text beside a large (48px) field, centred on the field.
+.at-field-text { display: flex; align-items: center; min-block-size: $spacing-09; }
+// Fill the grid cell, so tiles in one row share the tallest one's height.
+.at-fill { block-size: 100%; }
+// Read-only details: label above value, on one grid so columns line up across sections.
+.at-kv { display: grid; grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr)); gap: $spacing-06 $spacing-05; }
+
+// Approved exception (Dec 2026): Carbon has no clickable table row. Rows that open a patient
+// get a click handler in code and this pointer cursor.
+.at-row-link { cursor: pointer; }
+
+// Patient page notes panel: exactly the height of the data panel beside it (never sets it), so
+// both columns end on one line and adding notes never makes the page longer. History scrolls
+// inside; the note box stays at the bottom. A minimum keeps it usable on short tabs.
 .at-notes-col { position: relative; min-block-size: 36rem; }
 .at-notes-panel { position: absolute; inset: 0; }
 .at-notes { display: flex; flex-direction: column; gap: $spacing-05; block-size: 100%; }
 .at-notes-list { flex: 1; min-block-size: 0; overflow-y: auto; }
-// Read-only details: label above value, on one shared grid so columns line up across sections.
-.at-kv { display: grid; grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr)); gap: $spacing-06 $spacing-05; }
-// One line of controls with space between, e.g. Attach PDF on the left, Post on the right.
-.at-row { display: flex; align-items: center; justify-content: space-between; gap: $spacing-05; }
-// Controls side by side, starting at the left, lined up on their bottom edge (the field).
-.at-inline { display: flex; flex-wrap: wrap; align-items: flex-end; gap: $spacing-05; }
-// Plain text beside a large (48px) field, centred on the field.
-.at-field-text { display: flex; align-items: center; min-block-size: $spacing-09; }
-// A form field at a readable width instead of the full panel width.
-.at-field { inline-size: 18rem; max-inline-size: 100%; }
-// An icon next to its text, centred.
-.at-cluster { display: flex; align-items: center; gap: $spacing-04; }
-.at-tile-value { @include type.type-style('heading-05'); }
-// Fill the grid cell, so tiles in one row share the tallest one's height.
-.at-fill { block-size: 100%; }
-// Approved exception (Dec 2026): Carbon has no clickable table row. Rows that open a patient
-// get a click handler in code and this pointer cursor.
-.at-row-link { cursor: pointer; }
+
+// App frame: space for Carbon's fixed 48px header. Width comes from Carbon's Grid.
+.at-page { padding-block: $spacing-09 + $spacing-07 $spacing-10; }
+.at-topbar-logo { display: flex; align-items: center; block-size: 100%; padding-inline: $spacing-06; }
+.at-topbar-logo img { display: block; block-size: 22px; inline-size: auto; }
+
+// Login: form on the left, image placeholder on the right.
+.at-login { display: grid; grid-template-columns: max(480px, 42%) minmax(0, 1fr); min-block-size: 100vh; }
+.at-login-left { display: flex; flex-direction: column; min-inline-size: 0; padding: $spacing-07 $spacing-09; }
+.at-login-logo { display: block; align-self: flex-start; block-size: 28px; inline-size: auto; }
+.at-login-form-wrap { flex: 1; display: flex; align-items: center; padding-block: $spacing-09; }
+.at-login-form { inline-size: 100%; max-inline-size: 25rem; }
+// Approved look (login sign-off): buttons as wide as the fields.
+.at-login-form .cds--btn { inline-size: 100%; max-inline-size: none; }
+.at-login-foot { display: flex; flex-direction: column; gap: $spacing-05; }
+// Prototype-only demo picker, marked off with a dashed line.
+.at-login-demo { max-inline-size: 18rem; padding: $spacing-04; border: 1px dashed var(--cds-border-strong-01); }
+.at-login-right { position: relative; overflow: hidden; color: #c6c6c6; background-color: var(--cds-layer-01); border-inline-start: 1px solid var(--cds-border-subtle-01); }
+.at-login-right svg { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; }
+
+// Desktop only: below 1024px, a message instead of the app.
+.at-desktop-gate { display: none; }
+@media (max-width: 1023px) {
+  .at-desktop-gate { position: fixed; inset: 0; z-index: 9000; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: $spacing-05; padding: $spacing-06; text-align: center; background-color: var(--cds-background); }
+  .at-desktop-gate p { max-inline-size: 20rem; }
+}

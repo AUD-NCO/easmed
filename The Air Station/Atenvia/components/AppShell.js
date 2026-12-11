@@ -14,7 +14,7 @@ export default function AppShell({ children }) {
   return (
     <SessionContext.Provider value={session}>
       <TopNav session={session} />
-      <main className="page">{children}</main>
+      <main className="at-page">{children}</main>
     </SessionContext.Provider>
   );
 }

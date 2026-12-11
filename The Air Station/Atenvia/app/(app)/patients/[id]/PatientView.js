@@ -1,12 +1,13 @@
 "use client";
 
-// Patient page.
-//   Header: who the patient is and whether they need attention. Share (behaviour to be decided).
-//   Main (tabs): Notes first, the main action. Then Therapy, Sleep test, Reports, Profile.
-//   Right column, always visible: Journey, the last 30 days, latest reports.
+// Patient page, built for a doctor reviewing therapy and writing a note in one sitting.
+//   Header: who the patient is, whether they need attention, Share (behaviour to be decided).
+//   Journey: the five steps across the page.
+//   Left (tabs): Therapy first, then Sleep test, Reports, Profile.
+//   Right: notes beside the data, oldest to newest, filter by who wrote them, note box at the bottom.
 //
-// Carbon only: Grid/Column, Breadcrumb, Tabs, TextArea, FileUploaderButton, DismissibleTag, Button,
-// Dropdown, DatePicker, ProgressIndicator, Tag, Link,
+// Carbon only: Grid/Column, Breadcrumb, Tabs (contained), Layer, Tile, TextArea, FileUploaderButton,
+// DismissibleTag, Button, Dropdown, DatePicker, ProgressIndicator, Tag, Link,
 // and Carbon Charts (SimpleBarChart, set to black through its own options).
 // The at-* classes come from app/carbon.scss (Carbon type and spacing tokens).
 
@@ -352,7 +353,7 @@ function Therapy({ p }) {
         options={{
           title: "Hours of use per night",
           height: "320px",
-          theme: "g10",
+          theme: "white",
           legend: { enabled: false },
           toolbar: { enabled: false },
           color: { scale: { "Hours used": "#161616" } },
