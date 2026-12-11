@@ -22,3 +22,4 @@ export async function getPatients({ clinicId } = {}) {
 export async function getPatient(id) {
   return patients.find((p) => p.id === id) || null;
 }
+

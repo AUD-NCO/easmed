@@ -1,10 +1,21 @@
 "use client";
 
-import Link from "next/link";
+// Top bar on Carbon's UI shell: logo, main links, clinic switcher, account menu.
+// Carbon only: Header, HeaderNavigation, HeaderMenuItem, HeaderGlobalBar, Dropdown, MenuButton.
+
+import NextLink from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useState } from "react";
+import {
+  Dropdown,
+  Header,
+  HeaderGlobalBar,
+  HeaderMenuItem,
+  HeaderNavigation,
+  MenuButton,
+  MenuItem,
+  MenuItemDivider,
+} from "@carbon/react";
 import { signOut } from "@/lib/session";
-import { initials } from "@/lib/format";
 
 const LINKS = [
   { href: "/dashboard", label: "Dashboard" },
@@ -14,48 +25,44 @@ const LINKS = [
 export default function TopNav({ session }) {
   const pathname = usePathname();
   const router = useRouter();
-  const [open, setOpen] = useState(false);
   const { user, clinic, clinics, switchClinic } = session;
 
   return (
-    <header className="topnav">
-      <div className="topnav-inner">
-        <Link href="/dashboard" className="logo"><span className="logo-mark" />Atenvia</Link>
+    <Header aria-label="Atenvia">
+      <NextLink href="/dashboard" className="topbar-logo" aria-label="Atenvia, go to dashboard">
+        <img src="/atenvia-logo.svg" alt="" width={103} height={24} />
+      </NextLink>
 
-        <nav className="topnav-links" aria-label="Main">
-          {LINKS.map((l) => (
-            <Link key={l.href} href={l.href} aria-current={pathname.startsWith(l.href) ? "page" : undefined}>
-              {l.label}
-            </Link>
-          ))}
-        </nav>
+      <HeaderNavigation aria-label="Main">
+        {LINKS.map((l) => (
+          <HeaderMenuItem key={l.href} as={NextLink} href={l.href} isActive={pathname.startsWith(l.href)}>
+            {l.label}
+          </HeaderMenuItem>
+        ))}
+      </HeaderNavigation>
 
-        <div className="topnav-right">
-          {clinics.length > 1 ? (
-            <select className="select clinic-switch" aria-label="Clinic" value={clinic.id} onChange={(e) => switchClinic(e.target.value)}>
-              {clinics.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
-            </select>
-          ) : (
-            <span className="small muted">{clinic.name}</span>
-          )}
-
-          <div className="user-menu">
-            <button className="user-btn" onClick={() => setOpen((v) => !v)} aria-expanded={open}>
-              <span className="avatar">{initials(user.name)}</span>
-              <span className="who">
-                <span className="small" style={{ display: "block", fontWeight: 500 }}>{user.name}</span>
-                <span className="xs muted">{user.role}</span>
-              </span>
-            </button>
-            {open && (
-              <div className="menu" onMouseLeave={() => setOpen(false)}>
-                <button onClick={() => setOpen(false)}>Account settings</button>
-                <button onClick={() => { signOut(); router.push("/"); }}>Sign out</button>
-              </div>
-            )}
-          </div>
-        </div>
-      </div>
-    </header>
+      <HeaderGlobalBar>
+        {clinics.length > 1 && (
+          <Dropdown
+            id="clinic-switch"
+            type="inline"
+            size="lg"
+            titleText="Clinic"
+            hideLabel
+            label="Clinic"
+            items={clinics}
+            itemToString={(c) => (c ? c.name : "")}
+            selectedItem={clinic}
+            onChange={({ selectedItem }) => selectedItem && switchClinic(selectedItem.id)}
+          />
+        )}
+        <MenuButton label={user.name} kind="ghost" size="lg" menuAlignment="bottom-end">
+          <MenuItem label={`${user.role} · ${user.email}`} disabled />
+          <MenuItemDivider />
+          <MenuItem label="Settings" onClick={() => {}} />
+          <MenuItem label="Log out" onClick={() => { signOut(); router.push("/"); }} />
+        </MenuButton>
+      </HeaderGlobalBar>
+    </Header>
   );
 }

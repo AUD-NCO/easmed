@@ -12,13 +12,14 @@
   --fill-2: #fafafa;
   --paper: #ffffff;
 
-  --font: "Inter", ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --text-xs: 12px;
-  --text-sm: 13px;
-  --text-md: 14px;
-  --text-lg: 16px;
-  --text-xl: 20px;
-  --text-2xl: 28px;
+  --font: "IBM Plex Sans", ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  /* Mapped onto the Atenvia type scale in carbon.scss (minimum 14px, base 16px). */
+  --text-xs: 14px;
+  --text-sm: 14px;
+  --text-md: 16px;
+  --text-lg: 20px;
+  --text-xl: 28px;
+  --text-2xl: 40px;
 
   --radius: 6px;
   --radius-lg: 10px;
@@ -30,7 +31,7 @@
   --space-6: 32px;
   --space-7: 48px;
 
-  --nav-h: 56px;
+  --nav-h: 48px;
   --page-max: 1320px;
 }
 
@@ -39,11 +40,10 @@ html, body { margin: 0; padding: 0; }
 body {
   font-family: var(--font);
   font-size: var(--text-md);
-  line-height: 1.5;
+  line-height: 24px;
   color: var(--ink);
   background: var(--paper);
   -webkit-font-smoothing: antialiased;
-  font-feature-settings: "cv11", "ss01";
 }
 a { color: inherit; text-decoration: none; }
 button, input, select, textarea { font: inherit; color: inherit; }
@@ -103,16 +103,23 @@ h3 { font-size: var(--text-md); font-weight: 600; }
 .tag { display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border: 1px solid var(--line-strong); border-radius: 999px; font-size: var(--text-xs); color: var(--ink-2); white-space: nowrap; }
 
 /* ---------- Login ---------- */
-.login { display: grid; grid-template-columns: minmax(440px, 5fr) 7fr; min-height: 100vh; }
-.login-left { display: flex; flex-direction: column; padding: var(--space-6) var(--space-7); }
-.login-form-wrap { flex: 1; display: flex; align-items: center; }
-.login-form { width: 100%; max-width: 380px; display: flex; flex-direction: column; gap: var(--space-4); }
-.login-form h1 { font-size: var(--text-2xl); }
-.login-foot { font-size: var(--text-xs); color: var(--ink-3); display: flex; gap: var(--space-4); }
-.login-right { position: relative; background: var(--fill); border-left: 1px solid var(--line); overflow: hidden; }
+.login { display: grid; grid-template-columns: max(480px, 42%) minmax(0, 1fr); min-height: 100vh; background: var(--cds-background, #fff); }
+.login-left { min-width: 0; display: flex; flex-direction: column; padding: var(--space-6) var(--space-7); }
+.login-logo { display: block; align-self: flex-start; height: 28px; width: auto; }
+.login-form-wrap { flex: 1; display: flex; align-items: center; padding: var(--space-7) 0; }
+.login-form { width: 100%; max-width: 400px; }
+.login-form h1 { font-size: var(--at-size-xl); line-height: var(--at-lh-xl); font-weight: 600; letter-spacing: 0; color: var(--cds-text-primary, #161616); }
+.login-lede { margin-top: var(--space-2); font-size: var(--at-size-base); line-height: var(--at-lh-base); color: var(--cds-text-secondary, #525252); }
+.login-who { margin-top: var(--space-2); display: flex; gap: var(--space-3); align-items: baseline; font-size: var(--at-size-base); color: var(--cds-text-secondary, #525252); }
+.login-btn { width: 100%; max-width: none; }
+.login-under { display: inline-block; margin-top: var(--space-3); font-size: var(--at-size-sm); }
+.login-alt { font-size: var(--at-size-base); }
+.login-code input { font-size: 20px; letter-spacing: 0.4em; font-variant-numeric: tabular-nums; }
+.login-foot { display: flex; flex-direction: column; gap: var(--space-4); font-size: var(--at-size-sm); color: var(--cds-text-secondary, #525252); }
+.login-legal { display: flex; gap: var(--space-4); align-items: center; }
+.login-demo { max-width: 280px; padding: var(--space-3); border: 1px dashed var(--cds-border-strong-01, #8d8d8d); }
+.login-right { position: relative; background: var(--cds-layer-01, #f4f4f4); border-left: 1px solid var(--cds-border-subtle-01, #e0e0e0); overflow: hidden; }
 .login-right svg.x { position: absolute; inset: 0; width: 100%; height: 100%; }
-.login-right .caption { position: absolute; left: var(--space-7); bottom: var(--space-7); max-width: 460px; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: var(--space-5); }
-.login-right .caption p { font-size: var(--text-xl); line-height: 1.35; font-weight: 500; letter-spacing: -0.01em; }
 .demo-box { border: 1px dashed var(--line-strong); border-radius: var(--radius); padding: var(--space-3); background: var(--fill-2); display: flex; flex-direction: column; gap: 6px; }
 .divider { display: flex; align-items: center; gap: var(--space-3); color: var(--ink-3); font-size: var(--text-xs); }
 .divider::before, .divider::after { content: ""; flex: 1; height: 1px; background: var(--line); }
@@ -140,7 +147,7 @@ h3 { font-size: var(--text-md); font-weight: 600; }
 .menu button { width: 100%; text-align: left; background: none; border: 0; padding: 8px 10px; border-radius: 4px; cursor: pointer; font-size: var(--text-sm); }
 .menu button:hover { background: var(--fill); }
 
-.page { max-width: var(--page-max); margin: 0 auto; padding: var(--space-5) var(--space-5) var(--space-7); }
+.page { max-width: var(--page-max); margin: 0 auto; padding: calc(var(--nav-h) + var(--space-5)) var(--space-5) var(--space-7); }
 .page-head { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-4); margin-bottom: var(--space-5); }
 .page-head .sub { color: var(--ink-3); font-size: var(--text-sm); margin-top: 2px; }
 .sync-note { display: inline-flex; align-items: center; gap: 6px; font-size: var(--text-xs); color: var(--ink-3); }
@@ -264,7 +271,7 @@ body:has(.pd) { background: var(--fill); }
 .np-list { flex: 1; overflow-y: auto; margin: 0; padding: var(--space-2) var(--space-4) 0; list-style: none; }
 .np-note p { margin-top: 6px; color: var(--ink-2); padding-left: 36px; }
 .np-meta { display: flex; align-items: center; gap: var(--space-2); line-height: 1.3; }
-.np-meta .avatar { width: 28px; height: 28px; font-size: 11px; }
+.np-meta .avatar { width: 32px; height: 32px; font-size: 14px; }
 .np-note.mine .avatar { background: var(--ink); color: var(--paper); border-color: var(--ink); }
 .np-compose { padding: var(--space-4); display: flex; flex-direction: column; gap: var(--space-2); }
 .np-compose .textarea { min-height: 76px; }
@@ -311,3 +318,8 @@ body:has(.pd) { background: var(--fill); }
   .desktop-gate { position: fixed; inset: 0; z-index: 100; background: var(--paper); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-3); padding: var(--space-5); text-align: center; }
   .desktop-gate p { max-width: 320px; color: var(--ink-2); }
 }
+
+/* ---------- Top bar (Carbon UI shell) ---------- */
+/* Only our own logo link; every Carbon part of the header is left as is. */
+.topbar-logo { display: flex; align-items: center; height: 100%; padding: 0 var(--space-5); }
+.topbar-logo img { display: block; height: 22px; width: auto; }

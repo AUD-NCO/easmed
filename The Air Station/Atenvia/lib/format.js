@@ -43,7 +43,7 @@ export function hrs(value) {
 
 export function num(value, unit = "") {
   if (value == null) return "—";
-  return `${value}${unit}`;
+  return `${Math.round(value * 10) / 10}${unit}`;
 }
 
 export function initials(name) {

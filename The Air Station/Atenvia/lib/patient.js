@@ -1,0 +1,31 @@
+// Patient status helpers shared by the patient list and the patient page,
+// so "Needs attention" means exactly the same thing everywhere.
+import { TODAY } from "@/lib/format";
+
+export const isLongTerm = (p) => ["compliant", "non_compliant", "dropped_off"].includes(p.status);
+export const isBehind = (p) => p.status === "trial" && !!p.followUp;
+export const isOverdue = (d) => !!d && new Date(d) < TODAY;
+
+// Everything that has a date: the next journey step, mask change and machine service.
+export function dueItems(p) {
+  const items = [];
+  if (p.status === "awaiting_study") {
+    if (p.studyBooking.booked) items.push({ date: p.studyBooking.date, label: p.studyBooking.type });
+  } else {
+    const step = p.journey.find((j) => !j.done && j.date);
+    if (step) items.push({ date: step.date, label: step.stage });
+  }
+  if (p.maskChangeDue) items.push({ date: p.maskChangeDue, label: "Mask change" });
+  if (p.serviceDue) items.push({ date: p.serviceDue, label: "Machine service" });
+  return items.sort((a, b) => a.date.localeCompare(b.date));
+}
+
+// The one thing that needs attention, most urgent first.
+export function flagOf(p) {
+  if (p.status === "dropped_off") return "Stopped using CPAP";
+  if (p.status === "non_compliant") return "Not compliant";
+  if (isBehind(p)) return "Behind goal";
+  if (p.status === "awaiting_study" && !p.studyBooking.booked) return "Sleep test not booked";
+  const late = dueItems(p).find((d) => isOverdue(d.date));
+  return late ? `${late.label} overdue` : null;
+}

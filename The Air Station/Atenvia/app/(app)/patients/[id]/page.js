@@ -4,7 +4,7 @@ import PatientView from "./PatientView";
 
 export default async function PatientPage({ params, searchParams }) {
   const { id } = await params;
-  const { tab = "overview" } = await searchParams;
+  const { tab = "therapy" } = await searchParams;
   const patient = await getPatient(id);
   if (!patient) notFound();
   return <PatientView patient={patient} initialTab={tab} />;

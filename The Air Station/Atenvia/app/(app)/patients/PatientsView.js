@@ -1,130 +1,252 @@
 "use client";
 
-import Link from "next/link";
+// Patient list. Answers "where is each patient, and what's coming up?" at a glance.
+// Carbon's standard table: size lg, five columns, Carbon's own 14 px cell text so the table, toolbar,
+// content switcher and pagination share one height (48 px) and one text size, one short value per cell, every row one line.
+// A grey tag always means the same thing: this patient needs attention.
+//
+// Carbon only: Grid/Column, ContentSwitcher, DataTable (sorting, toolbar, search), Tag (lg),
+// Link (lg), Button. The at-* classes come from app/carbon.scss (Carbon tokens).
+
 import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
+import {
+  Button,
+  Column,
+  ContentSwitcher,
+  DataTable,
+  Grid,
+  Dropdown,
+  Link,
+  Pagination,
+  Switch,
+  Table,
+  TableBody,
+  TableCell,
+  TableContainer,
+  TableHead,
+  TableHeader,
+  TableRow,
+  TableToolbar,
+  TableToolbarContent,
+  TableToolbarSearch,
+  Tag,
+} from "@carbon/react";
+import { Download } from "@carbon/icons-react";
 import { useAppSession } from "@/components/AppShell";
-import Status, { ComplianceBar } from "@/components/Status";
-import { STATUS, hrs, num, timeAgo } from "@/lib/format";
+import { TODAY, formatDate, formatShortDate } from "@/lib/format";
+import { dueItems, flagOf, isLongTerm, isOverdue } from "@/lib/patient";
+
+const daysSince = (d) => Math.round((TODAY - new Date(d)) / 864e5);
+
+// Same groups, names and order as the dashboard tiles.
+const ALL_DOCTORS = "All referring doctors";
 
 const FILTERS = [
   { id: "all", label: "All", test: () => true },
-  { id: "attention", label: "Needs attention", test: (p) => p.status === "non_compliant" || p.status === "dropped_off" },
-  { id: "trial", label: "On trial", test: (p) => p.status === "trial" },
-  { id: "compliant", label: "Compliant", test: (p) => p.status === "compliant" },
-  { id: "awaiting_study", label: "Awaiting sleep study", test: (p) => p.status === "awaiting_study" },
+  { id: "awaiting_study", label: "Waiting for sleep test", test: (p) => p.status === "awaiting_study" },
+  { id: "trial", label: "On CPAP trial", test: (p) => p.status === "trial" },
+  { id: "long_term", label: "On long-term CPAP", test: isLongTerm },
+  { id: "attention", label: "Not compliant", test: (p) => p.status === "non_compliant" || p.status === "dropped_off" },
 ];
 
-const COLUMNS = [
-  { id: "name", label: "Patient", get: (p) => p.name },
-  { id: "status", label: "Status", get: (p) => STATUS[p.status].order },
-  { id: "compliance", label: "Nights ≥ 4h", get: (p) => p.therapy?.compliancePct ?? -1 },
-  { id: "usage", label: "Avg use", get: (p) => p.therapy?.avgUsageHrs ?? -1, align: "r" },
-  { id: "ahi", label: "AHI on CPAP", get: (p) => p.therapy?.avgAhi ?? -1, align: "r" },
-  { id: "device", label: "Device", get: (p) => p.device?.model ?? "" },
-  { id: "doctor", label: "Referring doctor", get: (p) => p.referringDoctor },
-  { id: "sync", label: "Last data", get: (p) => p.lastSync ?? "", align: "r" },
+// Five columns, one short value each, so every row reads as a single line.
+const HEADERS = [
+  { key: "name", header: "Patient" },
+  { key: "flag", header: "Needs attention" },
+  { key: "stage", header: "Stage" },
+  { key: "nights", header: "Nights 4h+" },
+  { key: "next", header: "Next due" },
 ];
+
+function stageOf(p) {
+  if (p.status === "awaiting_study") return { order: 0, label: "Sleep test" };
+  if (p.status === "trial") return { order: 1, label: `Trial, day ${p.trialDay}` };
+  return { order: 2, label: "Long-term" };
+}
+
+// The earliest dated item, as one line.
+function nextOf(p) {
+  if (p.status === "awaiting_study" && !p.studyBooking.booked) return { date: "", text: "Book sleep test" };
+  const d = dueItems(p)[0];
+  if (!d) return null;
+  return { date: d.date, text: isOverdue(d.date) ? `${d.label}, overdue` : `${d.label}, ${new Date(d.date).getFullYear() === TODAY.getFullYear() ? formatShortDate(d.date) : formatDate(d.date)}` };
+}
 
 export default function PatientsView({ patients: all, initialFilter }) {
   const router = useRouter();
   const { clinic } = useAppSession();
   const [filter, setFilter] = useState(FILTERS.some((f) => f.id === initialFilter) ? initialFilter : "all");
   const [query, setQuery] = useState("");
-  const [brand, setBrand] = useState("");
-  const [sort, setSort] = useState({ id: "status", dir: 1 });
+  const [doctor, setDoctor] = useState(ALL_DOCTORS);
+  const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(25);
 
-  const clinicPatients = all.filter((p) => p.clinicId === clinic.id);
+  const clinicPatients = useMemo(() => all.filter((p) => p.clinicId === clinic.id), [all, clinic.id]);
+  const byId = useMemo(() => Object.fromEntries(clinicPatients.map((p) => [p.id, p])), [clinicPatients]);
 
-  const rows = useMemo(() => {
+  // "Referred by" and its filter only appear when the account covers more than one doctor
+  // (hospitals, group clinics). A single GP never sees them.
+  const doctors = useMemo(() => [...new Set(clinicPatients.map((p) => p.referringDoctor))].sort(), [clinicPatients]);
+  const manyDoctors = doctors.length > 1;
+  const columns = manyDoctors ? [...HEADERS, { key: "doctor", header: "Referred by" }] : HEADERS;
+
+  // Visible patients: patients needing attention first, then by journey stage.
+  const visible = useMemo(() => {
     const q = query.trim().toLowerCase();
     const f = FILTERS.find((x) => x.id === filter);
-    const col = COLUMNS.find((c) => c.id === sort.id);
     return clinicPatients
       .filter(f.test)
-      .filter((p) => !brand || p.device?.brand === brand)
+      .filter((p) => doctor === ALL_DOCTORS || p.referringDoctor === doctor)
       .filter((p) => !q || p.name.toLowerCase().includes(q) || p.id.includes(q))
-      .sort((a, b) => {
-        const va = col.get(a), vb = col.get(b);
-        return (va > vb ? 1 : va < vb ? -1 : 0) * sort.dir;
-      });
-  }, [clinicPatients, filter, query, brand, sort]);
+      .sort((a, b) => !!flagOf(b) - !!flagOf(a) || stageOf(a).order - stageOf(b).order || a.name.localeCompare(b.name));
+  }, [clinicPatients, filter, query, doctor]);
 
-  function toggleSort(id) {
-    setSort((s) => (s.id === id ? { id, dir: -s.dir } : { id, dir: 1 }));
+  // DataTable sorts on these plain values; cells are drawn from the patient record.
+  const rows = visible.map((p) => ({
+    id: p.id,
+    name: p.name,
+    flag: flagOf(p) ?? "",
+    stage: stageOf(p).order,
+    nights: p.therapy?.compliancePct ?? -1,
+    next: nextOf(p)?.date ?? "",
+    doctor: p.referringDoctor,
+  }));
+
+  function exportCsv() {
+    const head = ["Patient", "ID", "Needs attention", "Stage", "Nights 4h+ (%)", "Next due", "Mask change", "Machine service", "Referring doctor"];
+    const lines = visible.map((p) => [
+      p.name, p.id, flagOf(p) ?? "", stageOf(p).label, p.therapy?.compliancePct ?? "",
+      nextOf(p)?.text ?? "",
+      p.maskChangeDue ?? "", p.serviceDue ?? "", p.referringDoctor,
+    ]);
+    const csv = [head, ...lines].map((r) => r.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n");
+    const url = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
+    const a = Object.assign(document.createElement("a"), { href: url, download: `atenvia-patients-${clinic.id}.csv` });
+    a.click();
+    URL.revokeObjectURL(url);
   }
 
+  function renderCell(key, p) {
+    switch (key) {
+      case "name":
+        return (
+          <Link href={`/patients/${p.id}`} onClick={(e) => { e.preventDefault(); e.stopPropagation(); router.push(`/patients/${p.id}`); }}>
+            {p.name}
+          </Link>
+        );
+      case "flag": {
+        const flag = flagOf(p);
+        return flag ? <Tag type="gray">{flag}</Tag> : null;
+      }
+      case "stage":
+        return stageOf(p).label;
+      case "nights":
+        return p.therapy ? `${p.therapy.compliancePct}%` : "—";
+      case "next":
+        return nextOf(p)?.text ?? "—";
+      case "doctor":
+        return p.referringDoctor;
+      default:
+        return null;
+    }
+  }
+
+  const selectedIndex = FILTERS.findIndex((f) => f.id === filter);
+
   return (
-    <>
-      <div className="page-head">
-        <div>
-          <h1>Patients</h1>
-          <p className="sub">{clinic.name}</p>
+    <Grid>
+      <Column sm={4} md={8} lg={16}>
+        <div className="at-page-head">
+          <div className="at-stack-02">
+            <h1 className="at-page-title">Patients</h1>
+            <p className="at-body">{clinic.name} · {clinicPatients.length} patients</p>
+          </div>
         </div>
-        <button className="btn btn-secondary btn-sm">Export list</button>
-      </div>
+      </Column>
 
-      <div className="toolbar">
-        <input className="input" type="search" placeholder="Search by name or patient ID" value={query} onChange={(e) => setQuery(e.target.value)} />
-        <div className="seg" role="group" aria-label="Filter by status">
-          {FILTERS.map((f) => (
-            <button key={f.id} aria-pressed={filter === f.id} onClick={() => setFilter(f.id)}>
-              {f.label}<span className="count num">{clinicPatients.filter(f.test).length}</span>
-            </button>
-          ))}
-        </div>
-        <select className="select select-sm" style={{ width: 160, marginLeft: "auto" }} value={brand} onChange={(e) => setBrand(e.target.value)} aria-label="Device brand">
-          <option value="">All devices</option>
-          <option value="ResMed">ResMed</option>
-          <option value="Löwenstein">Löwenstein</option>
-        </select>
-      </div>
-
-      <div className="table-wrap">
-        <table className="data">
-          <thead>
-            <tr>
-              {COLUMNS.map((c) => (
-                <th key={c.id} className={`sortable ${c.align || ""}`} onClick={() => toggleSort(c.id)} aria-sort={sort.id === c.id ? (sort.dir > 0 ? "ascending" : "descending") : undefined}>
-                  {c.label}{sort.id === c.id ? (sort.dir > 0 ? " ↑" : " ↓") : ""}
-                </th>
-              ))}
-              <th aria-hidden="true" />
-            </tr>
-          </thead>
-          <tbody>
-            {rows.length === 0 && (
-              <tr><td colSpan={COLUMNS.length + 1} className="empty">No patients match these filters.</td></tr>
-            )}
-            {rows.map((p) => (
-              <tr key={p.id} className="clickable" onClick={() => router.push(`/patients/${p.id}`)}>
-                <td>
-                  <Link href={`/patients/${p.id}`} className="name">{p.name}</Link>
-                  <div className="xs muted">{p.sex === "M" ? "Male" : "Female"}, {p.age} · ID {p.id}</div>
-                </td>
-                <td><Status patient={p} /></td>
-                <td><ComplianceBar pct={p.therapy?.compliancePct} /></td>
-                <td className="r">{hrs(p.therapy?.avgUsageHrs)}</td>
-                <td className="r">{num(p.therapy?.avgAhi)}</td>
-                <td>
-                  {p.device ? (
-                    <>
-                      <div>{p.device.model}</div>
-                      <div className="xs muted">{p.device.brand}</div>
-                    </>
-                  ) : <span className="muted">—</span>}
-                </td>
-                <td>{p.referringDoctor}</td>
-                <td className="r muted">{timeAgo(p.lastSync)}</td>
-                <td className="chev" aria-hidden="true">›</td>
-              </tr>
+      <Column sm={4} md={8} lg={16}>
+        <div className="at-stack-05">
+          <ContentSwitcher
+            size="lg"
+            selectedIndex={selectedIndex}
+            onChange={({ index }) => { setFilter(FILTERS[index].id); setPage(1); }}
+          >
+            {FILTERS.map((f) => (
+              <Switch key={f.id} name={f.id} text={`${f.label} (${clinicPatients.filter(f.test).length})`} />
             ))}
-          </tbody>
-        </table>
-      </div>
-      <p className="xs muted" style={{ marginTop: 8 }}>
-        Showing {rows.length} of {clinicPatients.length} patients. Compliance means 4 hours or more of CPAP use on at least 70% of nights.
-      </p>
-    </>
+          </ContentSwitcher>
+
+          <DataTable rows={rows} headers={columns} isSortable size="lg">
+            {({ rows: tableRows, headers, getTableProps, getHeaderProps, getRowProps, getToolbarProps, getTableContainerProps }) => (
+              <TableContainer {...getTableContainerProps()}>
+                <TableToolbar {...getToolbarProps()} aria-label="Patient list tools">
+                  <TableToolbarContent>
+                    <TableToolbarSearch
+                      persistent
+                      placeholder="Search by name or patient ID"
+                      onChange={(e) => { setQuery(e?.target?.value ?? ""); setPage(1); }}
+                    />
+                    {manyDoctors && (
+                      <Dropdown
+                        id="doctor-filter"
+                        size="lg"
+                        type="inline"
+                        titleText="Referred by"
+                        hideLabel
+                        label="Referred by"
+                        items={[ALL_DOCTORS, ...doctors]}
+                        selectedItem={doctor}
+                        onChange={({ selectedItem }) => { setDoctor(selectedItem); setPage(1); }}
+                      />
+                    )}
+                    <Button kind="primary" renderIcon={Download} onClick={exportCsv}>Export list</Button>
+                  </TableToolbarContent>
+                </TableToolbar>
+                <Table {...getTableProps()}>
+                  <TableHead>
+                    <TableRow>
+                      {headers.map((header) => {
+                        const { key, ...props } = getHeaderProps({ header });
+                        return <TableHeader key={key} {...props}>{header.header}</TableHeader>;
+                      })}
+                    </TableRow>
+                  </TableHead>
+                  <TableBody>
+                    {tableRows.length === 0 && (
+                      <TableRow>
+                        <TableCell colSpan={headers.length}>No patients match.</TableCell>
+                      </TableRow>
+                    )}
+                    {tableRows.slice((page - 1) * pageSize, page * pageSize).map((row) => {
+                      const { key, ...props } = getRowProps({ row });
+                      return (
+                        <TableRow key={key} {...props} className="at-row-link" onClick={() => router.push(`/patients/${row.id}`)}>
+                          {row.cells.map((cell) => (
+                            <TableCell key={cell.id}>{renderCell(cell.info.header, byId[row.id])}</TableCell>
+                          ))}
+                        </TableRow>
+                      );
+                    })}
+                  </TableBody>
+                </Table>
+                <Pagination
+                  page={page}
+                  pageSize={pageSize}
+                  pageSizes={[25, 50, 100]}
+                  totalItems={visible.length}
+                  itemsPerPageText="Patients per page"
+                  onChange={({ page: nextPage, pageSize: nextSize }) => { setPage(nextPage); setPageSize(nextSize); }}
+                />
+              </TableContainer>
+            )}
+          </DataTable>
+
+          <p className="at-helper">
+            Compliant means 4 hours or more of CPAP use on at least 70% of nights.
+          </p>
+        </div>
+      </Column>
+    </Grid>
   );
 }

@@ -18,6 +18,15 @@ const people = [
   ["Goh Swee Lan", "F", 63], ["Muhammad Faiz", "M", 42], ["Teo Jun Hao", "M", 36],
   ["Ang Li Hua", "F", 69], ["Ravi Shankar", "M", 57], ["Koh Siew Ping", "F", 48],
   ["Low Chee Keong", "M", 60], ["Hannah Yeo", "F", 33], ["Ismail bin Osman", "M", 71],
+  ["Lee Kok Wah", "M", 58], ["Fatimah binte Yusof", "F", 55], ["Arun Pillai", "M", 49],
+  ["Ng Hui Min", "F", 44], ["Benjamin Tay", "M", 38], ["Zainal Abidin", "M", 64],
+  ["Chen Xiu Ying", "F", 61], ["Kumaravel Suppiah", "M", 53], ["Jessica Lau", "F", 41],
+  ["Tham Kok Leong", "M", 67], ["Nadia Iskandar", "F", 37], ["Ho Jia Wei", "M", 46],
+  ["Sharifah Aminah", "F", 59], ["Vincent Soh", "M", 51], ["Lakshmi Devi", "F", 62],
+  ["Toh Wee Kiat", "M", 55], ["Amanda Chia", "F", 43], ["Hafiz Kamal", "M", 48],
+  ["Yap Siew Lin", "F", 57], ["Gurdeep Singh", "M", 65], ["Ong Pei Shan", "F", 40],
+  ["Kelvin Foo", "M", 59], ["Rosnah Ismail", "F", 66], ["Eric Tan Choon Hock", "M", 70],
+  ["Mei Fong Leong", "F", 52], ["Sanjay Menon", "M", 44], ["Chong Wai Kit", "M", 50],
 ];
 
 const devices = [
@@ -36,17 +45,31 @@ const studies = [
   { type: "In-lab polysomnography", vendor: "Hospital sleep lab" },
 ];
 const doctors = ["Dr. Alicia Tan", "Dr. Marcus Lee", "Dr. Farah Hassan"];
-const statuses = [
-  "non_compliant", "trial", "compliant", "trial", "non_compliant", "compliant",
-  "awaiting_study", "trial", "compliant", "dropped_off", "trial", "compliant",
-  "non_compliant", "compliant", "trial", "compliant", "awaiting_study", "compliant",
+// 15 patients for the demo: 11 at Novena (c1), 4 at Orchard (c2), every status represented.
+const roster = [
+  ["non_compliant", "c1"], ["trial", "c1"], ["compliant", "c1"], ["trial", "c1"],
+  ["non_compliant", "c2"], ["compliant", "c1"], ["awaiting_study", "c1"], ["compliant", "c2"],
+  ["compliant", "c1"], ["dropped_off", "c1"], ["trial", "c2"], ["compliant", "c1"],
+  ["non_compliant", "c1"], ["awaiting_study", "c1"], ["compliant", "c2"],
 ];
-const clinicFor = (i) => (i % 5 === 4 ? "c2" : "c1");
+const statuses = roster.map((r) => r[0]);
+
+// Why a patient is below goal, and what The Air Station's clinical support team is doing.
+const issues = [
+  { cause: "High mask leak, air blowing into the eyes", action: "Refit booked to try a smaller cushion size" },
+  { cause: "Dry mouth and nose in the mornings", action: "Humidity raised one step, reviewing next week" },
+  { cause: "Feels closed in with the full face mask", action: "Switching to nasal pillows on Thursday" },
+  { cause: "Pressure feels too strong when falling asleep", action: "Ramp time set to 30 minutes" },
+  { cause: "Blocked nose most nights", action: "Asked patient to see GP for nasal spray" },
+  { cause: "Travelling for work, machine left at home", action: "Travel CPAP loan offered for next trip" },
+];
+const clinicFor = (i) => roster[i][1];
 
 const severity = (ahi) => (ahi >= 30 ? "Severe" : ahi >= 15 ? "Moderate" : "Mild");
 
-const patients = people.map(([name, sex, age], i) => {
+const patients = people.slice(0, roster.length).map(([name, sex, age], i) => {
   const status = statuses[i];
+  const issue = issues[(i + Math.floor(i / 6)) % issues.length];
   const id = String(10231 + i * 7);
   const device = pick(devices);
   const mask = pick(masks);
@@ -62,7 +85,7 @@ const patients = people.map(([name, sex, age], i) => {
   // trial patients started trialDay days ago; finished trials started 47+ days ago
   // (so the 30-day review is in the past); awaiting patients were referred recently.
   if (status === "trial") referredOn = daysAgo(trialDay + 6 + studyGap + 3);
-  else if (status === "awaiting_study") { referredOn = daysAgo(6 + (i % 5)); studyGap = 0; }
+  else if (status === "awaiting_study") { referredOn = daysAgo(3 + ((i * 5) % 19)); studyGap = 0; }
   else if (referredOn > daysAgo(70)) referredOn = daysAgo(70 + i * 3);
   const studyDate = status === "awaiting_study" ? daysAgo(-3) : new Date(referredOn.getTime() + studyGap * 864e5);
 
@@ -110,9 +133,32 @@ const patients = people.map(([name, sex, age], i) => {
   if (trialStart) trialStart.setDate(trialStart.getDate() + 6);
   if (status === "trial") trialStart.setTime(daysAgo(trialDay).getTime());
 
+  // Nights before the last 30, back to the start of the trial, so the patient page can show the
+  // trial period and any date range. Uses its own seeded generator so every other value stays the same.
+  if (hasTherapy && status !== "trial") {
+    let seed = Number(id);
+    const r = () => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; };
+    const first = nights[0].date;
+    const history = [];
+    for (const d = new Date(trialStart); iso(d) < first; d.setDate(d.getDate() + 1)) {
+      const sinceStart = Math.round((d - trialStart) / 864e5);
+      const good = status === "compliant" || sinceStart < 45; // others were fine early on, then slipped
+      const hours = good ? (r() < 0.12 ? r1(r() * 3.5) : r1(4.2 + r() * 3)) : (r() < 0.45 ? r1(r() * 3) : r1(3 + r() * 3));
+      const on = hours > 0;
+      history.push({ date: iso(d), hours, ahi: on ? r1(1 + r() * 4) : null, leak: on ? r1(4 + r() * (mask.type === "Full face" ? 26 : 14)) : null });
+    }
+    nights.unshift(...history);
+  }
+
+  // Mask cushions are swapped every 6 months and machines serviced yearly, counted from the fitting.
+  // A few are left overdue so the list shows what that looks like.
+  const nextEvery = (from, days) => { const d = new Date(from); while (d <= TODAY) d.setDate(d.getDate() + days); return d; };
+  const maskChangeDue = !trialStart ? null : i % 5 === 0 && status !== "trial" ? iso(daysAgo(9 + i)) : iso(nextEvery(trialStart, 182));
+  const serviceDue = !trialStart ? null : i === 8 ? iso(daysAgo(20)) : iso(nextEvery(trialStart, 365));
+
   const journey = [
     { stage: "Referred to The Air Station", date: iso(referredOn), done: true },
-    { stage: `${study.type} (${study.vendor})`, date: status === "awaiting_study" ? iso(daysAgo(-3)) : iso(studyDate), done: status !== "awaiting_study" },
+    { stage: `${study.type} (${study.vendor})`, date: status === "awaiting_study" ? null : iso(studyDate), done: status !== "awaiting_study" },
     { stage: "Mask fitting", date: trialStart ? iso(trialStart) : null, done: hasTherapy },
     { stage: "CPAP trial started", date: trialStart ? iso(trialStart) : null, done: hasTherapy },
     { stage: "Day 3 check-in", date: trialStart ? iso(new Date(trialStart.getTime() + 3 * 864e5)) : null, done: hasTherapy && (status !== "trial" || trialDay >= 3) },
@@ -122,19 +168,21 @@ const patients = people.map(([name, sex, age], i) => {
     { stage: status === "dropped_off" ? "Stopped therapy" : "On long-term therapy", date: null, done: ["compliant", "dropped_off"].includes(status) },
   ];
 
-  const notes = [];
-  if (hasTherapy) {
-    if (status !== "trial" || trialDay >= 10) notes.push({ id: `${id}-n1`, author: "Rachel Koh", org: "The Air Station", role: "Clinical support", date: new Date(trialStart.getTime() + 10 * 864e5 + 3 * 3600e3).toISOString(), body: "Day 10 call done. Patient reports dry mouth in the mornings. Advised to turn humidity up by one step. Will review again on day 17." });
-    if (status === "non_compliant") notes.push({ id: `${id}-n2`, author: "Rachel Koh", org: "The Air Station", role: "Clinical support", date: daysAgo(3).toISOString(), body: "High mask leak on most nights and air blowing into the eyes. Booked a refit to try a smaller cushion size. Usage below 4 hours on most nights so far." });
-    if (status === "compliant") notes.push({ id: `${id}-n2`, author: doctors[i % 3], org: "Clinic", role: "Doctor", date: daysAgo(5).toISOString(), body: "Seen in clinic. Reports better daytime alertness and BP is down on home readings. Continue current settings." });
-    if (status === "dropped_off") notes.push({ id: `${id}-n2`, author: "Rachel Koh", org: "The Air Station", role: "Clinical support", date: daysAgo(15).toISOString(), body: "No usage for over two weeks. Two calls unanswered. Sent a message to reschedule a check-in." });
-  }
+  const notes = []; // filled in by buildNotes() below, once the rest of the record exists
 
   // Short follow-up summary written by The Air Station's clinical support team.
+  const trialBehind = status === "trial" && therapy && therapy.compliancePct < 70 && trialDay >= 5;
   const followUp =
-    status === "non_compliant" ? { cause: "High mask leak, air blowing into the eyes", action: "Refit booked to try a smaller cushion size", updatedAt: daysAgo(3).toISOString(), by: "Rachel Koh" }
+    status === "non_compliant" || trialBehind ? { ...issue, updatedAt: daysAgo(1 + (i % 5)).toISOString(), by: i % 2 ? "Rachel Koh" : "Daniel Sim" }
     : status === "dropped_off" ? { cause: "No use for over 2 weeks, calls unanswered", action: "Message sent to reschedule a check-in", updatedAt: daysAgo(15).toISOString(), by: "Rachel Koh" }
     : null;
+
+  // Sleep study booking, for patients still waiting for one.
+  const waitDays = Math.round((TODAY - referredOn) / 864e5);
+  const studyBooking = status !== "awaiting_study" ? null
+    : waitDays > 14 ? { booked: false, note: "Patient hasn't replied to 3 calls", type: study.type }
+    : i % 3 === 0 ? { booked: false, note: "Calling patient to book", type: study.type }
+    : { booked: true, date: iso(daysAgo(-(2 + (i % 6)))), type: study.type, vendor: study.vendor };
 
   const reports = [];
   if (status !== "awaiting_study") reports.push({ id: `${id}-r1`, kind: "Sleep study", title: `${study.type} report`, source: study.vendor, date: iso(studyDate), format: "PDF" });
@@ -166,10 +214,75 @@ const patients = people.map(([name, sex, age], i) => {
     lastSync,
     journey,
     followUp,
+    studyBooking,
+    maskChangeDue,
+    serviceDue,
     notes,
     reports,
   };
 });
+
+// Notes from earlier visits and calls, in step with each patient's journey. No randomness,
+// so adding them leaves every other value unchanged.
+const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const short = (isoDate) => { const d = new Date(`${isoDate}T00:00:00`); return `${d.getDate()} ${MON[d.getMonth()]}`; };
+const plus = (isoDate, n) => iso(new Date(new Date(`${isoDate}T00:00:00`).getTime() + n * 864e5));
+function buildNotes(p, i) {
+  const notes = [];
+  const tas = i % 2 ? "Rachel Koh" : "Daniel Sim";
+  const add = (date, hour, who, body, attachment = null) => {
+    const at = new Date(`${date}T${String(hour).padStart(2, "0")}:00:00+08:00`);
+    if (at > TODAY) return;
+    const doctor = who === "doctor";
+    const specialist = who === "specialist";
+    notes.push({
+      id: `${p.id}-n${notes.length + 1}`,
+      author: doctor ? p.referringDoctor : specialist ? "Dr. Kevin Ng" : tas,
+      org: doctor ? "Clinic" : specialist ? "Sleep specialist" : "The Air Station",
+      role: doctor ? "Doctor" : specialist ? "Sleep specialist" : "Clinical support",
+      date: at.toISOString(),
+      body,
+      ...(attachment ? { attachment } : {}),
+    });
+  };
+  const j = p.journey;
+  const d = p.diagnosis;
+  const b = p.studyBooking;
+
+  add(p.referredOn, 10, "doctor", `Referred for suspected sleep apnoea. Loud snoring and daytime sleepiness, Epworth score ${10 + (i % 8)}. BP ${140 + (i % 4) * 4}/${88 + (i % 3) * 3} in clinic.`);
+  if (d) add(plus(p.referredOn, 2), 15, "tas", `Called the patient. ${d.studyType} booked for ${short(d.date)}.`);
+  else if (b?.booked) add(plus(p.referredOn, 2), 15, "tas", `Called the patient. ${b.type} booked for ${short(b.date)}.`);
+  else {
+    add(plus(p.referredOn, 2), 15, "tas", "Called twice, no answer. Will try again on Monday.");
+    add(plus(p.referredOn, 9), 11, "tas", "Third call unanswered. Sent an SMS with a link to book the sleep test.");
+  }
+  if (d) {
+    add(plus(d.date, 2), 10, "specialist", `Scored the ${d.studyType.toLowerCase()}. AHI ${d.ahi}, ODI ${d.odi}, lowest oxygen ${d.lowestSpo2}%. ${d.severity} obstructive sleep apnoea. Recommend a CPAP trial on auto pressure, 5–15 cmH2O.`);
+    add(plus(d.date, 3), 12, "tas", `Sleep test done: ${d.severity.toLowerCase()} obstructive sleep apnoea, AHI ${d.ahi}. Report attached.`, `${d.studyType} report.pdf`);
+    add(plus(d.date, 5), 17, "doctor", "Went through the sleep test with the patient. Agreed to start a 30-day CPAP trial.");
+  }
+  const start = j[3].date;
+  if (start) {
+    add(start, 11, "tas", `Mask fitted: ${p.mask.model}, ${p.mask.type.toLowerCase()}, size ${p.mask.size}. Showed how to use the ramp and clean the mask. Trial started.`);
+    add(plus(start, 3), 16, "tas", "Day 3 call. Using it most nights, still getting used to the pressure.");
+    add(plus(start, 10), 11, "tas", "Day 10 call. Reports dry mouth in the mornings. Advised to turn humidity up by one step. Will review again on day 17.");
+  }
+  if (j[7].done) {
+    const review = {
+      compliant: "Trial review. Meeting the goal and feels more rested. Patient has decided to buy the machine.",
+      non_compliant: "Trial review. Use is borderline. Continue with support from The Air Station and review again in a month.",
+      dropped_off: "Trial review. Patient unsure about continuing. Agreed to try one more month before deciding.",
+    }[p.status];
+    add(plus(start, 31), 17, "doctor", review);
+  }
+  if (p.status === "compliant") {
+    add(plus(start, 90), 14, "tas", "3-month check. Using it every night, no complaints about the mask.");
+    add(iso(daysAgo(5)), 17, "doctor", "Seen in clinic. Better daytime alertness and BP is down on home readings. Continue current settings.");
+  }
+  if (p.followUp) add(p.followUp.updatedAt.slice(0, 10), 14, "tas", `${p.followUp.cause}. ${p.followUp.action}.`);
+  return notes.sort((x, y) => x.date.localeCompare(y.date));
+}
+patients.forEach((p, i) => { p.notes = buildNotes(p, i); });
 
 fs.writeFileSync(out, JSON.stringify(patients, null, 2));
 console.log("wrote", patients.length);
