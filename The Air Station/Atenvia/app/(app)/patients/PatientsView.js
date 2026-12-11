@@ -57,6 +57,9 @@ const HEADERS = [
   { key: "nights", header: "Nights 4h+" },
   { key: "next", header: "Next due" },
 ];
+// Fixed column widths (%), so columns stay put when the filter changes the rows shown.
+const WIDTHS = { name: 24, flag: 24, stage: 14, nights: 14, next: 24 };
+const WIDTHS_WITH_DOCTOR = { name: 20, flag: 20, stage: 12, nights: 12, next: 20, doctor: 16 };
 
 function stageOf(p) {
   if (p.status === "awaiting_study") return { order: 0, label: "Sleep test" };
@@ -202,7 +205,12 @@ export default function PatientsView({ patients: all, initialFilter }) {
                     <Button kind="primary" renderIcon={Download} onClick={exportCsv}>Export list</Button>
                   </TableToolbarContent>
                 </TableToolbar>
-                <Table {...getTableProps()}>
+                <Table {...getTableProps()} className="at-fixed-cols">
+                  <colgroup>
+                    {headers.map((h) => (
+                      <col key={h.key} style={{ width: `${(manyDoctors ? WIDTHS_WITH_DOCTOR : WIDTHS)[h.key]}%` }} />
+                    ))}
+                  </colgroup>
                   <TableHead>
                     <TableRow>
                       {headers.map((header) => {

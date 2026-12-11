@@ -152,6 +152,9 @@ $at-type-map: (
 // Approved exception (Dec 2026): Carbon has no clickable table row. Rows that open a patient
 // get a click handler in code and this pointer cursor.
 .at-row-link { cursor: pointer; }
+// Approved exception (Dec 2026): the Patients table uses fixed column widths (set in a <colgroup>),
+// so columns don't resize when the stage filter changes which rows are shown.
+.at-fixed-cols { table-layout: fixed; }
 
 // Patient page notes panel: exactly the height of the data panel beside it (never sets it), so
 // both columns end on one line and adding notes never makes the page longer. History scrolls
