@@ -1,36 +1,37 @@
 // Data layer for V2 (100 mock patients). V1 reads data/patients.json (15 patients) on its own.
 // Patient screens read patient data through these functions. To connect real APIs,
 // replace the bodies below with fetch calls; the return shapes are the contract
-// the UI expects (see /data/*.json for examples).
+// the UI expects (see /data/*.json for examples). Each one is checked against lib/schemas.js.
 
 import patients from "@/data/patients-v2.json";
 import { alertsOf } from "@/lib/alerts";
 import { isBehind } from "@/lib/patient";
 import { between, pick, seed } from "@/lib/clinical";
 import { TODAY } from "@/lib/format";
+import { Alert, DoctorCount, Fleet, Patient, PatientListItem } from "@/lib/schemas";
 
 // Lists (dashboard, patient list) don't need every night of CPAP data, so it's left out.
 export async function getPatients({ clinicId } = {}) {
   const list = clinicId ? patients.filter((p) => p.clinicId === clinicId) : patients;
-  return list.map(({ nights, ...p }) => p);
+  return PatientListItem.array().parse(list.map(({ nights, ...p }) => p));
 }
 
 export async function getPatient(id) {
-  return patients.find((p) => p.id === id) || null;
+  return Patient.nullable().parse(patients.find((p) => p.id === id) || null);
 }
 
 // Alerts for the bell, banner and /alerts, with just enough of each patient to show and filter.
 export async function getAlerts() {
-  return alertsOf(patients).map((a) => ({ ...a, p: { id: a.p.id, name: a.p.name, clinicId: a.p.clinicId } }));
+  return Alert.array().parse(alertsOf(patients).map((a) => ({ ...a, p: { id: a.p.id, name: a.p.name, clinicId: a.p.clinicId } })));
 }
 
 // Per patient, what Doctors needs to count: clinic, referring doctor, needs attention.
 export async function getDoctorCounts() {
-  return patients.map((p) => ({
+  return DoctorCount.array().parse(patients.map((p) => ({
     clinicId: p.clinicId,
     doctor: p.referringDoctor,
     attention: ["non_compliant", "dropped_off"].includes(p.status) || isBehind(p),
-  }));
+  })));
 }
 
 // The Air Station's CPAP fleet: every machine with a patient (from the device clouds), plus
@@ -81,5 +82,5 @@ export async function getMachines() {
     .filter((p) => p.status === "awaiting_study" && p.studyBooking?.booked)
     .map((p) => ({ id: p.id, name: p.name, clinicId: p.clinicId }));
 
-  return { machines: [...withPatients, ...spares], waiting };
+  return Fleet.parse({ machines: [...withPatients, ...spares], waiting });
 }

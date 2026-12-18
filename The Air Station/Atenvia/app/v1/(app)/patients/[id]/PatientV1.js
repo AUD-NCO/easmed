@@ -4,8 +4,8 @@
 // CPAP report, Clinical notes), with doctors' feedback applied:
 //   Sleep report  - Read in order: is the study valid, then breathing events, then oxygen, heart rate
 //                   and stages (Dr Shaun). Numbers before charts, written summary last (Dr Lee).
-//                   Central AHI, REM AHI, hypoxic burden, sleep efficiency, hypnogram and heart rate
-//                   (Dr Riane, Dr Kugan).
+//                   REM AHI, sleep efficiency and heart rate (Dr Riane, Dr Kugan). Central AHI, hypoxic
+//                   burden and the hypnogram have no data source yet: docs/data-fields.md.
 //   CPAP report   - Usage goal spelt out (Dr Riane). Device settings at the top, label beside value
 //                   (Dr Shaun, Dr Lee). Usage, then AHI, then pressure and leak (Dr Shaun). Central AHI
 //                   apart from AHI (Dr Riane). Pressure as P95 against the set range (Dr Lee, Dr Shaun).
@@ -57,9 +57,8 @@ import {
 import { Copy, Document, Download, View } from "@carbon/icons-react";
 import clinics from "@/data/clinics.json";
 import { useV1 } from "@/components/v1/Shell";
-import { formatDate, hrs, num } from "@/lib/format";
+import { formatDate, hrs, num, sexLabel } from "@/lib/format";
 import {
-  STAGE_NAMES,
   USAGE_GOAL,
   addDays,
   ahiSeverity,
@@ -99,7 +98,7 @@ export default function PatientV1({ patient: p, initialTab }) {
               {flag && <StatusLabel text={flag} />}
             </div>
             <p className="at-body">
-              {p.sex === "M" ? "Male" : "Female"}, {p.age} · ID {p.id} · {p.status === "trial" ? `PAP trial, day ${p.trialDay}` : stageOf(p)}{p.device ? " · CPAP" : ""} · Referred by {p.referringDoctor}
+              {sexLabel(p.sex)}, {p.age} · ID {p.id} · {p.status === "trial" ? `PAP trial, day ${p.trialDay}` : stageOf(p)}{p.device ? " · CPAP" : ""} · Referred by {p.referringDoctor}
             </p>
           </div>
         </div>
@@ -196,22 +195,13 @@ function PatientCard({ p }) {
             ["Date created", formatDate(p.referredOn)],
             ["Full name", p.name],
             ["Date of birth", formatDate(p.dob)],
-            ["Sex", p.sex === "M" ? "Male" : "Female"],
-            ["Mobile number", p.phone],
+            ["Sex", sexLabel(p.sex)],
+            ["Mobile number", p.phone ?? "—"],
             ["Home address", x.address],
-            ["Email", p.email],
-            ["Citizenship", x.citizenship],
+            ["Email", p.email ?? "—"],
             ["Preferred language", x.language],
           ]}
         />
-      </Section>
-
-      <Section title="Caregiver">
-        {x.caregiver ? (
-          <Details rows={[["Full name", x.caregiver.name], ["Relationship", x.caregiver.relation], ["Mobile number", x.caregiver.phone], ["Home address", x.caregiver.address]]} />
-        ) : (
-          <p className="at-body">No caregiver on record.</p>
-        )}
       </Section>
 
       <Section title="Attached files" aside={<span className="at-helper">{files.length} files</span>}>
@@ -242,8 +232,6 @@ function PatientCard({ p }) {
         <Details
           rows={[
             ["Height", `${x.height} cm`],
-            ["Weight", `${x.weight} kg`],
-            ["BMI", x.bmi],
             ["Diagnosis", p.diagnosis ? `${p.diagnosis.severity} obstructive sleep apnoea (AHI ${p.diagnosis.ahi})` : "Waiting for sleep test"],
             ["Medical history", x.history],
           ]}
@@ -262,18 +250,6 @@ function SleepReport({ p }) {
     return <Tile><p className="at-body">{b?.booked ? `${b.type} booked for ${formatDate(b.date)}. The report shows here once it's scored.` : "The sleep test has not been booked yet."}</p></Tile>;
   }
   const valid = s.efficiency >= 70 && s.tst >= 4;
-  const lineOptions = (title, group, left) => ({
-    title,
-    height: "240px",
-    theme: "white",
-    curve: group === "Sleep stage" ? "curveStepAfter" : "curveMonotoneX",
-    points: { enabled: false },
-    legend: { enabled: false },
-    toolbar: { enabled: false },
-    color: { scale: { [group]: BRAND } },
-    axes: { bottom: { mapsTo: "date", scaleType: "time" }, left },
-  });
-
   return (
     <div className="at-stack-05">
       <Tile>
@@ -304,9 +280,7 @@ function SleepReport({ p }) {
         <Metrics
           items={[
             ["AHI (3%)", num(s.ahi), `events per hour · ${ahiSeverity(s.ahi)}`],
-            ["RDI", num(s.rdi), "events per hour"],
             ["ODI", num(s.odi), "oxygen drops per hour"],
-            ["Central AHI", num(s.cahi), "central events per hour"],
             ["REM AHI", num(s.remAhi), "events per hour in REM"],
           ]}
         />
@@ -316,17 +290,16 @@ function SleepReport({ p }) {
         <div className="at-stack-05">
           <Metrics
             items={[
-              ["Mean SpO2", `${s.spo2Mean}%`],
-              ["Lowest SpO2", `${s.spo2Lowest}%`],
-              ["Time below 90%", `${s.t90}%`, "of sleep time"],
-              ["Hypoxic burden", num(s.hypoxicBurden), "%·min per hour"],
+              ["Mean SpO2", num(s.spo2Mean, "%")],
+              ["Lowest SpO2", num(s.spo2Lowest, "%")],
+              ["Time below 90%", num(s.t90, "%"), "of sleep time"],
             ]}
           />
           <Metrics
             items={[
-              ["Heart rate, mean", `${s.pulseMean} bpm`],
-              ["Heart rate, lowest", `${s.pulseMin} bpm`],
-              ["Heart rate, highest", `${s.pulseMax} bpm`],
+              ["Heart rate, mean", num(s.pulseMean, " bpm")],
+              ["Heart rate, lowest", num(s.pulseMin, " bpm")],
+              ["Heart rate, highest", num(s.pulseMax, " bpm")],
               ["REM", `${s.stages.rem}%`, "of sleep time"],
               ["Light", `${s.stages.light}%`, "of sleep time"],
               ["Deep", `${s.stages.deep}%`, "of sleep time"],
@@ -356,30 +329,12 @@ function SleepReport({ p }) {
         </Table>
       </TableContainer>
 
-      <Section title="Through the night">
-        <div className="at-stack-07">
-          <Chart type="line"
-            data={s.hypnogram}
-            options={lineOptions("Hypnogram", "Sleep stage", {
-              mapsTo: "value",
-              title: "Stage",
-              domain: [1, 4],
-              ticks: { values: [1, 2, 3, 4], formatter: (v) => STAGE_NAMES[v] ?? "" },
-            })}
-          />
-          <Chart type="line"
-            data={s.heartRate}
-            options={lineOptions("Heart rate", "Heart rate", { mapsTo: "value", title: "Beats per minute" })}
-          />
-        </div>
-      </Section>
-
       <SummaryAccordion
         title="Written summary"
         paragraphs={[
-          `AHI was ${s.ahi} events per hour, consistent with ${s.severity.toLowerCase()} obstructive sleep apnoea. RDI was ${s.rdi} and ODI ${s.odi}. Central AHI was ${s.cahi}, and AHI in REM sleep was ${s.remAhi}.`,
-          `Total sleep time was ${hrs(s.tst)} over a study time of ${hrs(s.studyHrs)}, a sleep efficiency of ${s.efficiency}%. Mean SpO2 was ${s.spo2Mean}%, lowest ${s.spo2Lowest}%, with ${s.t90}% of sleep below 90%.`,
-          `AHI was ${s.positions[0].ahi} on the back and ${s.positions[4].ahi} off the back, which suggests a positional component.`,
+          `AHI was ${s.ahi} events per hour, consistent with ${s.severity.toLowerCase()} obstructive sleep apnoea. ODI was ${num(s.odi)}, and AHI in REM sleep was ${num(s.remAhi)}.`,
+          `Total sleep time was ${hrs(s.tst)} over a study time of ${hrs(s.studyHrs)}, a sleep efficiency of ${s.efficiency}%. Mean SpO2 was ${num(s.spo2Mean, "%")}, lowest ${num(s.spo2Lowest, "%")}, with ${num(s.t90, "%")} of sleep below 90%.`,
+          `AHI was ${s.positions[0].ahi} on the back and ${s.positions[1].ahi} off the back, which suggests a positional component.`,
         ]}
       />
     </div>

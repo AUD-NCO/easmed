@@ -160,6 +160,7 @@ const code = (text) => text.replace(/\/\*[\s\S]*?\*\//g, (m) => m.replace(/[^\n]
 // 8. Every component and lib module is imported somewhere; every lib export is used.
 {
   const problems = [];
+  const scripts = walk("scripts").map(read).join("\n"); // scripts count as users too
   const all = js.map((f) => [f, read(f)]);
   for (const f of js.filter((f) => /^(components|lib)\//.test(f))) {
     const mod = "@/" + f.replace(/\.js$/, "");
@@ -169,7 +170,7 @@ const code = (text) => text.replace(/\/\*[\s\S]*?\*\//g, (m) => m.replace(/[^\n]
     const mod = "@/" + f.replace(/\.js$/, "");
     for (const m of read(f).matchAll(/^export\s+(?:async\s+)?(?:function|const|let)\s+([A-Za-z_$][\w$]*)/gm)) {
       const n = m[1];
-      const usedElsewhere = all.some(([g, t]) => g !== f && new RegExp(`\\b${n}\\b`).test(t));
+      const usedElsewhere = new RegExp(`\\b${n}\\b`).test(scripts) || all.some(([g, t]) => g !== f && new RegExp(`\\b${n}\\b`).test(t));
       const usedInside = (read(f).match(new RegExp(`\\b${n}\\b`, "g")) || []).length > 1;
       if (!usedElsewhere && !usedInside) problems.push(`export never used: ${n}  (${f})`);
     }

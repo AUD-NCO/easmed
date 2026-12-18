@@ -13,7 +13,7 @@ Live prototype: https://atenvia-mu.vercel.app (Vercel project `atenvia`; redeplo
 | V1 | `/v1` (login), `/v1/dashboard` | The earlier screen direction (left navigation; patient card, sleep report, CPAP report and clinical notes as tabs; notifications and priority alerts), rebuilt in Carbon, shown in black and white for now (palette only, see Design system), with feedback from the doctor usability sessions applied. Code in `app/v1/`, `components/v1/`, `lib/v1.js`. |
 | V2 | `/v2` or `/` (login), `/dashboard` | The current design described below. |
 
-Fields the mock data doesn't have are made up from each patient's ID, so they're the same on every load: clinical ones (central AHI, P95 pressure, sleep study detail, hypnogram, heart rate) in `lib/clinical.js`, used by both versions; V1-only ones (caregiver, address, files, alerts) in `lib/v1.js`.
+Fields the mock data doesn't have are made up from each patient's ID, so they're the same on every load: clinical ones (central AHI on CPAP, P95 pressure, sleep study detail) in `lib/clinical.js`, used by both versions; V1-only ones (address, files, alerts) in `lib/v1.js`.
 
 ## Run it
 
@@ -51,6 +51,8 @@ Below 1056 px wide (where Carbon hides the header links) the app shows a "please
 ## Connecting real data
 
 - `lib/data.js` is where screens get patient data from. Replace each function body with an API call and keep the return shape.
+- `lib/schemas.js` defines every shape with Zod, and `lib/data.js` checks what it returns against it. Check the mock data with `npm run check:data` (Node 22.15 or later).
+- `docs/data-fields.md` lists the fields with no source and the ones that still need a decision.
 - `data/*.json` shows the expected shape of patients, clinics and users. Regenerate patients with `node scripts/generate-mock-data.mjs data/patients.json`.
 - `notes` on a patient come from the clinic, The Air Station's clinical support team and sleep specialists (`org`). `followUp` is the latest cause and action for patients who need attention.
 - `lib/session.js` is a fake session in `localStorage`. Swap it for real auth; screens only use `useSession()` / `useAppSession()`.
