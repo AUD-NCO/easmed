@@ -1,0 +1,7 @@
+[
+  { "id": "d1", "name": "Dr. Alicia Tan", "specialty": "Respiratory physician", "clinicIds": ["c1", "c2"], "email": "alicia.tan@novenaheart.sg", "phone": "+65 9123 4567", "access": "own", "canWriteNotes": true, "status": "Active", "lastLogin": "2026-12-05T01:30:00.000Z" },
+  { "id": "d2", "name": "Dr. Marcus Lee", "specialty": "ENT surgeon", "clinicIds": ["c1", "c2"], "email": "marcus.lee@orchardent.sg", "phone": "+65 9234 5678", "access": "own", "canWriteNotes": true, "status": "Active", "lastLogin": "2026-12-03T06:10:00.000Z" },
+  { "id": "d3", "name": "Dr. Farah Hassan", "specialty": "Sleep physician", "clinicIds": ["c1", "c2"], "email": "farah.hassan@novenaheart.sg", "phone": "+65 9345 6789", "access": "clinic", "canWriteNotes": true, "status": "Active", "lastLogin": "2026-11-21T02:45:00.000Z" },
+  { "id": "d4", "name": "Dr. Kevin Ng", "specialty": "Sleep specialist (scores sleep tests)", "clinicIds": ["c1", "c2"], "email": "kevin.ng@theairstation.sg", "phone": "+65 9567 1234", "access": "clinic", "canWriteNotes": true, "status": "Active", "lastLogin": "2026-12-04T09:00:00.000Z" },
+  { "id": "d5", "name": "Dr. Priya Menon", "specialty": "ENT surgeon", "clinicIds": ["c2"], "email": "priya.menon@orchardent.sg", "phone": "+65 9678 2345", "access": "own", "canWriteNotes": true, "status": "Invited", "lastLogin": null }
+]

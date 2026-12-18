@@ -21,10 +21,14 @@ export function dueItems(p) {
 }
 
 // The one thing that needs attention, most urgent first.
+// "Below usage goal", not "Not compliant": doctors read compliance as keeping appointments
+// (Dr Riane). The goal is 4 hours or more on 70% of nights, from the CPAP machine.
+// AHI above 5 on CPAP also needs a doctor's eye (Dr Kugan).
 export function flagOf(p) {
   if (p.status === "dropped_off") return "Stopped using CPAP";
-  if (p.status === "non_compliant") return "Not compliant";
+  if (p.status === "non_compliant") return "Below usage goal";
   if (isBehind(p)) return "Behind goal";
+  if (p.therapy && p.therapy.avgAhi > 5) return "AHI above 5";
   if (p.status === "awaiting_study" && !p.studyBooking.booked) return "Sleep test not booked";
   const late = dueItems(p).find((d) => isOverdue(d.date));
   return late ? `${late.label} overdue` : null;

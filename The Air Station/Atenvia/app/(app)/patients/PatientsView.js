@@ -6,9 +6,9 @@
 // A grey tag always means the same thing: this patient needs attention.
 //
 // Carbon only: Grid/Column, ContentSwitcher, DataTable (sorting, toolbar, search), Dropdown (inline),
-// Pagination, Tag, Link, Button. The at-* classes come from app/carbon.scss (Carbon tokens).
+// Pagination, Link, Button. The at-* classes come from app/carbon.scss (Carbon tokens).
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import {
   Button,
@@ -30,23 +30,28 @@ import {
   TableToolbar,
   TableToolbarContent,
   TableToolbarSearch,
-  Tag,
 } from "@carbon/react";
 import { Download } from "@carbon/icons-react";
 import { useAppSession } from "@/components/AppShell";
 import { TODAY, formatDate, formatShortDate } from "@/lib/format";
 import { dueItems, flagOf, isLongTerm, isOverdue } from "@/lib/patient";
+import { inClinic } from "@/lib/session";
+import { matchPatient } from "@/lib/search";
+import StatusLabel from "@/components/StatusLabel";
 
 
 // Same groups, names and order as the dashboard tiles.
 const ALL_DOCTORS = "All referring doctors";
+// A doctor's "Referred by" choice is remembered, and starts on their own patients (Dr Riane:
+// a specialist shouldn't filter out other doctors' patients every visit).
+const DOCTOR_KEY = "atenvia.referredBy";
 
 const FILTERS = [
   { id: "all", label: "All", test: () => true },
   { id: "awaiting_study", label: "Waiting for sleep test", test: (p) => p.status === "awaiting_study" },
   { id: "trial", label: "On CPAP trial", test: (p) => p.status === "trial" },
   { id: "long_term", label: "On long-term CPAP", test: isLongTerm },
-  { id: "attention", label: "Not compliant", test: (p) => p.status === "non_compliant" || p.status === "dropped_off" },
+  { id: "attention", label: "Below usage goal", test: (p) => p.status === "non_compliant" || p.status === "dropped_off" },
 ];
 
 // Five columns, one short value each, so every row reads as a single line.
@@ -77,32 +82,51 @@ function nextOf(p) {
 
 export default function PatientsView({ patients: all, initialFilter }) {
   const router = useRouter();
-  const { clinic } = useAppSession();
+  const { clinic, user, isInternal } = useAppSession();
   const [filter, setFilter] = useState(FILTERS.some((f) => f.id === initialFilter) ? initialFilter : "all");
   const [query, setQuery] = useState("");
   const [doctor, setDoctor] = useState(ALL_DOCTORS);
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(25);
 
-  const clinicPatients = useMemo(() => all.filter((p) => p.clinicId === clinic.id), [all, clinic.id]);
-  const byId = useMemo(() => Object.fromEntries(clinicPatients.map((p) => [p.id, p])), [clinicPatients]);
+  const clinicPatients = useMemo(() => all.filter((p) => inClinic(p, clinic)), [all, clinic]);
+  // Looked up from every patient, not just this clinic's: when the clinic changes, Carbon's DataTable
+  // still holds the previous rows for one render, and those must still resolve.
+  const byId = useMemo(() => Object.fromEntries(all.map((p) => [String(p.id), p])), [all]);
 
   // "Referred by" and its filter only appear when the account covers more than one doctor
   // (hospitals, group clinics). A single GP never sees them.
   const doctors = useMemo(() => [...new Set(clinicPatients.map((p) => p.referringDoctor))].sort(), [clinicPatients]);
   const manyDoctors = doctors.length > 1;
+
+  useEffect(() => {
+    if (isInternal) return;
+    // Arriving from a dashboard "See all" link: show every referring doctor, so the count matches.
+    if (initialFilter && initialFilter !== "all") return;
+    const saved = localStorage.getItem(DOCTOR_KEY);
+    if (saved && (saved === ALL_DOCTORS || doctors.includes(saved))) setDoctor(saved);
+    else if (doctors.includes(user.name)) setDoctor(user.name);
+  }, [isInternal, doctors, user.name, initialFilter]);
+  const pickDoctor = (d) => { setDoctor(d); setPage(1); if (!isInternal) localStorage.setItem(DOCTOR_KEY, d); };
   const columns = manyDoctors ? [...HEADERS, { key: "doctor", header: "Referred by" }] : HEADERS;
 
   // Visible patients: patients needing attention first, then by journey stage.
+  // While searching, best matches first, each with where it matched (see lib/search.js).
+  const matches = useMemo(() => {
+    if (!query.trim()) return null;
+    return Object.fromEntries(clinicPatients.map((p) => [p.id, matchPatient(p, query)]).filter(([, m]) => m));
+  }, [clinicPatients, query]);
+
   const visible = useMemo(() => {
-    const q = query.trim().toLowerCase();
     const f = FILTERS.find((x) => x.id === filter);
     return clinicPatients
       .filter(f.test)
       .filter((p) => doctor === ALL_DOCTORS || p.referringDoctor === doctor)
-      .filter((p) => !q || p.name.toLowerCase().includes(q) || p.id.includes(q))
-      .sort((a, b) => !!flagOf(b) - !!flagOf(a) || stageOf(a).order - stageOf(b).order || a.name.localeCompare(b.name));
-  }, [clinicPatients, filter, query, doctor]);
+      .filter((p) => !matches || matches[p.id])
+      .sort((a, b) =>
+        (matches ? matches[b.id].score - matches[a.id].score : 0) ||
+        !!flagOf(b) - !!flagOf(a) || stageOf(a).order - stageOf(b).order || a.name.localeCompare(b.name));
+  }, [clinicPatients, filter, matches, doctor]);
 
   // DataTable sorts on these plain values; cells are drawn from the patient record.
   const rows = visible.map((p) => ({
@@ -131,15 +155,24 @@ export default function PatientsView({ patients: all, initialFilter }) {
 
   function renderCell(key, p) {
     switch (key) {
-      case "name":
-        return (
+      case "name": {
+        const m = matches?.[p.id];
+        const link = (
           <Link href={`/patients/${p.id}`} onClick={(e) => { e.preventDefault(); e.stopPropagation(); router.push(`/patients/${p.id}`); }}>
             {p.name}
           </Link>
         );
+        // While searching, a second line says where the words were found.
+        return m?.where ? (
+          <div className="at-stack-02">
+            {link}
+            <p className="at-helper">{m.where}: {m.snippet}</p>
+          </div>
+        ) : link;
+      }
       case "flag": {
         const flag = flagOf(p);
-        return flag ? <Tag type="gray">{flag}</Tag> : null;
+        return <StatusLabel text={flag} />;
       }
       case "stage":
         return stageOf(p).label;
@@ -186,21 +219,24 @@ export default function PatientsView({ patients: all, initialFilter }) {
                   <TableToolbarContent>
                     <TableToolbarSearch
                       persistent
-                      placeholder="Search by name or patient ID"
+                      placeholder="Search anything: name, ID, doctor, a word from a note"
                       onChange={(e) => { setQuery(e?.target?.value ?? ""); setPage(1); }}
                     />
                     {manyDoctors && (
+                      <div className="at-filter">
                       <Dropdown
                         id="doctor-filter"
-                        size="lg"
                         type="inline"
+                        size="lg"
                         titleText="Referred by"
                         hideLabel
                         label="Referred by"
                         items={[ALL_DOCTORS, ...doctors]}
+                        itemToString={(d) => (d === user.name ? `Me (${d})` : d ?? "")}
                         selectedItem={doctor}
-                        onChange={({ selectedItem }) => { setDoctor(selectedItem); setPage(1); }}
+                        onChange={({ selectedItem }) => pickDoctor(selectedItem)}
                       />
+                      </div>
                     )}
                     <Button kind="primary" renderIcon={Download} onClick={exportCsv}>Export list</Button>
                   </TableToolbarContent>
@@ -226,11 +262,13 @@ export default function PatientsView({ patients: all, initialFilter }) {
                       </TableRow>
                     )}
                     {tableRows.slice((page - 1) * pageSize, page * pageSize).map((row) => {
+                      const patient = byId[row.id];
+                      if (!patient) return null;
                       const { key, ...props } = getRowProps({ row });
                       return (
                         <TableRow key={key} {...props} className="at-row-link" onClick={() => router.push(`/patients/${row.id}`)}>
                           {row.cells.map((cell) => (
-                            <TableCell key={cell.id}>{renderCell(cell.info.header, byId[row.id])}</TableCell>
+                            <TableCell key={cell.id}>{renderCell(cell.info.header, patient)}</TableCell>
                           ))}
                         </TableRow>
                       );
@@ -250,7 +288,7 @@ export default function PatientsView({ patients: all, initialFilter }) {
           </DataTable>
 
           <p className="at-helper">
-            Compliant means 4 hours or more of CPAP use on at least 70% of nights.
+            Usage goal: 4 hours or more of CPAP use on at least 70% of the last 30 nights, measured by the machine.
           </p>
         </div>
       </Column>

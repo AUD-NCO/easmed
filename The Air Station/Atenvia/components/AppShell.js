@@ -1,19 +1,50 @@
 "use client";
 
-import { createContext, useContext } from "react";
+// App frame: session, top bar, and the alerts shared by the bell, the dashboard banner and /alerts.
+// Alerts are worked out on the server (app/(app)/layout.js) and passed in.
+// Alerts are for the clinic picked in the top bar. New = raised in the last 3 days and not yet read.
+
+import { createContext, useContext, useEffect, useMemo, useState } from "react";
 import TopNav from "@/components/TopNav";
-import { useSession } from "@/lib/session";
+import { TODAY } from "@/lib/format";
+import { inClinic, useSession } from "@/lib/session";
 
 const SessionContext = createContext(null);
 export const useAppSession = () => useContext(SessionContext);
 
-export default function AppShell({ children }) {
+const READ_KEY = "atenvia.alertsRead";
+const NEW_DAYS = 3;
+
+export default function AppShell({ alerts: allAlerts = [], children }) {
   const session = useSession();
+  const [read, setRead] = useState([]);
+
+  useEffect(() => {
+    try { setRead(JSON.parse(localStorage.getItem(READ_KEY) || "[]")); } catch {}
+  }, []);
+
+  const alerts = useMemo(() => {
+    if (!session.ready) return [];
+    return allAlerts.filter((a) => inClinic(a.p, session.clinic)).map((a) => ({
+      ...a,
+      unread: (TODAY - new Date(a.at)) / 864e5 <= NEW_DAYS && !read.includes(a.id),
+    }));
+  }, [allAlerts, session.ready, session.clinic, read]);
+
   if (!session.ready) return null;
 
+  const markRead = (ids) =>
+    setRead((r) => {
+      const next = [...new Set([...r, ...ids])];
+      try { localStorage.setItem(READ_KEY, JSON.stringify(next)); } catch {}
+      return next;
+    });
+
+  const value = { ...session, alerts, unread: alerts.filter((a) => a.unread).length, markRead };
+
   return (
-    <SessionContext.Provider value={session}>
-      <TopNav session={session} />
+    <SessionContext.Provider value={value}>
+      <TopNav session={value} />
       <main className="at-page">{children}</main>
     </SessionContext.Provider>
   );

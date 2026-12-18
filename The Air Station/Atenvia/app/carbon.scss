@@ -1,54 +1,194 @@
 // Atenvia design system: IBM Carbon, used as is, with three system-level choices.
-//   1. Theme: Carbon white, with its grey surfaces one step lighter so the app reads brighter.
-//   2. Ink instead of blue: interactive colours (buttons, links, focus, selection) are black.
+//   1. Theme: Carbon Gray 10 (a light grey page, white cards and tables on top, like IBM's own
+//      products), with the header and side navigation in Carbon's dark theme, recoloured (.at-shell).
+//   2. Colour comes from one palette of --at-* tokens (below). Every Carbon colour token that
+//      carries brand or status colour reads from it, so changing the palette re-colours the whole
+//      app: buttons, links, focus, selection, status icons, banners, charts, header, login panel.
+//      Status is always shown with words, never colour alone.
 //   3. A reduced type scale (below).
 // Everything else is Carbon's own components with their built-in sizes and variants.
 // Fonts are loaded in app/layout.js (@fontsource/ibm-plex-sans).
+//
+// No colour values anywhere else: app classes, components and charts use var(--cds-*) or var(--at-*).
 @use 'sass:map';
 @use '@carbon/react/scss/config' with (
   $css--font-face: false
 );
 @use '@carbon/react/scss/themes';
 @use '@carbon/react/scss/theme' with (
-  $theme: map.merge(themes.$white, (
-    // Lighter grey surfaces (Carbon white uses #f4f4f4, #e0e0e0 and their hovers)
-    layer-01: #f8f8f8,
-    layer-hover-01: #f0f0f0,
-    field-01: #f8f8f8,
-    field-hover-01: #f0f0f0,
-    layer-accent-01: #e8e8e8,
-    layer-accent-hover-01: #dedede,
-    // Ink in place of blue
-    interactive: #161616,
-    focus: #161616,
-    focus-inset: #ffffff,
-    border-interactive: #161616,
-    link-primary: #161616,
-    link-primary-hover: #525252,
-    link-secondary: #393939,
-    link-visited: #161616,
-    icon-interactive: #161616,
-    highlight: #e0e0e0,
-    background-brand: #161616,
-    support-info: #525252,
+  $theme: map.merge(themes.$g10, (
+    interactive: var(--at-brand),
+    focus: var(--at-brand),
+    border-interactive: var(--at-brand),
+    link-primary: var(--at-brand),
+    link-primary-hover: var(--at-brand-dark),
+    link-secondary: var(--at-brand-dark),   // links in a hovered table row
+    link-visited: var(--at-brand-dark),
+    icon-interactive: var(--at-brand),
+    highlight: var(--at-brand-tint),
+    background-brand: var(--at-brand),
+    support-error: var(--at-status-error),
+    support-warning: var(--at-status-warning),
+    support-info: var(--at-status-info),
+    support-success: var(--at-status-success),
+    support-caution-major: var(--at-status-error),
+    support-caution-minor: var(--at-status-warning),
+    support-caution-undefined: var(--at-status-info),
+    text-error: var(--at-status-error),     // form field error text
+    support-error-inverse: var(--at-status-error-inverse),
+    support-warning-inverse: var(--at-status-warning-inverse),
+    support-info-inverse: var(--at-status-info-inverse),
+    support-success-inverse: var(--at-status-success-inverse),
+    // Placeholder text: Carbon gray-70, 7.3:1 on the light grey fields (Carbon's default, 40% black,
+    // is about 2.5:1 and fails WCAG AA). Entered text stays gray-100, so the two stay distinct.
+    text-placeholder: var(--at-placeholder),
+    // Links and text buttons on dark surfaces (e.g. "Review alerts" on the alert banner).
+    link-inverse: var(--at-brand-light),
+    link-inverse-hover: var(--at-brand-light-hover),
+    link-inverse-active: var(--at-brand-tint),
+    link-inverse-visited: var(--at-brand-light),
   ))
 );
 @use '@carbon/react';
 @use '@carbon/react/scss/type';
 @use '@carbon/react/scss/spacing' as *;
 
-// Declare the theme on the page, so every part of Carbon (including prebuilt CSS such as
-// Carbon Charts and the base reset) reads the same values. Button colours are component tokens,
-// outside the theme map.
-:root {
+// ---------------------------------------------------------------------------
+// Palette: the only colour values in the app.
+// ---------------------------------------------------------------------------
+// Brand palette, from public/atenvia-logo.svg (V2, and the default).
+$at-palette-brand: (
+  brand: #1d4ed8,             // logo blue: buttons, links, focus, chart bars (6.7:1 on white)
+  brand-hover: #1a45c2,       // button hover
+  brand-dark: #25346e,        // logo navy: pressed states, link hover
+  brand-tint: #dce5fb,        // selected rows and highlights
+  brand-light: #9db6f6,       // links on dark surfaces (5.8:1 on #393939)
+  brand-light-hover: #c4d3fa,
+  placeholder: #525252,       // Carbon gray-70
+  status-error: #da1e28,      // Carbon support colours (red, yellow, blue, green)
+  status-warning: #f1c21b,
+  status-warning-mark: #000000, // the "!" inside the yellow warning icon, as Carbon draws it
+  status-info: #1d4ed8,
+  status-success: #24a148,
+  status-error-inverse: #fa4d56,
+  status-warning-inverse: #f1c21b,
+  status-info-inverse: #9db6f6,
+  status-success-inverse: #42be65,
+  notification-error: #fff1f1, // Carbon's low-contrast notification tints
+  notification-warning: #fcf4d6,
+  notification-info: #edf5ff,
+  notification-success: #defbe6,
+  chart-neutral: #6f6f6f,     // set values on charts (Carbon gray-60)
+  shell: #25346e,             // header and V1 side navigation: logo navy
+  shell-hover: #2f3f82,
+  shell-active: #1c2857,
+  shell-raised: #374994,
+  shell-border: #3d4f96,
+  shell-border-strong: #6d7fc4,
+  shell-accent: #9db6f6,
+  shell-text: #ffffff,
+  logo-filter: none,          // the logo image as drawn (blue A)
+);
+
+// TEMPORARY (Dec 2026): V1 is shown in black and white for the Dec 22 review. Same structure,
+// only the palette changes. Applied by components/v1/Palette.js: the .at-v1 wrapper, and
+// html[data-palette='v1'] for Carbon menus that open outside it. Delete this map and that rule
+// below to give V1 the brand palette.
+$at-palette-mono: (
+  brand: #161616,             // Carbon gray-100
+  brand-hover: #393939,       // gray-80
+  brand-dark: #000000,
+  brand-tint: #e0e0e0,        // gray-20
+  brand-light: #c6c6c6,       // gray-30, 7.5:1 on #393939
+  brand-light-hover: #e0e0e0,
+  placeholder: #525252,
+  status-error: #161616,      // status by icon shape and words only
+  status-warning: #161616,
+  status-warning-mark: #ffffff,
+  status-info: #6f6f6f,
+  status-success: #6f6f6f,
+  status-error-inverse: #f4f4f4,
+  status-warning-inverse: #f4f4f4,
+  status-info-inverse: #c6c6c6,
+  status-success-inverse: #c6c6c6,
+  notification-error: #f4f4f4,
+  notification-warning: #f4f4f4,
+  notification-info: #f4f4f4,
+  notification-success: #f4f4f4,
+  chart-neutral: #8d8d8d,
+  shell: #161616,
+  shell-hover: #262626,
+  shell-active: #000000,
+  shell-raised: #393939,
+  shell-border: #393939,
+  shell-border-strong: #6f6f6f,
+  shell-accent: #c6c6c6,
+  shell-text: #ffffff,
+  logo-filter: brightness(0), // the logo image drawn in solid black
+);
+
+// Emits a palette as --at-* tokens, then re-declares every token built from them on the same
+// element (custom properties resolve where they're declared, so they must be re-declared under
+// each palette): Carbon's theme, button component tokens, chart and login tokens.
+@mixin at-palette($palette) {
+  @each $name, $value in $palette { --at-#{$name}: #{$value}; }
   @include theme.theme();
-  --cds-button-primary: #161616;
-  --cds-button-primary-hover: #393939;
-  --cds-button-primary-active: #525252;
-  --cds-button-tertiary: #161616;
-  --cds-button-tertiary-hover: #393939;
-  --cds-button-tertiary-active: #525252;
+  --cds-button-primary: var(--at-brand);
+  --cds-button-primary-hover: var(--at-brand-hover);
+  --cds-button-primary-active: var(--at-brand-dark);
+  --cds-button-tertiary: var(--at-brand);
+  --cds-button-tertiary-hover: var(--at-brand-hover);
+  --cds-button-tertiary-active: var(--at-brand-dark);
+  --cds-notification-background-error: var(--at-notification-error);
+  --cds-notification-background-warning: var(--at-notification-warning);
+  --cds-notification-background-info: var(--at-notification-info);
+  --cds-notification-background-success: var(--at-notification-success);
+  // Carbon Charts take colours as strings; components/charts pass these (see lib/status.js).
+  --at-chart-bar: var(--at-brand);
+  --at-chart-goal: var(--at-status-success);
+  --at-chart-limit: var(--at-status-error);
+  --at-chart-set: var(--at-chart-neutral);
+  --at-login-panel: radial-gradient(120% 90% at 100% 0%, var(--at-brand) 0%, var(--at-shell) 100%);
 }
+
+// Declared on the page, so every part of Carbon (including prebuilt CSS such as Carbon Charts and
+// the base reset) reads the same values.
+:root { @include at-palette($at-palette-brand); }
+html[data-palette='v1'], .at-v1 { @include at-palette($at-palette-mono); }
+
+// App shell (header, and V1's side navigation): Carbon's dark Gray 100 theme with its surfaces from
+// the palette's shell colours. Popovers opened from the header put .at-light on their PopoverContent,
+// so the box, its caret and everything inside switch back to the light theme.
+.at-shell {
+  @include theme.theme(map.merge(themes.$g100, (
+    background: var(--at-shell),
+    background-hover: var(--at-shell-hover),
+    background-active: var(--at-shell-active),
+    background-selected: var(--at-shell-hover),
+    background-selected-hover: var(--at-shell-raised),
+    layer-01: var(--at-shell-hover),
+    layer-hover-01: var(--at-shell-raised),
+    layer-selected-01: var(--at-shell-raised),
+    field-01: var(--at-shell-hover),
+    field-hover-01: var(--at-shell-raised),
+    border-subtle-00: var(--at-shell-border),
+    border-subtle-01: var(--at-shell-border),
+    border-strong-01: var(--at-shell-border-strong),
+    focus: var(--at-shell-text),
+    interactive: var(--at-shell-accent),
+    border-interactive: var(--at-shell-accent),
+    // Text buttons in the header (account menu) read as white, not link blue.
+    link-primary: var(--at-shell-text),
+    link-primary-hover: var(--at-brand-tint),
+    link-secondary: var(--at-brand-tint),
+    link-visited: var(--at-shell-accent),
+    icon-interactive: var(--at-shell-accent),
+    background-brand: var(--at-shell-accent),
+    highlight: var(--at-shell-raised),
+  )));
+  color: var(--cds-text-primary);
+}
+.at-light { @include theme.theme(); color: var(--cds-text-primary); }
 
 // ---------------------------------------------------------------------------
 // Type scale. Five sizes, two weights, nothing below 14px.
@@ -123,6 +263,8 @@ $at-type-map: (
 .at-body { @include type.type-style('body-01'); }
 .at-helper { @include type.type-style('label-01'); color: var(--cds-text-secondary); }
 .at-tile-value { @include type.type-style('heading-05'); }
+// Small brand-blue icon that anchors a dashboard tile.
+.at-tile-icon { flex: none; fill: var(--cds-interactive); }
 
 // Spacing
 .at-stack-02 > * + * { margin-block-start: $spacing-02; }
@@ -140,6 +282,10 @@ $at-type-map: (
 .at-cluster { display: flex; align-items: center; gap: $spacing-04; }
 // Controls side by side from the left, lined up on their bottom edge (the field).
 .at-inline { display: flex; flex-wrap: wrap; align-items: flex-end; gap: $spacing-05; }
+// Inline filter dropdowns in toolbars and panels. Their menus are 288px wide and open to the right,
+// so an inline filter never sits last on a line at the right edge (an Export button or search follows it).
+.at-filter { flex: none; }
+.at-filter-sm { flex: none; }
 // A form field at a readable width instead of the full panel width.
 .at-field { inline-size: 18rem; max-inline-size: 100%; }
 // Plain text beside a large (48px) field, centred on the field.
@@ -147,7 +293,54 @@ $at-type-map: (
 // Fill the grid cell, so tiles in one row share the tallest one's height.
 .at-fill { block-size: 100%; }
 // Read-only details: label above value, on one grid so columns line up across sections.
+// Two fields side by side, e.g. email and mobile.
+.at-two { display: grid; grid-template-columns: 1fr 1fr; gap: $spacing-06 $spacing-07; }
 .at-kv { display: grid; grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr)); gap: $spacing-06 $spacing-05; }
+
+// "See all" link under a shortened dashboard table.
+.at-table-more { padding: $spacing-05 $spacing-05; border-block-start: 1px solid var(--cds-border-subtle-01); }
+// Alert banner under the page title: space before the tiles.
+.at-banner { margin-block-end: $spacing-07; }
+
+// Status label (components/StatusLabel.js): Carbon's status indicator pattern, a filled icon in a
+// support colour beside the words. The warning icon's inner "!" is drawn dark, as Carbon does.
+.at-status { display: inline-flex; align-items: center; gap: $spacing-03; }
+.at-status-icon { flex: none; }
+.at-status-icon--error { fill: var(--cds-support-error); }
+.at-status-icon--warning { fill: var(--cds-support-warning); }
+.at-status-icon--warning [data-icon-path='inner-path'] { fill: var(--at-status-warning-mark); opacity: 1; }
+.at-status-icon--info { fill: var(--cds-support-info); }
+.at-status-icon--success { fill: var(--cds-support-success); }
+
+// Approved exception (Dec 2026): Carbon draws the table toolbar search with no border and the same
+// background as the toolbar, so it doesn't read as a field until clicked. Give it the bottom border
+// every other Carbon field has.
+.cds--toolbar-search-container-persistent .cds--search-input { border-block-end: 1px solid var(--cds-border-strong-01); }
+
+// Approved exception (Dec 2026), one rule for the whole app: Carbon draws its focus ring (an outline
+// or an inset box-shadow) on whatever has focus, including after a mouse click, so dropdowns,
+// buttons, menu items and close buttons stay "highlighted" after being clicked. After a mouse click
+// (components/InputModality.js sets html[data-input]) no focus ring is drawn (outline, shadow or border),
+// except on text fields,
+// where it shows where you're typing. Any key press brings every focus ring back for keyboard users.
+html[data-input='mouse'] :focus:not(input):not(textarea):not(select) {
+  outline: none !important;
+  box-shadow: none !important;
+}
+// Some Carbon parts draw focus as a coloured border instead: header links, actions and logo, buttons,
+// the notification close button, the modal close button. Same rule: clear after a mouse click.
+html[data-input='mouse'] {
+  .cds--header__menu-item:focus,
+  .cds--header__menu-title:focus,
+  .cds--header__action:focus,
+  .cds--header__name:focus,
+  .cds--btn:not(.cds--btn--tertiary):focus,
+  .cds--actionable-notification__close-button:focus,
+  .cds--inline-notification__close-button:focus,
+  .cds--modal-close:focus {
+    border-color: transparent !important;
+  }
+}
 
 // Approved exception (Dec 2026): Carbon has no clickable table row. Rows that open a patient
 // get a click handler in code and this pointer cursor.
@@ -156,23 +349,47 @@ $at-type-map: (
 // so columns don't resize when the stage filter changes which rows are shown.
 .at-fixed-cols { table-layout: fixed; }
 
-// Patient page notes panel: exactly the height of the data panel beside it (never sets it), so
-// both columns end on one line and adding notes never makes the page longer. History scrolls
-// inside; the note box stays at the bottom. A minimum keeps it usable on short tabs.
-.at-notes-col { position: relative; min-block-size: 36rem; }
-.at-notes-panel { position: absolute; inset: 0; }
-.at-notes { display: flex; flex-direction: column; gap: $spacing-05; block-size: 100%; }
-.at-notes-list { flex: 1; min-block-size: 0; overflow-y: auto; }
+// Patient page notes panel: the note box at the top, so writing a note never needs scrolling. The
+// panel sticks below the header while the data beside it scrolls, at most one window tall, and never
+// taller than the data column (so short pages still end on one line). History scrolls inside.
+.at-notes-col { min-block-size: 36rem; }
+// The data column (tabs) stretches to the same height as the notes column, so both sides end on one
+// line even when a tab has little or nothing in it; an empty state then fills the space and centres.
+.at-data-col { display: flex; flex-direction: column; }
+.at-data-col > .cds--tab-content:not([hidden]) { flex: 1; display: flex; flex-direction: column; }
+.at-data-col > .cds--tab-content:not([hidden]) > * { flex: 1; display: flex; flex-direction: column; }
+
+// Empty state (components/EmptyState.js): icon and title, centred in the space it's given.
+.at-empty { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: $spacing-04; padding: $spacing-09 $spacing-07; text-align: center; }
+.at-empty-icon { fill: var(--cds-interactive); margin-block-end: $spacing-03; }
+.at-empty-text { max-inline-size: 28rem; color: var(--cds-text-secondary); }
+.at-notes-panel { position: sticky; inset-block-start: $spacing-09 + $spacing-05; block-size: min(100%, calc(100vh - #{$spacing-09 + $spacing-07})); }
+// Inside the panel: three zones on one left edge and one spacing rhythm.
+//   write  note box + buttons, closed off by a full-width divider
+//   find   search and filter: two matching grey fields, same height
+//   read   the history, dividers full width, a thin scrollbar
+.at-notes { display: flex; flex-direction: column; block-size: 100%; }
+.at-notes > .at-heading { margin-block-end: $spacing-05; }
+.at-notes-compose { display: flex; flex-direction: column; gap: $spacing-03; padding-block-end: $spacing-06; border-block-end: 1px solid var(--cds-border-subtle-01); }
+.at-notes-tools { display: grid; grid-template-columns: minmax(0, 1fr) 13rem; gap: $spacing-03; padding-block: $spacing-06 $spacing-03; }
+.at-notes-tools--single { grid-template-columns: minmax(0, 1fr); }
+.at-notes-list { flex: 1; min-block-size: 0; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--cds-border-subtle-01) transparent; }
+// Posted notes: author, role and date, then the note; a full-width rule between notes, no fill.
+.at-note-list > .at-note { display: flex; flex-direction: column; gap: $spacing-02; padding-block: $spacing-05; border-block-end: 1px solid var(--cds-border-subtle-01); }
+.at-note-list > .at-note:last-child { border-block-end: 0; }
+.at-note-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: $spacing-03; }
+.at-note-author { @include type.type-style('heading-01'); }
+
 
 // App frame: space for Carbon's fixed 48px header. Width comes from Carbon's Grid.
 .at-page { padding-block: $spacing-09 + $spacing-07 $spacing-10; }
 .at-topbar-logo { display: flex; align-items: center; block-size: 100%; padding-inline: $spacing-06; }
 .at-topbar-logo img { display: block; block-size: 22px; inline-size: auto; }
 
-// Login: form on the left, image placeholder on the right.
+// Login: form on the left, brand panel on the right (space for an image later).
 .at-login { display: grid; grid-template-columns: max(480px, 42%) minmax(0, 1fr); min-block-size: 100vh; }
 .at-login-left { display: flex; flex-direction: column; min-inline-size: 0; padding: $spacing-07 $spacing-09; }
-.at-login-logo { display: block; align-self: flex-start; block-size: 28px; inline-size: auto; }
+.at-login-logo { display: block; align-self: flex-start; block-size: 28px; inline-size: auto; filter: var(--at-logo-filter); }
 .at-login-form-wrap { flex: 1; display: flex; align-items: center; padding-block: $spacing-09; }
 .at-login-form { inline-size: 100%; max-inline-size: 25rem; }
 // Approved look (login sign-off): buttons as wide as the fields.
@@ -180,12 +397,43 @@ $at-type-map: (
 .at-login-foot { display: flex; flex-direction: column; gap: $spacing-05; }
 // Prototype-only demo picker, marked off with a dashed line.
 .at-login-demo { max-inline-size: 18rem; padding: $spacing-04; border: 1px dashed var(--cds-border-strong-01); }
-.at-login-right { position: relative; overflow: hidden; color: #c6c6c6; background-color: var(--cds-layer-01); border-inline-start: 1px solid var(--cds-border-subtle-01); }
-.at-login-right svg { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; }
+.at-login-right { display: flex; flex-direction: column; justify-content: flex-end; gap: $spacing-05; padding: $spacing-10; background: var(--at-login-panel); }
 
-// Desktop only: below 1024px, a message instead of the app.
+// ---------------------------------------------------------------------------
+// V1 prototype (/v1): layout only, same tokens. Fixed left navigation is Carbon's 16rem SideNav.
+// ---------------------------------------------------------------------------
+.at-v1-content { margin-inline-start: 16rem; padding: $spacing-09 + $spacing-05 $spacing-07 $spacing-10; }
+// V1 header search: always open. At rest it blends into the header (no lighter block, no extra
+// line); while typing it switches to the light theme (white field, dark text), so it's clear where you type.
+.at-v1-search { inline-size: 22rem; }
+.at-v1-search .cds--search-input { background-color: transparent; border-block-end-color: transparent; }
+.at-v1-search .cds--search-input:hover { background-color: var(--cds-background-hover); }
+.at-v1-search .cds--search:focus-within { @include theme.theme(); }
+.at-v1-search .cds--search:focus-within .cds--search-input { background-color: var(--cds-field-01); color: var(--cds-text-primary); }
+.at-v1-search .cds--search:focus-within .cds--search-input::placeholder { color: var(--cds-text-placeholder); }
+.at-v1-search .cds--search:focus-within .cds--search-magnifier-icon,
+.at-v1-search .cds--search:focus-within .cds--search-close svg { fill: var(--cds-icon-primary); }
+// Alerts popover (V1 and V2): as wide as Carbon allows a popover (368px), scrolls inside.
+.at-notif { display: flex; flex-direction: column; gap: $spacing-05; inline-size: 23rem; max-block-size: calc(100vh - 6rem); padding: $spacing-05; }
+.at-notif-list { flex: 1; min-block-size: 0; overflow-y: auto; border-block-start: 1px solid var(--cds-border-subtle-01); }
+.at-notif-item { display: flex; flex-direction: column; gap: $spacing-03; padding-block: $spacing-05; border-block-end: 1px solid var(--cds-border-subtle-01); }
+// Two fields or two values side by side.
+.at-v1-two { display: grid; grid-template-columns: 1fr 1fr; gap: $spacing-06 $spacing-07; }
+// Tile with a heading row and a body, like the sections of the patient card. No rule under the
+// heading: lists and tables inside bring their own top line.
+.at-v1-tile-head { display: flex; align-items: center; justify-content: space-between; gap: $spacing-05; margin-block-end: $spacing-06; }
+// Approved exception (Dec 2026): Carbon's line tabs only underline the tabs themselves. Continue that
+// same 2px line across the full width, so the tab row reads as one separator.
+.at-tabs-full { box-shadow: inset 0 -2px 0 var(--cds-border-subtle); } // the same token Carbon uses under each tab
+// Metric strip: numbers in a row, each with a thin rule on its left (no box around every number).
+.at-v1-metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: $spacing-07 $spacing-06; }
+.at-v1-metrics > * { display: flex; flex-direction: column; gap: $spacing-02; padding-inline-start: $spacing-04; border-inline-start: 2px solid var(--cds-border-subtle-01); }
+.at-v1-value { @include type.type-style('heading-03'); }
+.at-v1-files > li { display: flex; align-items: center; justify-content: space-between; gap: $spacing-05; padding-block: $spacing-04; border-block-end: 1px solid var(--cds-border-subtle-01); }
+
+// Desktop only: below 1056px (Carbon's lg breakpoint, where the header links show), a message instead of the app.
 .at-desktop-gate { display: none; }
-@media (max-width: 1023px) {
+@media (max-width: 1055px) {
   .at-desktop-gate { position: fixed; inset: 0; z-index: 9000; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: $spacing-05; padding: $spacing-06; text-align: center; background-color: var(--cds-background); }
   .at-desktop-gate p { max-inline-size: 20rem; }
 }

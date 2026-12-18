@@ -4,21 +4,35 @@
 //   Header: who the patient is, whether they need attention, Share (behaviour to be decided).
 //   Journey: the five steps across the page.
 //   Left (tabs): Therapy first, then Sleep test, Reports, Profile.
-//   Right: notes beside the data, oldest to newest, filter by who wrote them, note box at the bottom.
+//   Right: notes beside the data: the note box at the top, then the history newest first, with search and
+//          a filter by who wrote them. The panel stays in view while the data scrolls.
+//
+// Doctor feedback applied (Dec 2026):
+//   Therapy    - Device settings first, label beside value (Dr Shaun, Dr Lee). Numbers in triage order:
+//                usage, then AHI and central AHI, then pressure (P95 against the set range) and leak
+//                (Dr Shaun, Dr Riane, Dr Lee). AHI and pressure charts with benchmark lines, or the
+//                same nights as a table (Dr Lee).
+//   Sleep test - Read in order: is the study valid, breathing events, then oxygen, heart rate and stages
+//                (Dr Shaun), with central and REM AHI, hypoxic burden, hypnogram and heart rate
+//                (Dr Riane, Dr Kugan).
+//   Notes      - Plain text, no tagging (Dr Shaun). Says who can read them (Dr Kugan).
+//   At a glance - One line under the name: diagnosis, time on CPAP, last 30 nights, what's next
+//                (Dr Kugan: the patient in one look before the detail).
 //
 // Carbon only: Grid/Column, Breadcrumb, Tabs (contained), Layer, Tile, TextArea, FileUploaderButton,
-// DismissibleTag, Button, Dropdown, DatePicker, ProgressIndicator, Tag, Link,
-// and Carbon Charts (SimpleBarChart, set to black through its own options).
+// DismissibleTag, Button, Dropdown, DatePicker, ProgressIndicator, Link,
+// and Carbon Charts via components/Chart.js (redrawn only when their data changes).
 // The at-* classes come from app/carbon.scss (Carbon type and spacing tokens).
 
-import { useEffect, useMemo, useRef, useState } from "react";
-import dynamic from "next/dynamic";
+import { useMemo, useState } from "react";
+import Chart from "@/components/Chart";
 import NextLink from "next/link";
 import {
   Breadcrumb,
   BreadcrumbItem,
   Button,
   Column,
+  ContentSwitcher,
   Dropdown,
   DatePicker,
   DatePickerInput,
@@ -29,22 +43,36 @@ import {
   Link,
   ProgressIndicator,
   ProgressStep,
+  Search,
+  StructuredListBody,
+  StructuredListCell,
+  StructuredListRow,
+  StructuredListWrapper,
+  Switch,
   Tab,
+  Table,
+  TableBody,
+  TableCell,
+  TableContainer,
+  TableHead,
+  TableHeader,
+  TableRow,
   TabList,
   TabPanel,
   TabPanels,
   Tabs,
-  Tag,
   TextArea,
   Tile,
 } from "@carbon/react";
-import { Document, Download, Share } from "@carbon/icons-react";
+import { Activity, Document, Download, EventSchedule, Share } from "@carbon/icons-react";
+import EmptyState from "@/components/EmptyState";
 import { useAppSession } from "@/components/AppShell";
 import { TODAY, formatDate, formatShortDate, hrs, num, timeAgo } from "@/lib/format";
-import { flagOf } from "@/lib/patient";
+import { dueItems, flagOf, isOverdue } from "@/lib/patient";
+import { STAGE_NAMES, USAGE_GOAL, ahiSeverity, nightsOf, pressureRange, sleepStudyOf } from "@/lib/clinical";
+import { BRAND, LINE_GOAL, LINE_SET } from "@/lib/status";
+import StatusLabel from "@/components/StatusLabel";
 
-// Carbon Charts draws with the DOM, so it only renders in the browser.
-const SimpleBarChart = dynamic(() => import("@carbon/charts-react").then((m) => m.SimpleBarChart), { ssr: false });
 
 const TABS = ["therapy", "sleep", "reports", "profile"];
 const DAY = 864e5;
@@ -72,7 +100,7 @@ export default function PatientView({ patient: p, initialTab }) {
             <div className="at-row">
               <div className="at-cluster">
                 <h1 className="at-page-title">{p.name}</h1>
-                {flag && <Tag type="gray">{flag}</Tag>}
+                {flag && <StatusLabel text={flag} />}
               </div>
               <Button kind="tertiary" size="md" renderIcon={Share}>Share</Button>
             </div>
@@ -83,11 +111,14 @@ export default function PatientView({ patient: p, initialTab }) {
         </div>
       </Column>
       <Column sm={4} md={8} lg={16} className="at-section-sm">
+        <Glance p={p} />
+      </Column>
+      <Column sm={4} md={8} lg={16} className="at-section-sm">
         <Journey p={p} />
       </Column>
 
       {/* Left: the data the doctor reviews. Therapy first. */}
-      <Column sm={4} md={8} lg={10} className="at-section">
+      <Column sm={4} md={8} lg={10} className="at-section at-data-col">
         <Tabs selectedIndex={tab} onChange={({ selectedIndex }) => setTab(selectedIndex)}>
           <TabList aria-label="Patient data" contained fullWidth>
             <Tab>Therapy</Tab>
@@ -114,7 +145,7 @@ export default function PatientView({ patient: p, initialTab }) {
   );
 }
 
-/* ---------- Notes: in the order they were written, newest just above the note box ---------- */
+/* ---------- Notes: note box first, then the history, newest first ---------- */
 
 // Who wrote a note, for the filter: the clinic (doctors and nurses), The Air Station, or a sleep specialist.
 const NOTE_GROUPS = [
@@ -129,8 +160,7 @@ function Notes({ notes, user, onAdd }) {
   const [text, setText] = useState("");
   const [file, setFile] = useState(null);
   const [group, setGroup] = useState(NOTE_GROUPS[0]);
-  const listRef = useRef(null);
-  const pinned = useRef(true); // keep the list scrolled to the newest note until the reader scrolls up
+  const [q, setQ] = useState("");
 
   function post(e) {
     e?.preventDefault();
@@ -138,8 +168,8 @@ function Notes({ notes, user, onAdd }) {
     onAdd({
       id: `local-${Date.now()}`,
       author: user.name,
-      org: "Clinic",
-      role: user.role,
+      org: user.persona === "internal" ? "The Air Station" : "Clinic",
+      role: user.persona === "internal" ? "Clinical support" : user.role,
       date: new Date().toISOString(),
       body: text.trim(),
       attachment: file ? file.name : null,
@@ -147,106 +177,92 @@ function Notes({ notes, user, onAdd }) {
     setText("");
     setFile(null);
     setGroup(NOTE_GROUPS[0]);
-    pinned.current = true;
   }
 
-  const sorted = [...notes].sort((a, b) => a.date.localeCompare(b.date));
+  // Newest first, right under the note box.
+  const sorted = [...notes].sort((a, b) => b.date.localeCompare(a.date));
   const count = (id) => (id === "all" ? notes.length : notes.filter((n) => n.org === id).length);
-  const shown = group.id === "all" ? sorted : sorted.filter((n) => n.org === group.id);
-
-  // Open on the newest notes and stay there while the panel settles (the chart beside it loads
-  // later and changes the panel's height). Once the reader scrolls up, leave the scroll alone.
-  const toBottom = () => { const el = listRef.current; if (el && pinned.current) el.scrollTop = el.scrollHeight; };
-  useEffect(() => {
-    const el = listRef.current;
-    if (!el) return;
-    const ro = new ResizeObserver(toBottom);
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, []);
-  useEffect(toBottom, [notes.length, group]);
+  const needle = q.trim().toLowerCase();
+  const shown = (group.id === "all" ? sorted : sorted.filter((n) => n.org === group.id)).filter(
+    (n) => !needle || [n.body, n.author, n.role, n.attachment].some((x) => (x || "").toLowerCase().includes(needle))
+  );
 
   return (
     <div className="at-notes">
-      <div className="at-row">
-        <h2 className="at-heading">Notes</h2>
-        <Dropdown
-          id="note-filter"
-          type="inline"
-          size="lg"
-          titleText="Show notes from"
-          hideLabel
-          label="Show notes from"
-          items={NOTE_GROUPS}
-          itemToString={(g) => (g ? `${g.label} (${count(g.id)})` : "")}
-          selectedItem={group}
-          onChange={({ selectedItem }) => { pinned.current = true; setGroup(selectedItem); }}
-        />
-      </div>
+      <h2 className="at-heading">Notes</h2>
 
-      <div
-        className="at-notes-list"
-        ref={listRef}
-        onScroll={(e) => { const el = e.currentTarget; pinned.current = el.scrollHeight - el.scrollTop - el.clientHeight < 24; }}
-      >
-      {shown.length === 0 ? (
-        <p className="at-body">{notes.length === 0 ? "No notes yet." : `No notes from ${group.label.toLowerCase().replace("the air station", "The Air Station")}.`}</p>
-      ) : (
-          <Layer>
-            <ol className="at-stack-03" aria-label="Notes, oldest first">
-              {shown.map((n) => (
-                <li key={n.id}>
-                  <Tile>
-                    <div className="at-stack-03">
-                      <p className="at-body">{n.body}</p>
-                      {n.attachment && (
-                        <div>
-                          <Link href="#" renderIcon={Document} onClick={(e) => e.preventDefault()}>{n.attachment}</Link>
-                        </div>
-                      )}
-                      <p className="at-helper">
-                        {formatDate(n.date)} · {n.author}, {whoLine(n)}
-                      </p>
-                    </div>
-                  </Tile>
-                </li>
-              ))}
-            </ol>
-          </Layer>
-      )}
-      </div>
+      {/* Three zones: write (closed off by a divider), find, read. */}
+      <Layer>
+        <form className="at-notes-compose" onSubmit={post}>
+          <TextArea
+            id="note"
+            labelText="Add a note"
+            hideLabel
+            placeholder="Write a note. Only your clinic and The Air Station's clinical team can read it."
+            rows={3}
+            value={text}
+            onChange={(e) => setText(e.target.value)}
+            onKeyDown={(e) => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) post(e); }}
+          />
+          <div className="at-row">
+            {file ? (
+              <DismissibleTag type="gray" text={file.name} title="Remove attachment" onClose={() => setFile(null)} />
+            ) : (
+              <FileUploaderButton
+                labelText="Attach PDF"
+                accept={[".pdf"]}
+                buttonKind="tertiary"
+                size="md"
+                disableLabelChanges
+                multiple={false}
+                onChange={(e) => setFile(e.target.files?.[0] ?? null)}
+              />
+            )}
+            <Button type="submit" size="md" disabled={!text.trim()}>Post note</Button>
+          </div>
+        </form>
+      </Layer>
 
-      <div>
-        <Layer>
-          <form className="at-stack-03" onSubmit={post}>
-            <TextArea
-              id="note"
-              labelText="Add a note"
-              hideLabel
-              placeholder="Write a note. The Air Station team sees it too."
-              rows={3}
-              value={text}
-              onChange={(e) => setText(e.target.value)}
-              onKeyDown={(e) => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) post(e); }}
-            />
-            <div className="at-row">
-              {file ? (
-                <DismissibleTag type="gray" text={file.name} title="Remove attachment" onClose={() => setFile(null)} />
-              ) : (
-                <FileUploaderButton
-                  labelText="Attach PDF"
-                  accept={[".pdf"]}
-                  buttonKind="tertiary"
-                  size="md"
-                  disableLabelChanges
-                  multiple={false}
-                  onChange={(e) => setFile(e.target.files?.[0] ?? null)}
-                />
-              )}
-              <Button type="submit" size="md" disabled={!text.trim()}>Post note</Button>
-            </div>
-          </form>
-        </Layer>
+      {/* Search and filter as two matching fields on one left edge. */}
+      <Layer>
+        <div className="at-notes-tools">
+          <Search id="note-search" size="md" labelText="Search notes" placeholder="Search notes" value={q} onChange={(e) => setQ(e.target.value)} />
+          <Dropdown
+            id="note-filter"
+            size="md"
+            titleText="Show notes from"
+            hideLabel
+            label="Show notes from"
+            items={NOTE_GROUPS}
+            itemToString={(g) => (g ? `${g.label} (${count(g.id)})` : "")}
+            selectedItem={group}
+            onChange={({ selectedItem }) => setGroup(selectedItem)}
+          />
+        </div>
+      </Layer>
+
+      <div className="at-notes-list">
+        {shown.length === 0 ? (
+          <p className="at-body">{notes.length === 0 ? "No notes yet." : needle ? `No notes with “${q.trim()}”.` : `No notes from ${group.label.toLowerCase().replace("the air station", "The Air Station")}.`}</p>
+        ) : (
+          // Posted notes read as a log, not as fields: no fill, author first, a divider between notes.
+          <ol className="at-note-list" aria-label="Notes, newest first">
+            {shown.map((n) => (
+              <li key={n.id} className="at-note">
+                <p className="at-note-meta">
+                  <span className="at-note-author">{n.author}</span>
+                  <span className="at-helper">{whoLine(n)} · {formatDate(n.date)}</span>
+                </p>
+                <p className="at-body">{n.body}</p>
+                {n.attachment && (
+                  <div>
+                    <Link href="#" renderIcon={Document} onClick={(e) => e.preventDefault()}>{n.attachment}</Link>
+                  </div>
+                )}
+              </li>
+            ))}
+          </ol>
+        )}
       </div>
     </div>
   );
@@ -260,7 +276,8 @@ const toLocal = (iso) => (iso ? new Date(`${iso}T00:00:00`) : null);
 const toIso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 
 function Therapy({ p }) {
-  const nightsAll = p.nights;
+  const nightsAll = useMemo(() => nightsOf(p), [p]);
+  const [view, setView] = useState(0);
   const first = nightsAll.length ? nightsAll[0].date : null;
   const last = nightsAll.length ? nightsAll[nightsAll.length - 1].date : null;
   const trialStart = p.journey[3].date;
@@ -279,8 +296,12 @@ function Therapy({ p }) {
     { id: "custom", label: "Custom range" },
   ].filter(Boolean);
 
-  const [option, setOption] = useState(options.find((o) => o.id === "last30") ?? options[0]);
+  // Keep the chosen period's id, not the object: the options are rebuilt on every render, and the
+  // dropdown only shows (and keeps) the selection when it gets an item from the current list.
+  const [optionId, setOptionId] = useState((options.find((o) => o.id === "last30") ?? options[0]).id);
+  const option = options.find((o) => o.id === optionId) ?? options[0];
   const [range, setRange] = useState([option.from, option.to]);
+  const setOption = (o) => setOptionId(o.id);
 
   const nights = useMemo(
     () => nightsAll.filter((n) => (!range[0] || n.date >= range[0]) && (!range[1] || n.date <= range[1])),
@@ -288,86 +309,161 @@ function Therapy({ p }) {
   );
 
   if (!p.therapy) {
-    return <p className="at-body">Therapy data shows here once the CPAP trial starts.</p>;
+    return (
+      <EmptyState icon={Activity} title="No therapy data yet" />
+    );
   }
 
   const used = nights.filter((n) => n.hours > 0);
-  const over4 = nights.filter((n) => n.hours >= 4).length;
+  const over4 = nights.filter((n) => n.hours >= USAGE_GOAL.hours).length;
   const pct = nights.length ? Math.round((over4 / nights.length) * 100) : null;
   const avg = (arr, k) => (arr.length ? arr.reduce((s, x) => s + (x[k] || 0), 0) / arr.length : null);
-  const leaks = used.map((n) => n.leak).sort((a, b) => a - b);
-  const leak95 = leaks.length ? leaks[Math.min(leaks.length - 1, Math.floor(leaks.length * 0.95))] : null;
+  const p95 = (arr, k) => {
+    const v = arr.map((x) => x[k]).filter((x) => x != null).sort((a, b) => a - b);
+    return v.length ? v[Math.min(v.length - 1, Math.floor(v.length * 0.95))] : null;
+  };
+  const { min, max } = pressureRange(p);
+  const d = p.device;
+  const leakLimit = d.brand === "ResMed" ? 24 : 40;
+
+  const bar = (title, group, key, left) => (
+    <Chart type="bar"
+      data={nights.map((n) => ({ group, date: toLocal(n.date), value: n[key] ?? 0 }))}
+      options={{
+        title,
+        height: "280px",
+        theme: "white",
+        legend: { enabled: false },
+        toolbar: { enabled: false },
+        bars: { maxWidth: 12 },
+        grid: { x: { enabled: false } },
+        color: { scale: { [group]: BRAND } },
+        axes: { bottom: { mapsTo: "date", scaleType: "time" }, left: { mapsTo: "value", ...left } },
+      }}
+    />
+  );
 
   return (
-    <div className="at-stack-05">
-      <div className="at-inline">
-        <div className="at-field">
-          <Dropdown
-            id="period"
-            titleText="Period"
-            label="Period"
-            size="lg"
-            items={options}
-            itemToString={(o) => o?.label ?? ""}
-            selectedItem={option}
-            onChange={({ selectedItem: o }) => {
-              setOption(o);
-              if (o.id !== "custom") setRange([o.from, o.to]);
-            }}
-          />
+    <div className="at-stack-07">
+      {/* Device settings first, label beside value */}
+      <section className="at-stack-03">
+        <h2 className="at-heading">Device settings</h2>
+        <StructuredListWrapper isCondensed aria-label="Device settings">
+          <StructuredListBody>
+            {[
+              ["CPAP machine", `${d.brand} ${d.model}`, "Mode", d.brand === "ResMed" ? "AutoSet (APAP)" : "autoCPAP (APAP)"],
+              ["Mask", `${p.mask.model}, ${p.mask.type.toLowerCase()}, size ${p.mask.size}`, "Pressure range (set)", `${min}–${max} cmH2O`],
+            ].map(([a, av, b, bv]) => (
+              <StructuredListRow key={a}>
+                <StructuredListCell className="at-helper">{a}</StructuredListCell>
+                <StructuredListCell>{av}</StructuredListCell>
+                <StructuredListCell className="at-helper">{b}</StructuredListCell>
+                <StructuredListCell>{bv}</StructuredListCell>
+              </StructuredListRow>
+            ))}
+          </StructuredListBody>
+        </StructuredListWrapper>
+      </section>
+
+      <div className="at-stack-05">
+        <div className="at-inline">
+          <div className="at-field">
+            <Dropdown
+              id="period"
+              titleText="Period"
+              label="Period"
+              size="lg"
+              items={options}
+              itemToString={(o) => o?.label ?? ""}
+              selectedItem={option}
+              onChange={({ selectedItem: o }) => {
+                setOption(o);
+                if (o.id !== "custom") setRange([o.from, o.to]);
+              }}
+            />
+          </div>
+          {option.id === "custom" ? (
+            <DatePicker
+              datePickerType="range"
+              dateFormat="j M Y"
+              minDate={toLocal(first)}
+              maxDate={toLocal(last)}
+              value={range.map(toLocal)}
+              onChange={(dates) => {
+                if (dates.length !== 2) return;
+                const next = dates.map(toIso);
+                if (next[0] === range[0] && next[1] === range[1]) return;
+                setRange(next);
+                setOption(options.find((o) => o.id === "custom"));
+              }}
+            >
+              <DatePickerInput id="from" labelText="From" placeholder="1 Dec 2026" size="lg" />
+              <DatePickerInput id="to" labelText="To" placeholder="31 Dec 2026" size="lg" />
+            </DatePicker>
+          ) : (
+            <p className="at-body at-field-text">{formatDate(range[0])} – {formatDate(range[1])}</p>
+          )}
         </div>
-        {option.id === "custom" ? (
-          <DatePicker
-            datePickerType="range"
-            dateFormat="j M Y"
-            minDate={toLocal(first)}
-            maxDate={toLocal(last)}
-            value={range.map(toLocal)}
-            onChange={(dates) => {
-              if (dates.length !== 2) return;
-              const next = dates.map(toIso);
-              if (next[0] === range[0] && next[1] === range[1]) return;
-              setRange(next);
-              setOption(options.find((o) => o.id === "custom"));
-            }}
-          >
-            <DatePickerInput id="from" labelText="From" placeholder="1 Dec 2026" size="lg" />
-            <DatePickerInput id="to" labelText="To" placeholder="31 Dec 2026" size="lg" />
-          </DatePicker>
-        ) : (
-          <p className="at-body at-field-text">{formatDate(range[0])} – {formatDate(range[1])}</p>
-        )}
+
+        {/* Triage order: is it used, is it working, if not why (pressure, leak) */}
+        <KeyValues
+          rows={[
+            ["Nights with 4h or more", pct == null ? "—" : `${pct}%`, `${over4} of ${nights.length} nights, goal ${USAGE_GOAL.pct}%`],
+            ["Average use", hrs(avg(nights, "hours"))],
+            ["AHI on CPAP", num(avg(used, "ahi")), p.diagnosis ? `${ahiSeverity(avg(used, "ahi"))} · ${p.diagnosis.ahi} before CPAP` : ahiSeverity(avg(used, "ahi"))],
+            ["Central AHI", num(avg(used, "cahi")), "central events per hour"],
+            ["Pressure (P95)", `${num(p95(used, "p95"))} cmH2O`, `Set range ${min}–${max} cmH2O`],
+            ["Mask leak (P95)", `${num(p95(used, "leak"))} L/min`, `Limit ${leakLimit} L/min`],
+          ]}
+        />
       </div>
 
-      <KeyValues
-        rows={[
-          ["Nights with 4h or more", pct == null ? "—" : `${pct}%`, `${over4} of ${nights.length} nights, goal 70%`],
-          ["Average use", hrs(avg(nights, "hours"))],
-          ["AHI on CPAP", num(avg(used, "ahi")), p.diagnosis ? `${p.diagnosis.ahi} before CPAP` : null],
-          ["Mask leak, 95th percentile", leak95 == null ? "—" : `${num(leak95)} L/min`],
-        ]}
-      />
-
-      <SimpleBarChart
-        data={nights.map((n) => ({ group: "Hours used", date: toLocal(n.date), value: n.hours }))}
-        options={{
-          title: "Hours of use per night",
-          height: "320px",
-          theme: "white",
-          legend: { enabled: false },
-          toolbar: { enabled: false },
-          color: { scale: { "Hours used": "#161616" } },
-          axes: {
-            bottom: { mapsTo: "date", scaleType: "time" },
-            left: {
-              mapsTo: "value",
-              title: "Hours",
-              thresholds: [{ value: 4, label: "4-hour goal", fillColor: "#161616" }],
-            },
-          },
-        }}
-      />
-      <p className="at-helper">Data from {p.device.cloud}, updated {timeAgo(p.lastSync)}.</p>
+      <section className="at-stack-05">
+        <div className="at-row">
+          <h2 className="at-heading">Night by night</h2>
+          <ContentSwitcher size="md" selectedIndex={view} onChange={({ index }) => setView(index)} className="at-field">
+            <Switch name="charts" text="Charts" />
+            <Switch name="table" text="Table" />
+          </ContentSwitcher>
+        </div>
+        {view === 0 ? (
+          <div className="at-stack-07">
+            {bar("Hours of use per night", "Hours used", "hours", { title: "Hours", thresholds: [{ value: 4, label: "4-hour goal", fillColor: LINE_GOAL }] })}
+            {bar("AHI per night", "AHI", "ahi", { title: "Events per hour", thresholds: [{ value: 5, label: "Goal: under 5", fillColor: LINE_GOAL }] })}
+            {bar("Pressure per night, 95th percentile", "Pressure P95", "p95", {
+              title: "cmH2O",
+              domain: [0, max + 2],
+              thresholds: [
+                { value: min, label: `Set minimum ${min}`, fillColor: LINE_SET },
+                { value: max, label: `Set maximum ${max}`, fillColor: LINE_SET },
+              ],
+            })}
+          </div>
+        ) : (
+          <TableContainer>
+            <Table size="md">
+              <TableHead>
+                <TableRow>
+                  {["Night", "Use", "AHI", "Central AHI", "Pressure P95 (cmH2O)", "Leak (L/min)"].map((h) => <TableHeader key={h}>{h}</TableHeader>)}
+                </TableRow>
+              </TableHead>
+              <TableBody>
+                {[...nights].reverse().map((n) => (
+                  <TableRow key={n.date}>
+                    <TableCell>{formatDate(n.date)}</TableCell>
+                    <TableCell>{n.hours > 0 ? hrs(n.hours) : "Not used"}</TableCell>
+                    <TableCell>{num(n.ahi)}</TableCell>
+                    <TableCell>{num(n.cahi)}</TableCell>
+                    <TableCell>{num(n.p95)}</TableCell>
+                    <TableCell>{num(n.leak)}</TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          </TableContainer>
+        )}
+        <p className="at-helper">Data from {d.cloud}, updated {timeAgo(p.lastSync)}.</p>
+      </section>
     </div>
   );
 }
@@ -375,30 +471,89 @@ function Therapy({ p }) {
 /* ---------- Sleep test: the baseline ---------- */
 
 function SleepTest({ p }) {
-  const d = p.diagnosis;
-  if (!d) {
+  const s = useMemo(() => sleepStudyOf(p), [p]);
+  if (!s) {
     const b = p.studyBooking;
-    return (
-      <p className="at-body">
-        {b?.booked ? `${b.type} booked for ${formatDate(b.date)}.` : "The sleep test has not been booked yet."}
-      </p>
+    return b?.booked ? (
+      <EmptyState icon={EventSchedule} title={`Sleep test booked for ${formatDate(b.date)}`} />
+    ) : (
+      <EmptyState icon={EventSchedule} title="No sleep test yet" />
     );
   }
   const report = p.reports.find((r) => r.kind === "Sleep study");
+  const valid = s.efficiency >= 70 && s.tst >= 4;
+  const line = (title, group, left) => ({
+    title,
+    height: "220px",
+    theme: "white",
+    curve: group === "Sleep stage" ? "curveStepAfter" : "curveMonotoneX",
+    points: { enabled: false },
+    legend: { enabled: false },
+    toolbar: { enabled: false },
+    color: { scale: { [group]: BRAND } },
+    axes: { bottom: { mapsTo: "date", scaleType: "time" }, left },
+  });
   return (
     <div className="at-stack-07">
       <div className="at-stack-02">
-        <h3 className="at-heading">{d.severity} obstructive sleep apnoea</h3>
-        <p className="at-helper">{d.studyType} · {d.vendor} · {formatDate(d.date)}</p>
+        <div className="at-cluster">
+          <h3 className="at-heading">{s.severity} obstructive sleep apnoea</h3>
+          <StatusLabel text={valid ? "Valid study" : "Check study validity"} />
+        </div>
+        <p className="at-helper">{s.type} · {formatDate(s.date)} · {s.start} to {s.end}</p>
       </div>
-      <KeyValues
-        rows={[
-          ["AHI", `${d.ahi}`, "events per hour"],
-          ["ODI", `${d.odi}`, "drops in oxygen per hour"],
-          ["Lowest oxygen level", `${d.lowestSpo2}%`],
-          ["Total sleep time", hrs(d.totalSleepHrs)],
-        ]}
-      />
+
+      <section className="at-stack-03">
+        <h3 className="at-heading">1. Is the study valid?</h3>
+        <KeyValues
+          rows={[
+            ["Study time", hrs(s.studyHrs), `${s.start} to ${s.end}`],
+            ["Total sleep time", hrs(s.tst)],
+            ["Sleep efficiency", `${s.efficiency}%`, "sleep time ÷ study time"],
+            ["Time to fall asleep", `${s.latencyMin} min`],
+          ]}
+        />
+      </section>
+
+      <section className="at-stack-03">
+        <h3 className="at-heading">2. Breathing events</h3>
+        <KeyValues
+          rows={[
+            ["AHI", num(s.ahi), `events per hour · ${ahiSeverity(s.ahi)}`],
+            ["RDI", num(s.rdi), "events per hour"],
+            ["ODI", num(s.odi), "drops in oxygen per hour"],
+            ["Central AHI", num(s.cahi), "central events per hour"],
+            ["REM AHI", num(s.remAhi), "events per hour in REM sleep"],
+          ]}
+        />
+      </section>
+
+      <section className="at-stack-03">
+        <h3 className="at-heading">3. Oxygen, heart rate and sleep stages</h3>
+        <KeyValues
+          rows={[
+            ["Lowest oxygen level", `${s.spo2Lowest}%`, `mean ${s.spo2Mean}%`],
+            ["Time below 90%", `${s.t90}%`, "of sleep time"],
+            ["Hypoxic burden", num(s.hypoxicBurden), "%·min per hour"],
+            ["Heart rate", `${s.pulseMean} bpm`, `${s.pulseMin} to ${s.pulseMax} bpm`],
+            ["Sleep stages", `REM ${s.stages.rem}%`, `light ${s.stages.light}%, deep ${s.stages.deep}%`],
+          ]}
+        />
+      </section>
+
+      <section className="at-stack-05">
+        <Chart type="line"
+          data={s.hypnogram}
+          options={line("Hypnogram", "Sleep stage", {
+            mapsTo: "value",
+            title: "Stage",
+            domain: [1, 4],
+            ticks: { values: [1, 2, 3, 4], formatter: (v) => STAGE_NAMES[v] ?? "" },
+          })}
+        />
+        <Chart type="line" data={s.heartRate} options={line("Heart rate", "Heart rate", { mapsTo: "value", title: "Beats per minute" })} />
+      </section>
+
       {report && <ReportList reports={[report]} />}
     </div>
   );
@@ -435,6 +590,28 @@ function Profile({ p }) {
         )}
       </section>
     </div>
+  );
+}
+
+/* ---------- At a glance ---------- */
+
+function Glance({ p }) {
+  const t = p.therapy;
+  const start = p.journey?.[3]?.date;
+  const days = start ? Math.round((TODAY - new Date(start)) / 864e5) : null;
+  const next = dueItems(p)[0]; // next step, mask change or service, earliest first
+  return (
+    <Tile>
+      <KeyValues
+        rows={[
+          ["Diagnosis", p.diagnosis ? `${p.diagnosis.severity} sleep apnoea` : "Waiting for sleep test", p.diagnosis ? `AHI ${p.diagnosis.ahi} before CPAP` : null],
+          ["On CPAP", days == null ? "Not started" : p.status === "trial" ? `Trial, day ${p.trialDay} of 30` : `${days} days`, start ? `since ${formatDate(start)}` : null],
+          ["Last 30 nights", t ? `4h+ on ${t.compliancePct}%` : "—", t ? `average ${hrs(t.avgUsageHrs)}, goal 70% of nights` : null],
+          ["AHI on CPAP", t ? num(t.avgAhi) : "—", t ? `${ahiSeverity(t.avgAhi)} · goal under 5` : null],
+          ["Next", next ? next.label : "—", next ? `${isOverdue(next.date) ? "Overdue since" : "Due"} ${formatDate(next.date)}` : null],
+        ]}
+      />
+    </Tile>
   );
 }
 
@@ -488,7 +665,10 @@ function KeyValues({ rows }) {
 }
 
 function ReportList({ reports }) {
-  if (!reports.length) return <p className="at-body">No reports yet.</p>;
+  if (!reports.length)
+    return (
+      <EmptyState icon={Document} title="No reports yet" />
+    );
   return (
     <ul className="at-stack-03">
       {reports.map((r) => (

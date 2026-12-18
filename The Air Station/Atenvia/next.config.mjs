@@ -11,6 +11,7 @@ const nextConfig = {
     silenceDeprecations: ["legacy-js-api", "import", "global-builtin"],
     quietDeps: true,
   },
+  // Two prototype versions: /v1 (earlier direction) and V2, whose login is at /v2 (and /).
 };
 
 export default nextConfig;

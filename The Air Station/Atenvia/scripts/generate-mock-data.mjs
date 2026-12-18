@@ -1,7 +1,12 @@
-// Generates mock patients.json for the Atenvia prototype.
+// Generates mock patients for the Atenvia prototype.
+//   node scripts/generate-mock-data.mjs data/patients.json           15 patients (V1)
+//   node scripts/generate-mock-data.mjs data/patients-v2.json 100     100 patients (V2)
+// The first 15 are the same in both files; the rest follow a realistic spread of stages,
+// clinics and doctors.
 import fs from "node:fs";
 
 const out = process.argv[2];
+const COUNT = Number(process.argv[3] || 15);
 let seed = 7;
 const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
 const pick = (a) => a[Math.floor(rnd() * a.length)];
@@ -52,6 +57,40 @@ const roster = [
   ["compliant", "c1"], ["dropped_off", "c1"], ["trial", "c2"], ["compliant", "c1"],
   ["non_compliant", "c1"], ["awaiting_study", "c1"], ["compliant", "c2"],
 ];
+// Beyond the first 15: roughly what a clinic panel looks like. Most patients on long-term CPAP,
+// about a quarter of them below goal, a steady flow of new referrals and trials.
+{
+  let s2 = 99;
+  const r2 = () => ((s2 = (s2 * 48271) % 2147483647) / 2147483647);
+  const mix = [["compliant", 44], ["non_compliant", 16], ["trial", 18], ["awaiting_study", 13], ["dropped_off", 9]];
+  const total = mix.reduce((a, [, n]) => a + n, 0);
+  while (roster.length < COUNT) {
+    let x = r2() * total;
+    const status = mix.find(([, n]) => (x -= n) < 0)[0];
+    roster.push([status, r2() < 0.6 ? "c1" : "c2"]);
+  }
+  // More names: first names and surnames that fit Singapore, never repeating a full name.
+  const firsts = {
+    M: ["Wei Jie", "Jun Kai", "Kok Leong", "Boon Huat", "Ahmad", "Hafiz", "Rizwan", "Suresh", "Vijay", "Daniel", "Marcus", "Jonathan", "Kenneth", "Farid", "Arjun", "Hong Wei", "Zhi Hao", "Syed"],
+    F: ["Mei Ling", "Hui Min", "Li Ting", "Siew Ling", "Aminah", "Nurul", "Farah", "Kavitha", "Meena", "Rachel", "Grace", "Michelle", "Pei Ling", "Shu Fen", "Anita", "Zarina", "Yan Ting", "Deepa"],
+  };
+  const lasts = { chinese: ["Tan", "Lim", "Lee", "Ng", "Wong", "Goh", "Chua", "Ong", "Koh", "Teo", "Ho", "Chan", "Yeo", "Sim", "Low", "Toh"], malay: ["bin Rahman", "binte Ismail", "bin Hassan", "binte Salleh", "bin Yusof", "binte Ahmad"], indian: ["Pillai", "Nair", "Rajan", "Krishnan", "Subramaniam", "Menon"] };
+  const taken = new Set(people.map((x) => x[0]));
+  while (people.length < COUNT) {
+    const sex = r2() < 0.62 ? "M" : "F"; // sleep apnoea is diagnosed more often in men
+    const first = firsts[sex][Math.floor(r2() * firsts[sex].length)];
+    const malay = /Ahmad|Hafiz|Rizwan|Farid|Syed|Aminah|Nurul|Farah|Zarina/.test(first);
+    const indian = /Suresh|Vijay|Arjun|Kavitha|Meena|Anita|Deepa/.test(first);
+    let name;
+    if (malay) { const l = lasts.malay.filter((x) => x.startsWith(sex === "M" ? "bin " : "binte "))[Math.floor(r2() * 3)]; name = `${first} ${l}`; }
+    else if (indian) name = `${first} ${lasts.indian[Math.floor(r2() * lasts.indian.length)]}`;
+    else if (/Daniel|Marcus|Jonathan|Kenneth|Rachel|Grace|Michelle/.test(first)) name = `${first} ${lasts.chinese[Math.floor(r2() * lasts.chinese.length)]}`;
+    else name = `${lasts.chinese[Math.floor(r2() * lasts.chinese.length)]} ${first}`;
+    if (taken.has(name)) continue;
+    taken.add(name);
+    people.push([name, sex, 32 + Math.floor(r2() * 42)]);
+  }
+}
 const statuses = roster.map((r) => r[0]);
 
 // Why a patient is below goal, and what The Air Station's clinical support team is doing.
@@ -86,7 +125,7 @@ const patients = people.slice(0, roster.length).map(([name, sex, age], i) => {
   // (so the 30-day review is in the past); awaiting patients were referred recently.
   if (status === "trial") referredOn = daysAgo(trialDay + 6 + studyGap + 3);
   else if (status === "awaiting_study") { referredOn = daysAgo(3 + ((i * 5) % 19)); studyGap = 0; }
-  else if (referredOn > daysAgo(70)) referredOn = daysAgo(70 + i * 3);
+  else if (referredOn > daysAgo(70)) referredOn = daysAgo(70 + (i % 40) * 7);
   const studyDate = status === "awaiting_study" ? daysAgo(-3) : new Date(referredOn.getTime() + studyGap * 864e5);
 
   const nights = [];
