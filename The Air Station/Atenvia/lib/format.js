@@ -26,6 +26,8 @@ export function timeAgo(value) {
   return `${days} day${days === 1 ? "" : "s"} ago`;
 }
 
+export const sexLabel = (sex) => ({ M: "Male", F: "Female" })[sex] ?? "Sex not recorded";
+
 export function hrs(value) {
   if (value == null) return "—";
   const h = Math.floor(value);

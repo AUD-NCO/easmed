@@ -13,8 +13,8 @@
 //                (Dr Shaun, Dr Riane, Dr Lee). AHI and pressure charts with benchmark lines, or the
 //                same nights as a table (Dr Lee).
 //   Sleep test - Read in order: is the study valid, breathing events, then oxygen, heart rate and stages
-//                (Dr Shaun), with central and REM AHI, hypoxic burden, hypnogram and heart rate
-//                (Dr Riane, Dr Kugan).
+//                (Dr Shaun), with REM AHI and heart rate (Dr Riane, Dr Kugan). Central AHI,
+//                hypoxic burden and the hypnogram have no data source yet: docs/data-fields.md.
 //   Notes      - Plain text, no tagging (Dr Shaun). Says who can read them (Dr Kugan).
 //   At a glance - One line under the name: diagnosis, time on CPAP, last 30 nights, what's next
 //                (Dr Kugan: the patient in one look before the detail).
@@ -67,9 +67,9 @@ import {
 import { Activity, Document, Download, EventSchedule, Share } from "@carbon/icons-react";
 import EmptyState from "@/components/EmptyState";
 import { useAppSession } from "@/components/AppShell";
-import { TODAY, formatDate, formatShortDate, hrs, num, timeAgo } from "@/lib/format";
+import { TODAY, formatDate, formatShortDate, hrs, num, sexLabel, timeAgo } from "@/lib/format";
 import { dueItems, flagOf, isOverdue } from "@/lib/patient";
-import { STAGE_NAMES, USAGE_GOAL, ahiSeverity, nightsOf, pressureRange, sleepStudyOf } from "@/lib/clinical";
+import { USAGE_GOAL, ahiSeverity, nightsOf, pressureRange, sleepStudyOf } from "@/lib/clinical";
 import { BRAND, LINE_GOAL, LINE_SET } from "@/lib/status";
 import StatusLabel from "@/components/StatusLabel";
 
@@ -105,7 +105,7 @@ export default function PatientView({ patient: p, initialTab }) {
               <Button kind="tertiary" size="md" renderIcon={Share}>Share</Button>
             </div>
             <p className="at-body">
-              {p.sex === "M" ? "Male" : "Female"}, {p.age} · ID {p.id} · Referred by {p.referringDoctor} on {formatDate(p.referredOn)}
+              {sexLabel(p.sex)}, {p.age} · ID {p.id} · Referred by {p.referringDoctor} on {formatDate(p.referredOn)}
             </p>
           </div>
         </div>
@@ -482,17 +482,6 @@ function SleepTest({ p }) {
   }
   const report = p.reports.find((r) => r.kind === "Sleep study");
   const valid = s.efficiency >= 70 && s.tst >= 4;
-  const line = (title, group, left) => ({
-    title,
-    height: "220px",
-    theme: "white",
-    curve: group === "Sleep stage" ? "curveStepAfter" : "curveMonotoneX",
-    points: { enabled: false },
-    legend: { enabled: false },
-    toolbar: { enabled: false },
-    color: { scale: { [group]: BRAND } },
-    axes: { bottom: { mapsTo: "date", scaleType: "time" }, left },
-  });
   return (
     <div className="at-stack-07">
       <div className="at-stack-02">
@@ -520,9 +509,7 @@ function SleepTest({ p }) {
         <KeyValues
           rows={[
             ["AHI", num(s.ahi), `events per hour · ${ahiSeverity(s.ahi)}`],
-            ["RDI", num(s.rdi), "events per hour"],
             ["ODI", num(s.odi), "drops in oxygen per hour"],
-            ["Central AHI", num(s.cahi), "central events per hour"],
             ["REM AHI", num(s.remAhi), "events per hour in REM sleep"],
           ]}
         />
@@ -532,26 +519,12 @@ function SleepTest({ p }) {
         <h3 className="at-heading">3. Oxygen, heart rate and sleep stages</h3>
         <KeyValues
           rows={[
-            ["Lowest oxygen level", `${s.spo2Lowest}%`, `mean ${s.spo2Mean}%`],
-            ["Time below 90%", `${s.t90}%`, "of sleep time"],
-            ["Hypoxic burden", num(s.hypoxicBurden), "%·min per hour"],
-            ["Heart rate", `${s.pulseMean} bpm`, `${s.pulseMin} to ${s.pulseMax} bpm`],
+            ["Lowest oxygen level", num(s.spo2Lowest, "%"), `mean ${num(s.spo2Mean, "%")}`],
+            ["Time below 90%", num(s.t90, "%"), "of sleep time"],
+            ["Heart rate", num(s.pulseMean, " bpm"), `${num(s.pulseMin)} to ${num(s.pulseMax)} bpm`],
             ["Sleep stages", `REM ${s.stages.rem}%`, `light ${s.stages.light}%, deep ${s.stages.deep}%`],
           ]}
         />
-      </section>
-
-      <section className="at-stack-05">
-        <Chart type="line"
-          data={s.hypnogram}
-          options={line("Hypnogram", "Sleep stage", {
-            mapsTo: "value",
-            title: "Stage",
-            domain: [1, 4],
-            ticks: { values: [1, 2, 3, 4], formatter: (v) => STAGE_NAMES[v] ?? "" },
-          })}
-        />
-        <Chart type="line" data={s.heartRate} options={line("Heart rate", "Heart rate", { mapsTo: "value", title: "Beats per minute" })} />
       </section>
 
       {report && <ReportList reports={[report]} />}
@@ -566,7 +539,7 @@ function Profile({ p }) {
     <div className="at-stack-07">
       <section className="at-stack-03">
         <h2 className="at-heading">Contact</h2>
-        <KeyValues rows={[["Date of birth", formatDate(p.dob)], ["Phone", p.phone], ["Email", p.email]]} />
+        <KeyValues rows={[["Date of birth", formatDate(p.dob)], ["Phone", p.phone ?? "—"], ["Email", p.email ?? "—"]]} />
       </section>
       <section className="at-stack-03">
         <h2 className="at-heading">Referral</h2>

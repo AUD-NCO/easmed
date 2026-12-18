@@ -5,7 +5,8 @@
   "scripts": {
     "dev": "next dev -p 4200",
     "build": "next build",
-    "start": "next start -p 4200"
+    "start": "next start -p 4200",
+    "check:data": "node scripts/check-data.mjs"
   },
   "dependencies": {
     "@carbon/charts-react": "^1.27.28",
@@ -14,6 +15,7 @@
     "next": "15.5.29",
     "react": "19.1.0",
     "react-dom": "19.1.0",
-    "sass": "^1.109.0"
+    "sass": "^1.109.0",
+    "zod": "^4.6.7"
   }
 }

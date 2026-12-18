@@ -1,8 +1,8 @@
 // Clinical numbers the mock data doesn't carry yet: central AHI and P95 pressure per night,
-// sleep study detail (RDI, central and REM AHI, oxygen, heart rate, stages, hypnogram),
+// sleep study detail (REM AHI, oxygen, heart rate, stages, body position),
 // and why a patient fell behind. Made up from each patient's id, so they stay the same on
 // every load. Used by V1 and V2. With real APIs these come from AirView, prisma CLOUD,
-// WatchPAT and Somfit; replace the function bodies and keep the shapes.
+// WatchPAT and Somfit; replace the function bodies and keep the shapes (lib/schemas.js).
 
 import { TODAY } from "@/lib/format";
 
@@ -89,9 +89,6 @@ export function usagePctOn(p, iso) {
 
 /* ---------- Sleep study detail ---------- */
 
-const STAGE_LEVEL = { Wake: 4, REM: 3, Light: 2, Deep: 1 };
-export const STAGE_NAMES = { 4: "Wake", 3: "REM", 2: "Light", 1: "Deep" };
-
 export function sleepStudyOf(p) {
   const d = p.diagnosis;
   if (!d) return null;
@@ -105,32 +102,10 @@ export function sleepStudyOf(p) {
   const deep = round1(between(r, 8, 18));
   const light = round1(100 - rem - deep);
   const supinePct = Math.round(between(r, 38, 60));
-  const others = [between(r, 1, 3), between(r, 2, 4), between(r, 2, 4)];
-  const sum = others.reduce((a, b) => a + b, 0);
-  const [prone, right, left] = others.map((x) => Math.round(((100 - supinePct) * x) / sum));
   const tstMin = Math.round(tst * 60);
   const pos = (name, pct, factor) => ({ name, mins: Math.round((tstMin * pct) / 100), pct, ahi: round1(d.ahi * factor) });
 
-  // Hypnogram and heart rate, one point every 5 minutes through the night.
-  const start = new Date(`${d.date}T${clock(startMin)}:00`);
-  const steps = Math.round((endMin - startMin) / 5);
-  const hypnogram = [];
-  const heartRate = [];
   const baseHr = between(r, 58, 72);
-  for (let i = 0; i <= steps; i++) {
-    const t = new Date(start.getTime() + i * 5 * 60000);
-    const cycle = (i % 18) / 18; // ~90-minute sleep cycles
-    let level;
-    if (i < 3 || i > steps - 2) level = 4;
-    else if (r() < 0.06 + d.ahi / 600) level = 4; // arousals, more with higher AHI
-    else if (cycle < 0.2) level = 2;
-    else if (cycle < 0.5) level = i < steps / 2 ? 1 : 2;
-    else if (cycle < 0.75) level = 2;
-    else level = 3;
-    hypnogram.push({ group: "Sleep stage", date: t, value: level });
-    const spike = level === 4 ? between(r, 8, 18) : r() < d.ahi / 120 ? between(r, 6, 14) : 0;
-    heartRate.push({ group: "Heart rate", date: t, value: Math.round(baseHr + between(r, -3, 3) + spike - (level === 1 ? 4 : 0)) });
-  }
 
   return {
     type: d.studyType === "Home sleep test" ? `Home sleep test (${d.vendor})` : d.studyType,
@@ -143,28 +118,20 @@ export function sleepStudyOf(p) {
     efficiency: Math.round((tst / studyHrs) * 100),
     latencyMin: Math.round(between(r, 8, 32)),
     ahi: d.ahi,
-    rdi: round1(d.ahi + between(r, 1.5, 6)),
     odi: d.odi,
-    cahi: round1(d.ahi * between(r, 0.04, 0.16)),
     remAhi: round1(d.ahi * between(r, 1.15, 1.7)),
     severity: d.severity,
     spo2Mean: Math.round(between(r, 92, 96)),
     spo2Lowest: d.lowestSpo2,
     t90: round1(Math.max(0.2, (100 - d.lowestSpo2) * between(r, 0.2, 0.6))),
-    hypoxicBurden: round1(d.ahi * between(r, 1.2, 2.2)),
     pulseMean: Math.round(baseHr + 4),
     pulseMin: Math.round(baseHr - 8),
     pulseMax: Math.round(baseHr + 26),
     stages: { rem, light, deep },
     positions: [
       pos("Supine", supinePct, 1.45),
-      pos("Prone", prone, 0.4),
-      pos("Right", right, 0.6),
-      pos("Left", left, 0.55),
       pos("Non-supine", 100 - supinePct, 0.55),
     ],
-    hypnogram,
-    heartRate,
   };
 }
 
