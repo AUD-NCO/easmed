@@ -7,7 +7,6 @@
     "v2": "npm run web --workspace v2 -- --port 8082",
     "preview": "npm run preview --workspaces && npm run design-system",
     "design-system": "node design-system/scripts/build-design-system.mjs",
-    "deploy": "sh scripts/deploy-vercel.sh",
     "lint": "npm run lint --workspaces",
     "typecheck": "npm run typecheck --workspaces"
   }

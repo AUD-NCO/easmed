@@ -7,7 +7,7 @@ What Snoraire does, screen by screen and module by module, as built in the proto
 | Product | Snoraire, by Easmed. Powered by The Air Station. |
 | Platforms | iOS and Android phones (Expo / React Native). A browser preview exists for review only. |
 | Status | Prototype for engineering handover, October 2026. Version 0.1.0. |
-| Live prototype | https://snoraire.vercel.app/v1/ |
+| Live prototype | https://aud-nco.github.io/easmed/the-air-station/airese/v1/ |
 | Related docs | [BRAND.md](BRAND.md): voice, tone, colour, type, accessibility. [RECORDING.md](RECORDING.md): how long a recording runs, and why. |
 
 **How to read this document.** Each module lists what it does, what the user sees, and its rules. Items marked **To confirm** need a decision from Product, Clinical, Legal or Engineering before release. Items marked **Prototype** behave differently in the prototype (usually sample data) and say what the real app must do.

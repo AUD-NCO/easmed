@@ -10,8 +10,8 @@ Everything used to build the Snoraire app: tokens, type, motion, icons, brand as
 | Motion | [`theme/motion.ts`](theme/motion.ts) |
 | Components | [`src/components/`](components/) (all exported from [`index.ts`](components/index.ts)) |
 | Brand assets | [`assets/`](../v2/assets/) |
-| **This page, visual version** | **https://snoraire.vercel.app/design-system/** (real swatches, type in Montserrat and Inter, icons, motion demos; generated from the code by `design-system/scripts/build-design-system.mjs`) |
-| See it running | https://snoraire.vercel.app/v2/ |
+| **This page, visual version** | **https://aud-nco.github.io/easmed/the-air-station/airese/design-system/** (real swatches, type in Montserrat and Inter, icons, motion demos; generated from the code by `design-system/scripts/build-design-system.mjs`) |
+| See it running | https://aud-nco.github.io/easmed/the-air-station/airese/v2/ |
 
 **The rules in one line each:**
 - Screens use tokens and components only: no hard-coded colours, sizes, timings or curves.
