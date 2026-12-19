@@ -9,7 +9,7 @@
 | **Markets** | Singapore and Malaysia |
 | **Platforms** | iOS and Android phones |
 | **Status** | Clickable prototype, version 0.1.0. Not yet a working recorder (see [What's real today](#14-whats-real-today-and-whats-not)). |
-| **Try it** | [Live prototype](https://aud-nco.github.io/easmed/the-air-station/airese/v1/) · [Design system](https://aud-nco.github.io/easmed/the-air-station/airese/design-system/) |
+| **Try it** | [Live prototype](https://snoraire.vercel.app/v1/) · [Design system](https://snoraire.vercel.app/design-system/) |
 | **Written** | 3 November 2026, from the current code and product docs |
 
 **How to read this.** Parts 1 to 4 tell the story and take five minutes. Parts 5 to 11 are the full product detail. Parts 12 to 16 cover the design rules, what's real, what's undecided and where to go next.

@@ -11,8 +11,8 @@ npx expo start        # scan the QR code with your phone
 
 ## Live prototype and docs
 
-- **Prototype:** https://aud-nco.github.io/easmed/the-air-station/airese/v2/ (rebuilt and published on every push to `main`, see `.github/workflows/pages.yml` at the repo root)
-- **Design system (visual):** https://aud-nco.github.io/easmed/the-air-station/airese/design-system/ (generated from the code)
+- **Prototype:** https://snoraire.vercel.app/v2/ (deploy with `npm run deploy` from `Airese/`)
+- **Design system (visual):** https://snoraire.vercel.app/design-system/ (generated from the code)
 - **Design system (reference):** [design-system/README.md](../design-system/README.md)
 - **Product:** [docs/PRD.md](docs/PRD.md) · **Brand, voice and tone:** [design-system/docs/BRAND.md](../design-system/docs/BRAND.md) · **Recording rules:** [docs/RECORDING.md](docs/RECORDING.md)
 

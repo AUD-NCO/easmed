@@ -6,8 +6,8 @@
  *
  *   npm run design-system (from Airese/)  →  preview-dist/design-system/index.html (+ img/)
  *
- * Published to GitHub Pages with the prototypes:
- * https://aud-nco.github.io/easmed/the-air-station/airese/design-system/
+ * Published to Vercel with the prototypes (`npm run deploy`):
+ * https://snoraire.vercel.app/design-system/
  * Also refreshes design-system/img/ (logos on a Midnight tile) and design-system/swatches/ (one SVG per
  * colour token, loudness step and gradient, written from tokens.ts) used by design-system/README.md.
  */
