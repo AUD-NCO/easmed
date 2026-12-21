@@ -161,7 +161,7 @@ export default function MachinesView({ machines: initial, waiting, initialModel,
         return m.status;
       case "patient":
         return m.patient ? (
-          <Link href={`/patients/${m.patient.id}`} onClick={(e) => { e.preventDefault(); e.stopPropagation(); router.push(`/patients/${m.patient.id}`); }}>
+          <Link href={`/v2/patients/${m.patient.id}`} onClick={(e) => { e.preventDefault(); e.stopPropagation(); router.push(`/v2/patients/${m.patient.id}`); }}>
             {m.patient.name}
           </Link>
         ) : (
@@ -249,7 +249,7 @@ export default function MachinesView({ machines: initial, waiting, initialModel,
                           {row.cells.map((c) => <TableCell key={c.id}>{cell(c.info.header, m)}</TableCell>)}
                           <TableCell className="cds--table-column-menu">
                             <OverflowMenu size="sm" flipped align="left" iconDescription="Actions" aria-label={`Actions for ${m.serial}`}>
-                              {m.patient && <OverflowMenuItem itemText="Open patient" onClick={() => router.push(`/patients/${m.patient.id}`)} />}
+                              {m.patient && <OverflowMenuItem itemText="Open patient" onClick={() => router.push(`/v2/patients/${m.patient.id}`)} />}
                               {m.status === "In stock" && <OverflowMenuItem itemText="Give to a patient" onClick={() => setAssigning(m)} />}
                               {m.status === "To collect" && (
                                 <OverflowMenuItem itemText="Mark as collected" onClick={() => update(m.serial, { status: "Cleaning", patient: null, since: isoToday, lastData: null, daysWithoutData: null }, `${m.serial} collected from ${m.patient.name}. Now cleaning.`)} />

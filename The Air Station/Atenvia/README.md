@@ -11,9 +11,9 @@ Live prototype: https://atenvia-mu.vercel.app (Vercel project `atenvia`; redeplo
 | Version | Link | What it is |
 | --- | --- | --- |
 | V1 | `/v1` (login), `/v1/dashboard` | The earlier screen direction (left navigation; patient card, sleep report, CPAP report and clinical notes as tabs; notifications and priority alerts), rebuilt in Carbon, shown in black and white for now (palette only, see Design system), with feedback from the doctor usability sessions applied. Code in `app/v1/`, `components/v1/`, `lib/v1.js`. |
-| V2 | `/v2` or `/` (login), `/dashboard` | The current design described below. |
+| V2 | `/v2` (login), `/v2/dashboard`. `/` opens `/v2` | The current design described below. |
 
-Fields the mock data doesn't have are made up from each patient's ID, so they're the same on every load: clinical ones (central AHI, P95 pressure, sleep study detail, hypnogram, heart rate) in `lib/clinical.js`, used by both versions; V1-only ones (caregiver, address, files, alerts) in `lib/v1.js`.
+Fields the mock data doesn't have are made up from each patient's ID, so they're the same on every load: clinical ones (central AHI, P95 pressure, sleep study detail, hypnogram, heart rate) in `lib/clinical.js`, and personal ones (caregiver, medical history, address) in `lib/profile.js`, both used by both versions; V1-only ones (files) in `lib/v1.js`.
 
 ## Run it
 
@@ -37,14 +37,14 @@ Any demo account on the login screen works. The password field is not checked. V
 
 | Route | File | What it shows |
 | --- | --- | --- |
-| `/` | `app/page.js` | Login: email and password, a code sent to the mobile instead, forgot password. |
-| `/dashboard` | `app/(app)/dashboard/` | New alerts banner, patients by journey stage, who is below the usage goal and why, who is waiting for a sleep test or on a trial. The Air Station team also sees machines in use and doctors on the panel. |
-| `/patients` | `app/(app)/patients/` | One-line table: needs attention, stage, nights 4h+, next due (step, mask change or service). Fuzzy search across names, IDs, doctors, follow-ups and notes (`lib/search.js`), filter, export. |
-| `/patients/[id]` | `app/(app)/patients/[id]/` | At a glance (diagnosis, time on CPAP, last 30 nights, next due), journey, then therapy, sleep test, reports and profile in tabs, with notes beside them (searchable). |
-| `/alerts` | `app/(app)/alerts/` | Every alert for the chosen clinic, most severe first. Also in the bell (top bar) and as a banner on the dashboard when there are new ones (`lib/alerts.js`). |
-| `/doctors` | `app/(app)/doctors/` | The Air Station team only. Doctors on the panel, their patients and access. Register a doctor or change what they can see. |
-| `/machines` | `app/(app)/machines/` | The Air Station team only. The CPAP fleet: with patients, on trial loan, to collect, in stock, cleaning, being serviced. Needs attention (no data 3+ days, collect, service due). Give a spare to a patient due for a trial. |
-| `/settings` | `app/(app)/settings/` | Name, email, mobile and password. |
+| `/v2` | `app/v2/page.js` | Login: email and password, a code sent to the mobile instead, forgot password. |
+| `/v2/dashboard` | `app/v2/(app)/dashboard/` | New alerts banner, patients by journey stage, who is below the usage goal and why, who is waiting for a sleep test or on a trial. The Air Station team also sees machines in use and doctors on the panel. |
+| `/v2/patients` | `app/v2/(app)/patients/` | One-line table: needs attention, stage, nights 4h+, next due (step, mask change or service). Fuzzy search across names, IDs, doctors, follow-ups and notes (`lib/search.js`), filter, export. |
+| `/v2/patients/[id]` | `app/v2/(app)/patients/[id]/` | At a glance (diagnosis, time on CPAP, last 30 nights, next due), journey, then therapy, sleep test, reports and profile in tabs, with notes beside them (searchable). |
+| `/v2/alerts` | `app/v2/(app)/alerts/` | Every alert for the chosen clinic, most severe first. Also in the bell (top bar) and as a banner on the dashboard when there are new ones (`lib/alerts.js`). |
+| `/v2/doctors` | `app/v2/(app)/doctors/` | The Air Station team only. Doctors on the panel, their patients and access. Register a doctor or change what they can see. |
+| `/v2/machines` | `app/v2/(app)/machines/` | The Air Station team only. The CPAP fleet: with patients, on trial loan, to collect, in stock, cleaning, being serviced. Needs attention (no data 3+ days, collect, service due). Give a spare to a patient due for a trial. |
+| `/v2/settings` | `app/v2/(app)/settings/` | Name, email, mobile and password. |
 
 Below 1056 px wide (where Carbon hides the header links) the app shows a "please use a desktop" screen (`app/layout.js`).
 

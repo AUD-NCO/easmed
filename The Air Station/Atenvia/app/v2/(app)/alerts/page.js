@@ -35,14 +35,14 @@ export default function AlertsPage() {
   const { alerts, markRead, clinic } = useAppSession();
   const [filter, setFilter] = useState(FILTERS[0]);
   const shown = alerts.filter((a) => filter === FILTERS[0] || a.severity === filter);
-  const open = (a) => { markRead([a.id]); router.push(`/patients/${a.p.id}?tab=${a.type === "Sleep test not booked" ? "profile" : "therapy"}`); };
+  const open = (a) => { markRead([a.id]); router.push(`/v2/patients/${a.p.id}?tab=${a.type === "Sleep test not booked" ? "profile" : "therapy"}`); };
 
   return (
     <Grid>
       <Column sm={4} md={8} lg={16}>
         <div className="at-stack-05">
           <Breadcrumb noTrailingSlash>
-            <BreadcrumbItem href="/dashboard" onClick={(e) => { e.preventDefault(); router.push("/dashboard"); }}>Dashboard</BreadcrumbItem>
+            <BreadcrumbItem href="/v2/dashboard" onClick={(e) => { e.preventDefault(); router.push("/v2/dashboard"); }}>Dashboard</BreadcrumbItem>
             <BreadcrumbItem isCurrentPage>Alerts</BreadcrumbItem>
           </Breadcrumb>
           <div className="at-row">
@@ -72,7 +72,7 @@ export default function AlertsPage() {
                 <TableRow key={a.id} className="at-row-link" onClick={() => open(a)}>
                   <TableCell><StatusLabel text={a.severity} /></TableCell>
                   <TableCell>
-                    <Link href={`/patients/${a.p.id}`} onClick={(e) => { e.preventDefault(); e.stopPropagation(); open(a); }}>{a.p.name}</Link>
+                    <Link href={`/v2/patients/${a.p.id}`} onClick={(e) => { e.preventDefault(); e.stopPropagation(); open(a); }}>{a.p.name}</Link>
                   </TableCell>
                   <TableCell>{a.unread ? `${a.type} (new)` : a.type}</TableCell>
                   <TableCell>{a.detail}</TableCell>

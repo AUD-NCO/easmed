@@ -8,7 +8,7 @@ description: Full quality check of the Atenvia prototype (V1 and V2) before show
 Atenvia is a Next.js app built on IBM Carbon. Two prototype versions live in one app:
 
 - **V1** at `/v1` (login) and `/v1/*`: wrapped in `.at-v1`, shown in the temporary black-and-white palette.
-- **V2** at `/v2` or `/` (login) and `/dashboard`, `/patients`, `/alerts`, `/settings`, plus `/doctors` and `/machines` for The Air Station internal persona. Brand palette.
+- **V2** at `/v2` (login) and `/v2/dashboard`, `/v2/patients`, `/v2/alerts`, `/v2/settings`, plus `/v2/doctors` and `/v2/machines` for The Air Station internal persona. Brand palette.
 
 ## The rules being checked
 

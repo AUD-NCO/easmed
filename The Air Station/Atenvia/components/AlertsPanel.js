@@ -51,13 +51,13 @@ export default function AlertsPanel({ onClose }) {
             <div className="at-row">
               <p className="at-heading">{a.unread ? `● ${a.type}` : a.type}</p>
               <OverflowMenu size="sm" flipped align="left" iconDescription="Actions" aria-label={`Actions for ${a.type}, ${a.p.name}`}>
-                <OverflowMenuItem itemText="Open patient" onClick={() => open(`/patients/${a.p.id}`, a.id)} />
+                <OverflowMenuItem itemText="Open patient" onClick={() => open(`/v2/patients/${a.p.id}`, a.id)} />
                 <OverflowMenuItem itemText="Mark as read" onClick={() => markRead([a.id])} />
               </OverflowMenu>
             </div>
             <p className="at-body">{a.detail}</p>
             <p className="at-helper">
-              <Link href={`/patients/${a.p.id}`} size="sm" onClick={(e) => { e.preventDefault(); open(`/patients/${a.p.id}`, a.id); }}>
+              <Link href={`/v2/patients/${a.p.id}`} size="sm" onClick={(e) => { e.preventDefault(); open(`/v2/patients/${a.p.id}`, a.id); }}>
                 {a.p.name}
               </Link>{" "}
               · ID {a.p.id}
@@ -70,7 +70,7 @@ export default function AlertsPanel({ onClose }) {
         ))}
       </ul>
 
-      <Link href="/alerts" renderIcon={ArrowRight} onClick={(e) => { e.preventDefault(); open("/alerts"); }}>
+      <Link href="/v2/alerts" renderIcon={ArrowRight} onClick={(e) => { e.preventDefault(); open("/v2/alerts"); }}>
         See all alerts by priority
       </Link>
     </div>

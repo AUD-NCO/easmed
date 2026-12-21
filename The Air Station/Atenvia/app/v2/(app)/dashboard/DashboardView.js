@@ -101,7 +101,7 @@ export default function DashboardView({ patients: all }) {
             <TableRow><TableCell colSpan={headers.length}>{empty}</TableCell></TableRow>
           )}
           {rows.slice(0, LIMIT).map((p) => (
-            <TableRow key={p.id} className="at-row-link" onClick={() => go(`/patients/${p.id}`)}>
+            <TableRow key={p.id} className="at-row-link" onClick={() => go(`/v2/patients/${p.id}`)}>
               {cells(p).map((c, i) => <TableCell key={headers[i]}>{c}</TableCell>)}
             </TableRow>
           ))}
@@ -109,7 +109,7 @@ export default function DashboardView({ patients: all }) {
       </Table>
       {rows.length > LIMIT && (
         <div className="at-table-more">
-          <Link href={`/patients?status=${filter}`} onClick={(e) => { e.preventDefault(); go(`/patients?status=${filter}`); }} renderIcon={ArrowRight}>
+          <Link href={`/v2/patients?status=${filter}`} onClick={(e) => { e.preventDefault(); go(`/v2/patients?status=${filter}`); }} renderIcon={ArrowRight}>
             See all {rows.length}
           </Link>
         </div>
@@ -179,7 +179,7 @@ export default function DashboardView({ patients: all }) {
     .sort((a, b) => b.attention - a.attention || b.patients - a.patients);
 
   const name = (p) => (
-    <Link href={`/patients/${p.id}`} onClick={(e) => { e.preventDefault(); e.stopPropagation(); go(`/patients/${p.id}`); }}>
+    <Link href={`/v2/patients/${p.id}`} onClick={(e) => { e.preventDefault(); e.stopPropagation(); go(`/v2/patients/${p.id}`); }}>
       {p.name}
     </Link>
   );
@@ -206,7 +206,7 @@ export default function DashboardView({ patients: all }) {
               title={`${unread} new alert${unread === 1 ? "" : "s"} to review`}
               subtitle={[...new Set(alerts.filter((a) => a.unread).map((a) => a.type))].join(" · ")}
               actionButtonLabel="Review alerts"
-              onActionButtonClick={() => go("/alerts")}
+              onActionButtonClick={() => go("/v2/alerts")}
               onCloseButtonClick={() => setBannerOpen(false)}
             />
           </div>
@@ -217,8 +217,8 @@ export default function DashboardView({ patients: all }) {
       {tiles.map((t) => (
         <Column key={t.key} sm={4} md={4} lg={4}>
           <ClickableTile
-            href={`/patients?status=${t.key}`}
-            onClick={(e) => { e.preventDefault(); go(`/patients?status=${t.key}`); }}
+            href={`/v2/patients?status=${t.key}`}
+            onClick={(e) => { e.preventDefault(); go(`/v2/patients?status=${t.key}`); }}
             renderIcon={ArrowRight}
             className="at-fill"
           >
@@ -295,7 +295,7 @@ export default function DashboardView({ patients: all }) {
               headers: ["Machine", "Data from", "In use", "On trial", "Service due in 30 days"],
               rows: machines.map((m) => [m.name, m.cloud, m.inUse, m.onTrial, m.serviceSoon || "—"]),
               empty: "No machines out.",
-              href: "/machines",
+              href: "/v2/machines",
             })}
           </Column>
           <Column sm={4} md={8} lg={16} className="at-section">
@@ -305,7 +305,7 @@ export default function DashboardView({ patients: all }) {
               headers: ["Doctor", "Patients", "Need attention", "Status"],
               rows: panel.map((d) => [d.name, d.patients, d.attention || "—", d.status]),
               empty: "No doctors yet.",
-              href: "/doctors",
+              href: "/v2/doctors",
             })}
           </Column>
         </>

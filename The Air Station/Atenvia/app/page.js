@@ -1,5 +1,6 @@
-import Login from "@/components/Login";
+import { redirect } from "next/navigation";
 
-export default function LoginPage() {
-  return <Login home="/dashboard" />;
+// The bare address opens the current design, so its URL always says which version it is.
+export default function RootPage() {
+  redirect("/v2");
 }

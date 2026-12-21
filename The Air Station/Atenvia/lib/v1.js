@@ -1,12 +1,13 @@
 // V1 prototype data. V1 follows an earlier screen direction (patient card, sleep report,
 // CPAP report, clinical notes, alerts), which needs more fields than data/patients.json has.
-// The V1-only extras (patient card, files, alerts) are made up here from each patient's id.
-// Clinical extras shared with V2 live in lib/clinical.js.
+// The V1-only extras (files) are made up here from each patient's id.
+// Extras shared with V2 live in lib/clinical.js and lib/profile.js.
 
 import { addDays, between, pick, round1, seed } from "@/lib/clinical";
 
 // Shared clinical helpers, re-exported so V1 screens import from one place.
 export { alertsOf } from "@/lib/alerts";
+export { profileOf } from "@/lib/profile";
 export {
   STAGE_NAMES,
   USAGE_GOAL,
@@ -41,41 +42,7 @@ export function attentionOf(p) {
 
 /* ---------- Patient card extras ---------- */
 
-const STREETS = ["Orchard Road", "Bukit Timah Road", "Tampines Street 21", "Ang Mo Kio Avenue 3", "Jurong West Street 52", "Toa Payoh Lorong 1", "Bedok North Avenue 2", "Clementi Avenue 4"];
 const STAFF = ["Daniel Sim", "Rachel Koh", "Michelle Ang"];
-const HISTORY = [
-  "Hypertension, loud snoring reported by spouse",
-  "Type 2 diabetes, hypertension",
-  "High cholesterol, daytime sleepiness",
-  "Atrial fibrillation, morning headaches",
-  "Obesity, gastric reflux",
-  "No significant history, witnessed pauses in breathing",
-];
-
-export function profileOf(p) {
-  const r = seed(`${p.id}-profile`);
-  const height = Math.round(between(r, p.sex === "M" ? 162 : 150, p.sex === "M" ? 182 : 168));
-  const bmi = round1(between(r, 23, 34));
-  const weight = Math.round((bmi * height * height) / 10000);
-  const surname = p.name.split(" ")[0];
-  const malay = /binte|bin |Muhammad|Nur |Siti/.test(p.name);
-  const indian = /Kumar|Nair|Shankar|Rajesh|Priya|Ravi/.test(p.name);
-  const unit = `#${String(Math.floor(between(r, 2, 20))).padStart(2, "0")}-${String(Math.floor(between(r, 10, 120))).padStart(2, "0")}`;
-  const block = Math.floor(between(r, 1, 600));
-  const address = `${block} ${pick(r, STREETS)}, ${unit}, Singapore ${Math.floor(between(r, 100000, 829999))}`;
-  return {
-    address,
-    citizenship: r() > 0.2 ? "Singapore citizen" : "Permanent resident",
-    language: malay ? "Malay" : indian ? (r() > 0.5 ? "English" : "Tamil") : r() > 0.4 ? "English" : "Mandarin",
-    height,
-    weight,
-    bmi,
-    history: pick(r, HISTORY),
-    caregiver: r() > 0.25
-      ? { name: `${malay || indian ? pick(r, ["Aminah", "Kavitha", "Farid", "Suresh"]) : surname + " " + pick(r, ["Mei Hua", "Wei Jie", "Li Ting", "Jun Kai"])}`, relation: pick(r, ["Spouse", "Daughter", "Son"]), phone: `+65 9${Math.floor(between(r, 1000000, 9999999))}`, address }
-      : null,
-  };
-}
 
 export function filesOf(p) {
   const r = seed(`${p.id}-files`);

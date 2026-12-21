@@ -70,6 +70,7 @@ import { useAppSession } from "@/components/AppShell";
 import { TODAY, formatDate, formatShortDate, hrs, num, timeAgo } from "@/lib/format";
 import { dueItems, flagOf, isOverdue } from "@/lib/patient";
 import { STAGE_NAMES, USAGE_GOAL, ahiSeverity, nightsOf, pressureRange, sleepStudyOf } from "@/lib/clinical";
+import { profileOf } from "@/lib/profile";
 import { BRAND, LINE_GOAL, LINE_SET } from "@/lib/status";
 import StatusLabel from "@/components/StatusLabel";
 
@@ -92,7 +93,7 @@ export default function PatientView({ patient: p, initialTab }) {
         <div className="at-stack-05">
           <Breadcrumb noTrailingSlash>
             <BreadcrumbItem>
-              <NextLink href="/patients">Patients</NextLink>
+              <NextLink href="/v2/patients">Patients</NextLink>
             </BreadcrumbItem>
             <BreadcrumbItem isCurrentPage>{p.name}</BreadcrumbItem>
           </Breadcrumb>
@@ -562,11 +563,24 @@ function SleepTest({ p }) {
 /* ---------- Profile: everything else ---------- */
 
 function Profile({ p }) {
+  const { caregiver, history } = profileOf(p);
   return (
     <div className="at-stack-07">
       <section className="at-stack-03">
         <h2 className="at-heading">Contact</h2>
         <KeyValues rows={[["Date of birth", formatDate(p.dob)], ["Phone", p.phone], ["Email", p.email]]} />
+      </section>
+      <section className="at-stack-03">
+        <h2 className="at-heading">Caregiver</h2>
+        {caregiver ? (
+          <KeyValues rows={[["Name", caregiver.name], ["Relationship", caregiver.relation], ["Phone", caregiver.phone]]} />
+        ) : (
+          <p className="at-body">No caregiver on record.</p>
+        )}
+      </section>
+      <section className="at-stack-03">
+        <h2 className="at-heading">Medical history</h2>
+        <p className="at-body">{history}</p>
       </section>
       <section className="at-stack-03">
         <h2 className="at-heading">Referral</h2>

@@ -1,7 +1,7 @@
 "use client";
 
-// App frame: session, top bar, and the alerts shared by the bell, the dashboard banner and /alerts.
-// Alerts are worked out on the server (app/(app)/layout.js) and passed in.
+// App frame: session, top bar, and the alerts shared by the bell, the dashboard banner and /v2/alerts.
+// Alerts are worked out on the server (app/v2/(app)/layout.js) and passed in.
 // Alerts are for the clinic picked in the top bar. New = raised in the last 3 days and not yet read.
 
 import { createContext, useContext, useEffect, useMemo, useState } from "react";

@@ -158,7 +158,7 @@ export default function PatientsView({ patients: all, initialFilter }) {
       case "name": {
         const m = matches?.[p.id];
         const link = (
-          <Link href={`/patients/${p.id}`} onClick={(e) => { e.preventDefault(); e.stopPropagation(); router.push(`/patients/${p.id}`); }}>
+          <Link href={`/v2/patients/${p.id}`} onClick={(e) => { e.preventDefault(); e.stopPropagation(); router.push(`/v2/patients/${p.id}`); }}>
             {p.name}
           </Link>
         );
@@ -266,7 +266,7 @@ export default function PatientsView({ patients: all, initialFilter }) {
                       if (!patient) return null;
                       const { key, ...props } = getRowProps({ row });
                       return (
-                        <TableRow key={key} {...props} className="at-row-link" onClick={() => router.push(`/patients/${row.id}`)}>
+                        <TableRow key={key} {...props} className="at-row-link" onClick={() => router.push(`/v2/patients/${row.id}`)}>
                           {row.cells.map((cell) => (
                             <TableCell key={cell.id}>{renderCell(cell.info.header, patient)}</TableCell>
                           ))}

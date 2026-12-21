@@ -43,7 +43,7 @@ function maskPhone(phone) {
 const RESEND_SECONDS = 30;
 
 // simple: V1's login. Log in works with empty fields, no mobile code option, no demo account picker.
-export default function Login({ home = "/dashboard", simple = false }) {
+export default function Login({ home = "/v2/dashboard", simple = false }) {
   const router = useRouter();
   const [step, setStep] = useState("login");
   const [email, setEmail] = useState("");
