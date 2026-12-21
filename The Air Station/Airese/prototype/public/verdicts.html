@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Verdict copy review</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Montserrat:wght@400;600;700&display=swap" />
+<style>
+  /* Page chrome follows the viewer's theme; the cards are always the app's (night) colours. */
+  :root { --page: #E9EBF0; --ink: #1A1A1A; --muted: #5A5F69; --edge: #D3D6DE; --ok: #1E7A4C; --bad: #B3261E; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --page: #0A0D16; --ink: #F2F3F5; --muted: #A3AABB; --edge: #2A3244; --ok: #7FD8A8; --bad: #FFA49B; } }
+  :root[data-theme="dark"] { --page: #0A0D16; --ink: #F2F3F5; --muted: #A3AABB; --edge: #2A3244; --ok: #7FD8A8; --bad: #FFA49B; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--page); color: var(--ink); font-family: Inter, system-ui, sans-serif; }
+  main { max-width: 1200px; margin: 0 auto; padding: 40px 24px 64px; }
+  h1 { font: 700 28px/36px Montserrat, system-ui, sans-serif; margin: 0; }
+  .lede { color: var(--muted); max-width: 70ch; margin: 8px 0 32px; line-height: 1.5; }
+  .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(354px, 1fr)); gap: 32px; }
+  h2 { font: 600 20px/28px Montserrat, system-ui, sans-serif; margin: 0 0 4px; }
+  .when { color: var(--muted); font-size: 14px; margin: 0 0 16px; line-height: 1.5; }
+  .stack { display: flex; flex-direction: column; gap: 16px; }
+  .item { width: 100%; max-width: 354px; } /* the card's width on an iPhone 17 Pro */
+  .n { font-size: 12px; color: var(--muted); margin: 0 0 6px; }
+
+  /* The verdict card, as in the app (MellowVerdict + HeroBackground) */
+  .card { position: relative; overflow: hidden; border-radius: 20px; padding: 20px; color: #EEF1F7; }
+  .card::after { content: ''; position: absolute; inset: 0; pointer-events: none; }
+  .calm { background: linear-gradient(135deg, #1C3470, #19294E); }
+  .calm::after { background: radial-gradient(circle at 90% 0, rgba(157,180,255,.10), transparent 75%); }
+  .watch { background: linear-gradient(135deg, #3D2E3C, #19294E); }
+  .watch::after { background: radial-gradient(circle at 90% 0, rgba(244,182,95,.10), transparent 75%); }
+  .urgent { background: linear-gradient(135deg, #5A1C24, #2E1830); }
+  .urgent::after { background: radial-gradient(circle at 90% 0, rgba(255,90,79,.16), transparent 75%); }
+  .card h3 { font: 600 20px/28px Montserrat, system-ui, sans-serif; margin: 0; position: relative; }
+  .card p { font: 400 16px/24px Inter, system-ui, sans-serif; margin: 8px 0 0; position: relative; white-space: nowrap; }
+  .card button { position: relative; margin-top: 20px; width: 100%; min-height: 48px; border: 0; border-radius: 999px; font: 400 16px/20px Montserrat, system-ui, sans-serif; color: #0B1020; display: flex; align-items: center; justify-content: center; gap: 8px; }
+  .calm button { background: #A1B5F5; }
+  .watch button { background: #EDB972; }
+  .urgent button { background: #F4877B; }
+  /* Unusual night: the main button, and remedies as a round outlined button beside it */
+  .card .actions { position: relative; display: flex; gap: 8px; margin-top: 20px; }
+  .card .actions button { margin-top: 0; flex: 1; padding: 0 16px; }
+  .card .actions .round { flex: none; width: 48px; padding: 0; background: none; border: 1.5px solid #EDB972; }
+
+  .fit { font-size: 12px; margin: 6px 0 0; }
+  .fit.ok { color: var(--ok); }
+  .fit.bad { color: var(--bad); }
+  .card.over p { white-space: normal; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Verdict copy</h1>
+  <p class="lede">The verdict on each night’s report is about that night only, never a comparison with other nights. Each kind of night has five versions, which take turns from night to night. The kind of night is the higher of its Snore Score band and its breathing pauses band. The line under the headline must fit on one line. Under each card you can see whether it fits at the card’s real width. To change the copy, edit <code>prototype/public/verdicts.json</code>. The app reads the same file.</p>
+  <div class="cols" id="cols"></div>
+</main>
+<script>
+  var HEALING = 'M483-277 303-98q-17 19-43 19t-43-19L98-217q-19-17-18.5-42.5T98-303l178-179L98-662q-17-17-19.5-40.5T93-743l124-124q17.57-18 42.79-18Q285-885 303-867l180 180 179-180q18-18 43-17.5t43 17.5l119 119q17 18 17.5 43T867-662L688-482l179 179q18 17.57 18 42.79Q885-235 867-217L743-93q-17 17-40.5 14.5T662-98L483-277Zm28-251.21q11-11.21 11-27.79t-11-27.79Q500-595 483-595t-28 11.21q-11 11.21-11 27.79t11 27.79Q466-517 483-517t28-11.21ZM315-521l127-126-180-179-124 124 177 181Zm94 77q16.58 0 27.79-11T448-483q0-17-11.21-28T409-522q-16.58 0-27.79 11T370-483q0 17 11.21 28T409-444Zm102 62.79q11-11.21 11-27.79t-11-27.79Q500-448 483-448t-28 11.21q-11 11.21-11 27.79t11 27.79Q466-370 483-370t28-11.21ZM556-444q16.58 0 27.79-11T595-483q0-17-11.21-28T556-522q-16.58 0-27.79 11T517-483q0 17 11.21 28T556-444Zm-34 126 180 180 124-124-179-179-125 123ZM358-606Zm248 248Z'; // the Material "healing" icon, as in the app
+  var KINDS = [
+    { key: 'calm', name: 'Ordinary night', when: 'Blue card. Snore Score 0–35 and breathing pauses Rarely.', action: 'Record tonight', note: 'Record a few nights to see a pattern.' },
+    { key: 'watch', name: 'Moderate night', when: 'Warm card. The higher of the two is moderate: Snore Score 36–70, or breathing pauses Sometimes.', action: 'Talk to our sleep care team', secondary: 'Use a remedy' },
+    { key: 'urgent', name: 'Severe night', when: 'Wine card. The higher of the two is high: Snore Score 71+, or breathing pauses Often.', action: 'Talk to our sleep care team' },
+  ];
+  fetch('verdicts.json').then(function (r) { return r.json(); }).then(function (copy) {
+    var cols = document.getElementById('cols');
+    KINDS.forEach(function (k) {
+      var col = document.createElement('section');
+      col.innerHTML = '<h2></h2><p class="when"></p><div class="stack"></div>';
+      col.querySelector('h2').textContent = k.name;
+      col.querySelector('.when').textContent = k.when;
+      var stack = col.querySelector('.stack');
+      copy[k.key].forEach(function (v, i) {
+        var item = document.createElement('div');
+        item.className = 'item';
+        item.innerHTML = '<p class="n"></p><div class="card ' + k.key + '"><h3></h3><p></p><button type="button" tabindex="-1"></button></div><p class="fit"></p>';
+        item.querySelector('.n').textContent = 'Version ' + (i + 1);
+        item.querySelector('h3').textContent = v.headline;
+        item.querySelector('.card p').textContent = v.body;
+        item.querySelector('button').textContent = k.action;
+        if (k.secondary) {
+          var row = document.createElement('div');
+          row.className = 'actions';
+          row.appendChild(item.querySelector('button'));
+          row.insertAdjacentHTML('beforeend', '<button type="button" tabindex="-1" class="round" aria-label="' + k.secondary + '"><svg width="24" height="24" viewBox="0 -960 960 960"><path fill="#EDB972" d="' + HEALING + '"/></svg></button>');
+          item.querySelector('.card').appendChild(row);
+        }
+        if (k.note) item.querySelector('.card').insertAdjacentHTML('beforeend', '<div style="margin-top:12px;font-size:14px;line-height:22px;text-align:center">' + k.note + '</div>');
+        stack.appendChild(item);
+      });
+      cols.appendChild(col);
+    });
+    // One line or not, at the real width (the text area inside a 354 px card)
+    document.fonts.ready.then(function () {
+      document.querySelectorAll('.item').forEach(function (item) {
+        var card = item.querySelector('.card'), p = card.querySelector('p'), fit = item.querySelector('.fit');
+        var room = card.clientWidth - 40, chars = p.textContent.length;
+        var ok = p.scrollWidth <= room;
+        fit.className = 'fit ' + (ok ? 'ok' : 'bad');
+        fit.textContent = (ok ? 'Fits one line' : 'Too long: wraps to two lines') + ' · ' + chars + ' characters';
+        if (!ok) card.classList.add('over');
+      });
+    });
+  });
+</script>
+</body>
+</html>

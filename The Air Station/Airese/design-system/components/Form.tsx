@@ -114,9 +114,9 @@ export const FormInput = forwardRef<TextInput, InputProps>(function FormInput({ 
   );
 });
 
-/** Hairline between rows (horizontal), or between inputs in a row group (vertical). */
-export function FormDivider({ vertical }: { vertical?: boolean }) {
-  return <View style={vertical ? styles.dividerV : styles.dividerH} />;
+/** Hairline between rows. */
+export function FormDivider() {
+  return <View style={styles.dividerH} />;
 }
 
 const styles = StyleSheet.create({
@@ -134,6 +134,5 @@ const styles = StyleSheet.create({
     ...(Platform.OS === 'web' ? ({ outlineStyle: 'none' } as object) : null),
   },
   dividerH: { height: StyleSheet.hairlineWidth, backgroundColor: colors.divider, marginLeft: space.lg },
-  dividerV: { width: StyleSheet.hairlineWidth, backgroundColor: colors.divider, marginVertical: space.md },
   footer: { flexDirection: 'row', alignItems: 'flex-start', gap: space.xs, paddingHorizontal: space.xs, paddingTop: space.sm },
 });

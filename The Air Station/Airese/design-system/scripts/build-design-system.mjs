@@ -1,10 +1,13 @@
 /**
- * Builds the public design system page from the source, so it never drifts from the code:
+ * Builds the public design system from the source, so it never drifts from the code:
  * colours, type, spacing, corners and motion are read from design-system/theme; icons from Icon.tsx;
- * each component's description from its doc comment, and where it's used from v2's screens.
- * Brand assets (logo, app icon, illustrations) are read from v2/assets.
+ * each component's description from its doc comment, and where it's used from the prototype's screens.
+ * Brand assets (logo, app icon, illustrations) are read from prototype/assets.
  *
- *   npm run design-system (from Airese/)  →  preview-dist/design-system/index.html (+ img/)
+ * Screens and store images are committed in design-system/screens and store (capture-images.py makes them).
+ * The live components are the prototype's, built by prototype/scripts/build-storybook.mjs.
+ *
+ *   npm run design-system (from Airese/)  →  preview-dist/design-system/index.html (+ img/, screens/, store/, storybook.js)
  *
  * Published to GitHub Pages with the prototypes:
  * https://aud-nco.github.io/easmed/the-air-station/airese/design-system/
@@ -15,9 +18,9 @@ import { copyFileSync, mkdirSync, readFileSync, readdirSync, statSync, writeFile
 import { basename, join } from 'node:path';
 import { createHash } from 'node:crypto';
 
-// Paths are relative to Airese/, which holds design-system/, v1/ and v2/.
+// Paths are relative to Airese/, which holds design-system/ and prototype/.
 const root = decodeURIComponent(new URL('../..', import.meta.url).pathname);
-const APP = 'v2';
+const APP = 'prototype';
 const out = join(root, 'preview-dist/design-system');
 const REPO = 'https://github.com/AUD-NCO/easmed/blob/main/The%20Air%20Station/Airese';
 const read = (p) => readFileSync(join(root, p), 'utf8');
@@ -71,7 +74,6 @@ const preset = (name) => {
 const presets = [preset('slow'), preset('fast')];
 const ambient = Number(motionSrc.match(/ambient: \{ duration: (\d+)/)[1]);
 const attention = motionSrc.match(/attention: \{ duration: (\d+), rest: (\d+)/);
-const glint = motionSrc.match(/glint: \{ duration: (\d+), rest: (\d+)/);
 const stagger = Number(motionSrc.match(/stagger: (\d+)/)[1]);
 const hold = Number(motionSrc.match(/hold: (\d+)/)[1]);
 
@@ -86,7 +88,7 @@ const healthIcons = [...iconSrc.matchAll(/^\s+(\w+): \[(.+)\],$/gm)].map(([, nam
 // Components: first doc comment, exports, and the screens that render them.
 const files = [];
 const walk = (d) => readdirSync(join(root, d)).forEach((f) => (statSync(join(root, d, f)).isDirectory() ? walk(join(d, f)) : /\.tsx?$/.test(f) && files.push(join(d, f))));
-['design-system/components', `${APP}/src`, `${APP}/preview`, 'v1/src'].forEach(walk);
+['design-system/components', `${APP}/src`, `${APP}/preview`].forEach(walk);
 const sources = Object.fromEntries(files.map((f) => [f, read(f)]));
 const docOf = (src, name) => {
   // The doc comment right above the export, else the file's first one.
@@ -128,20 +130,18 @@ const BLURB = {
   "DetailPage": "Page template: back button (or none on a tab page), large title, subtitle with an optional tag, top-right control, sticky compact title on scroll, optional sticky footer.",
   "AmbientGradient": "The splash blues with two faint glows drifting across. Static with Reduce Motion.",
   "TabBar": "Floating two-tab bar for web and the preview. Native builds use the system tab bar.",
-  "Screen": "Background, safe areas and status bar for a full screen.",
   "Button": "Pill button, 48 pt. Primary: Breath fill. Quiet: text only. Mini: a small Midnight pill for banners and cards.",
   "IconButton": "Round 56 pt Breath button with an icon. Needs an accessibility label.",
   "InfoButton": "The (i) that opens an explanation.",
   "Avatar": "44 pt glassy circle with initials, or a person icon. Opens Profile. Exports titleControl, the look shared with the Reports calendar button.",
-  "ToggleChip": "Pill that switches on and off. Reads as a checkbox.",
-  "ChipGroup": "Wraps chips across lines.",
   "InlineLink": "A link inside a sentence (Terms and Privacy beside a checkbox).",
   "PromptBody": "PromptLayout's content inside a page that has its own header (a night with a recording problem).",
   "CountrySheet": "Searchable country list for the phone number, Singapore and Malaysia first.",
-  "HeroBackground": "The mood gradient and glow behind the verdict, shared by InsightCard and VerdictCard.",
-  "MailDemo": "v1, browser preview only. Stands in for the phone's mail app, open on the code email.",
+  "HeroBackground": "The mood gradient and glow behind the verdict.",
+  "MailDemo": "Browser preview only. Stands in for the phone's mail app, open on the code email.",
   "IconChoiceGrid": "Multi-select as a grid of round icons with labels, four to a row. Chosen: Breath ring and a check.",
   "IconStack": "A short row of overlapping round icons, fading out towards the end: what's chosen, at a glance.",
+  "CheckInCard": "What was logged in a night’s Bedtime check-in, as icons with their names. Left out when nothing was logged.",
   "CheckInBanner": "A small bright banner that opens something: one line of text, what's chosen as fading icons, a chevron.",
   "SettingSwitch": "A label (with an optional icon) and a switch. Greyed out when disabled.",
   "SegmentedControl": "iOS-style segmented control with a sliding Breath thumb.",
@@ -154,20 +154,16 @@ const BLURB = {
   "AboutYou": "Gender, age, height, weight and where you live as tiles; each opens a small sheet for that one question.",
   "FormInput": "A plain text input row.",
   "FormDivider": "Hairline between rows.",
+  "ShareUsage": "The Share usage analytics switch, the same in set-up and Profile. On by default.",
   "SettingRow": "Row with icon, title and detail. Chevron opens a page; an action pill acts in place.",
-  "Card": "Deep surface with optional title and (i).",
-  "InsightCard": "A plain-language takeaway. Tones: plain, hero (a no-data night), warm (what it means).",
-  "Spotlight": "A small Lamp star in a card's corner for something only Snoraire does (breathing pauses); a soft halo swells and fades now and then. Tap for the short story.",
   "VerdictActions": "The verdict's buttons, in the card and the sticky footer: the next step as a pill in the mood's colour, and optionally a round outlined icon button beside it (Unusual night: remedies).",
   "CareConfirmSheet": "Before a callback from a night's report: the Snoraire logo, that the night's data will be shared, then Request a call back or Not now.",
   "CareRequestSheet": "“Talk to our sleep care team”: one tap registers the request; this sheet thanks them and says when to expect a call.",
-  "RemediesSheet": "Remedies to try: a full-height sheet of the Morning check-in remedies by group, each with one plain line.",
-  "VerdictCard": "The night's verdict: headline, a sentence, one button by mood, and the week as a graph behind the words within a 7:1 contrast budget, drawn on load by a shine.",
+  "SetupGuideSheet": "Before recording: a photo (to come), three setup tips, Start recording and Don’t show again.",
+  "RemediesSheet": "Remedies to try: a full-height sheet of the check-in remedies by group, each with one plain line.",
   "DataCard": "Results card in two shapes, wide and square: label, visual or number, one line of insight.",
   "BigNumber": "The big number in a card. No small units.",
-  "ScoreSummary": "v1. One headline score as a full-width card: name, level and parts on the left, the ring on the right.",
-  "EmailCodeSheet": "v1. Email check: a short “Check your email” sheet, then six code boxes and Paste code.",
-  "ScoreTile": "Headline score: a ring with the number or an icon, the name, a level word, and a trend line when there's one to show.",
+  "EmailCodeSheet": "Email check: a short “Check your email” sheet, then six code boxes and Paste code.",
   "BottomSheet": "Sheet over a dimmed screen. Tap outside or drag down to close.",
   "ExplainSheet": "Short explanation in a sheet, with an optional action.",
   "TopSheet": "The bottom sheet's twin, dropping down from the top (the Reports calendar). Drag up or tap outside to close.",
@@ -177,45 +173,39 @@ const BLURB = {
   "SystemAlertHost": "Browser preview only: stands in for the iOS permission alert.",
   "RecordDial": "The record button in a ring of ticks. Tap to start.",
   "ListeningRing": "Stop button inside bars that move with the sound level.",
-  "TipCarousel": "A few one-line tips in a light frosted box, one at a time; swipe or tap the dashes.",
   "MonthCalendar": "A month of nights, each ringed by its Snore Score; ‹ › for months, tap the title for a month and year grid.",
   "SnoringChart": "The night’s sound level against a dB scale, with events marked above. Overview: tap to pick a moment. Explore: playhead, zoom.",
-  "NightTimeline": "Snoring bars, breathing ticks and an asleep line across the night; optional clip rings.",
   "ScoreRing": "Ring filled to a fraction, with an icon or number inside.",
-  "BenchmarkScale": "Bar of named zones, with markers for tonight and your usual.",
   "RampFill": "Fills a bar with the loudness ramp up to the colour its value reaches, like the score rings.",
   "HourlyBars": "Minutes or counts per hour of the night.",
-  "LoudnessBars": "How snoring split by loudness.",
-  "RecentNightsChart": "Last 7 nights as bars, with a line at your usual.",
   "ComparisonIndicator": "Trend arrow with words: more, about or less than usual.",
   "ClipPlayer": "Large clip player: waveform with pause and loud-breath marks, scrubber, play/pause.",
-  "AudioSnippet": "Compact clip row with play/pause and a small waveform.",
   "PrivacyFooter": "“Private by default” page footer: a large lock and one line.",
-  "HighlightTile": "v1. Breathing pauses on the report: the same blue card at every level, arriving with a flip, its ring breathing, with an (i) in the corner.",
-  "MellowSnoreTile": "v1. Snore Score on the report, beside Breathing pauses: a ring with the number, a level chip and Listen.",
-  "MellowVerdict": "v1. The night's verdict on the report: headline, a sentence and one button by mood, on softened mood colours with no graph.",
-  "ListenButton": "v1. Goes from a score to the sound behind it. On a severe night, on Breathing pauses, two lights run around its border and a small sound wave moves, then both rest.",
-  "BorderShine": "v1. A light that runs around a border: a bright head fading into a long Breath tail.",
-  "FlipLine": "v1. One muted line that takes turns between a few (Reports: length of recording, then its times).",
-  "CautionSheet": "v1. Before something that can't be undone: what goes, what stays, then keep or delete. Calm, not scary."
+  "HighlightTile": "Breathing pauses on the report: the same blue card at every level, arriving with a flip, its ring breathing, with an (i) in the corner.",
+  "MellowSnoreTile": "Snore Score on the report, beside Breathing pauses: a ring with the number, a level chip and Listen.",
+  "MellowVerdict": "The night's verdict on the report: headline, a sentence and one button by mood, on softened mood colours with no graph.",
+  "ListenButton": "Goes from a score to the sound behind it. On a severe night, on Breathing pauses, two lights run around its border and a small sound wave moves, then both rest.",
+  "BorderShine": "A light that runs around a border: a bright head fading into a long Breath tail.",
+  "FlipLine": "One muted line that takes turns between a few (Reports: length of recording, then its times).",
+  "CautionSheet": "Before something that can't be undone: what goes, what stays, then keep or delete. Calm, not scary."
 };
 
 const GROUPS = [
   ['Foundations', [['AppText'], ['Icon'], ['Logo']]],
-  ['Page structure and templates', [['PageTitle'], ['DetailPage'], ['PromptLayout'], ['PromptBody', 'PromptLayout'], ['AmbientGradient'], ['TabBar'], ['Screen']]],
-  ['Buttons and controls', [['Button'], ['IconButton'], ['InfoButton'], ['Avatar'], ['ToggleChip', 'ToggleChip'], ['ChipGroup', 'ToggleChip'], ['InlineLink', 'Checkbox'], ['IconChoiceGrid'], ['IconStack'], ['SettingSwitch', 'SettingRows'], ['SegmentedControl']]],
-  ['Forms and rows', [['FormGroup', 'Form'], ['FormTitle', 'Form'], ['FormInput', 'Form'], ['FormDivider', 'Form'], ['PhoneField'], ['CountrySheet', 'PhoneField'], ['Checkbox'], ['WheelPicker', 'Pickers'], ['RulerPicker', 'Pickers'], ['AboutYou'], ['SettingRow', 'SettingRows']]],
-  ['Cards', [['Card'], ['CheckInBanner'], ['VerdictCard'], ['VerdictActions', 'VerdictCard'], ['InsightCard'], ['HeroBackground', 'InsightCard'], ['DataCard'], ['BigNumber', 'DataCard'], ['ScoreSummary'], ['ScoreTile'], ['Spotlight']]],
-  ['Sheets and feedback', [['BottomSheet'], ['TopSheet'], ['ExplainSheet'], ['LargeSheet'], ['CareRequestSheet', 'CareRequest'], ['CareConfirmSheet', 'CareRequest'], ['RemediesSheet'], ['CautionSheet'], ['EmailCodeSheet'], ['MailDemo'], ['PermissionSheet'], ['Toast'], ['SystemAlertHost']]],
-  ['Recording', [['RecordDial'], ['ListeningRing'], ['TipCarousel']]],
-  ['Reports', [['MonthCalendar'], ['FlipLine'], ['HighlightTile', 'ReportTrio'], ['MellowSnoreTile', 'ReportTrio'], ['MellowVerdict', 'ReportTrio'], ['ListenButton'], ['BorderShine', 'ReportTrio']]],
-  ['Data visualisation', [['SnoringChart'], ['NightTimeline'], ['ScoreRing'], ['RampFill'], ['BenchmarkScale'], ['HourlyBars'], ['LoudnessBars'], ['RecentNightsChart'], ['ComparisonIndicator']]],
-  ['Audio', [['ClipPlayer'], ['AudioSnippet']]],
+  ['Page structure and templates', [['PageTitle'], ['DetailPage'], ['PromptLayout'], ['PromptBody', 'PromptLayout'], ['AmbientGradient'], ['TabBar']]],
+  ['Buttons and controls', [['Button'], ['IconButton'], ['InfoButton'], ['Avatar'], ['InlineLink', 'Checkbox'], ['IconChoiceGrid'], ['IconStack'], ['SettingSwitch', 'SettingRows'], ['SegmentedControl']]],
+  ['Forms and rows', [['FormGroup', 'Form'], ['FormTitle', 'Form'], ['FormInput', 'Form'], ['FormDivider', 'Form'], ['PhoneField'], ['CountrySheet', 'PhoneField'], ['Checkbox'], ['WheelPicker', 'Pickers'], ['RulerPicker', 'Pickers'], ['AboutYou'], ['SettingRow', 'SettingRows'], ['ShareUsage']]],
+  ['Cards', [['CheckInBanner'], ['VerdictActions'], ['HeroBackground'], ['DataCard'], ['BigNumber', 'DataCard']]],
+  ['Sheets and feedback', [['BottomSheet'], ['TopSheet'], ['ExplainSheet'], ['LargeSheet'], ['CareRequestSheet', 'CareRequest'], ['CareConfirmSheet', 'CareRequest'], ['RemediesSheet'], ['SetupGuideSheet'], ['CautionSheet'], ['EmailCodeSheet'], ['MailDemo'], ['PermissionSheet'], ['Toast'], ['SystemAlertHost']]],
+  ['Recording', [['RecordDial'], ['ListeningRing']]],
+  ['Reports', [['MonthCalendar'], ['FlipLine'], ['CheckInCard'], ['HighlightTile', 'ReportTrio'], ['MellowSnoreTile', 'ReportTrio'], ['MellowVerdict', 'ReportTrio'], ['ListenButton'], ['BorderShine']]],
+  ['Data visualisation', [['SnoringChart'], ['ScoreRing'], ['RampFill'], ['HourlyBars'], ['ComparisonIndicator']]],
+  ['Audio', [['ClipPlayer']]],
   ['Recording Details parts', [['PrivacyFooter']]],
 ];
 // Every exported component shows: anything not placed in GROUPS lands in "Other" (place it properly)
-// Not on the page: v1's temporary report layouts (Options 2 to 4), and a review tool that isn't product UI
-const NOT_ON_PAGE = ['ReportTrio', 'TallScoreTile', 'CompactVerdict', 'LoudPauses', 'SnoreRow', 'QuietVerdict', 'ReviewNote'];
+// Not on the page: a layout helper
+const NOT_ON_PAGE = ['ReportTrio'];
 const listed = new Set([...GROUPS.flatMap(([, items]) => items.map(([name]) => name)), ...NOT_ON_PAGE]);
 const unlisted = Object.entries(sources)
   .filter(([f]) => /(design-system|src)\/components\/[^/]+\.tsx$/.test(f))
@@ -231,7 +221,7 @@ const components = GROUPS.map(([group, items]) => ({
   items: items.map(([name, file = name]) => {
     const shared = `design-system/components/${file}.tsx`;
     const own = `${APP}/src/components/${file}.tsx`;
-    const path = shared in sources ? shared : own in sources ? own : `v1/src/components/${file}.tsx`; // v1-only components last
+    const path = shared in sources ? shared : own;
     const src = sources[path] ?? '';
     return { name, path, doc: BLURB[name] ?? docOf(src, name), used: usedIn(name) };
   }),
@@ -276,6 +266,15 @@ writeFileSync(join(root, 'design-system/swatches/loudness-ramp.svg'), gradSvg(lo
 for (const g of gradients) writeFileSync(join(root, `design-system/swatches/gradient-${kebab(g.name)}.svg`), gradSvg(g.stops));
 
 // ---------- Page ----------
+// Same structure as the Surge and Neufin design systems: a left panel with grouped links, one page per link.
+
+// Screens and store images are made by capture-images.py and committed; here they're only copied.
+for (const dir of ['screens', 'store']) {
+  mkdirSync(join(out, dir), { recursive: true });
+  for (const f of readdirSync(join(root, 'design-system', dir)).filter((n) => n.endsWith('.jpg'))) copyFileSync(join(root, 'design-system', dir, f), join(out, dir, f));
+}
+copyFileSync(join(root, 'prototype/assets/store/play-store-512.png'), join(out, 'store/play-store-512.png'));
+copyFileSync(join(root, 'prototype/assets/notification-icon.png'), join(out, 'img/notification-icon.png'));
 
 const contrast = (hex) => {
   const lum = (h) => {
@@ -286,25 +285,237 @@ const contrast = (hex) => {
   const b = lum('#0B1020');
   return ((Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05)).toFixed(1);
 };
+const css = (g) => `linear-gradient(180deg, ${g.stops.map((s) => `${s.color} ${s.offset * 100}%`).join(', ')})`;
+const gradient = Object.fromEntries(gradients.map((g) => [g.name, css(g)]));
 
-const swatch = (value, label, note, extra = '') => `
-  <figure class="swatch">
-    <div class="chip" style="background:${esc(value)}"></div>
-    <figcaption><b>${esc(label)}</b><code>${esc(value)}</code>${extra}<span>${esc(note)}</span></figcaption>
-  </figure>`;
-
-const roles = colorLines.filter((c) => !hexOf[c.name] || c.name !== c.ref);
+// Left panel. The id is the URL hash (#logo) and the id of its page below.
 const nav = [
-  ['colour', 'Colour'],
-  ['type', 'Typography'],
-  ['space', 'Spacing and corners'],
-  ['motion', 'Motion'],
-  ['icons', 'Icons'],
-  ['brand', 'Brand assets'],
-  ['store', 'App Store'],
-  ['components', 'Components'],
-  ['patterns', 'Patterns'],
-  ['a11y', 'Accessibility'],
+  ['Brand', [['overview', 'Overview'], ['logo', 'Logo'], ['colour', 'Colour'], ['typography', 'Typography'], ['space', 'Spacing and corners'], ['illustration', 'Illustration'], ['icons', 'Icons'], ['motion', 'Motion'], ['voice', 'Tone of voice'], ['a11y', 'Accessibility']]],
+  ['Product', [['screens', 'Screens'], ['components', 'Components'], ['store', 'App Store and Google Play']]],
+  ['Developers', [['tokens', 'Tokens'], ['all-components', 'All components'], ['patterns', 'Patterns']]],
+];
+const flatNav = nav.flatMap(([, items]) => items);
+const page = (id, body, lead = '') => {
+  const at = flatNav.findIndex(([x]) => x === id);
+  const [prev, next] = [flatNav[at - 1], flatNav[at + 1]];
+  return `<section class="page" id="${id}" tabindex="-1" aria-label="${flatNav[at][1]}">
+  <header class="page-head"><h1>${id === 'overview' ? 'Snoraire design system' : flatNav[at][1]}</h1>${lead ? `<p>${lead}</p>` : ''}</header>
+  ${body}
+  <nav class="pager" aria-label="Previous and next page">${prev ? `<a href="#${prev[0]}">← ${prev[1]}</a>` : '<span></span>'}${next ? `<a href="#${next[0]}">${next[1]} →</a>` : ''}</nav>
+</section>`;
+};
+const sec = (title, body, intro = '') => `<div class="sec"><h2>${title}</h2>${intro ? `<p class="intro">${intro}</p>` : ''}${body}</div>`;
+const cards = (items) => `<div class="cards">${items.map(([t, d]) => `<div><b>${t}</b>${d}</div>`).join('')}</div>`;
+const swatch = (value, name, note) => `<figure class="swatch"><div style="background:${esc(value)}"></div><figcaption><b>${esc(name)}</b>${value.startsWith('linear') ? '' : `<code>${esc(value)}</code>`}<span>${esc(note)}</span></figcaption></figure>`;
+const cap = (t) => t[0].toUpperCase() + t.slice(1);
+
+const phone = (file, title, text) => `
+      <figure class="shot"><div class="phone"><img src="screens/${file}.jpg" width="804" height="1748" alt="${esc(title)} screen" loading="lazy"></div><figcaption><b>${esc(title)}</b>${esc(text)}</figcaption></figure>`;
+
+const CHAPTERS = [
+  ['The first evening', '', [
+    ['walkthrough', 'Walkthrough', 'Three pages, one promise each. The phone is all you need.'],
+    ['microphone', 'Microphone', 'The reason comes before the permission, never after.'],
+    ['about-you', 'About you', 'Five short questions, one small sheet at a time.'],
+  ]],
+  ['Bedtime', '', [
+    ['home', 'Home', 'One button. One useful line above it.'],
+    ['recording', 'Recording', 'The ring moves with the sound in the room, so you can see it’s listening.'],
+    ['bedtime-check-in', 'Bedtime check-in', 'What may affect tonight, and any remedies.'],
+  ]],
+  ['The next morning', '', [
+    ['report-ordinary', 'The report', 'Two scores, one plain sentence, one next step.'],
+    ['night-in-sound', 'Your night in sound', 'The whole night on one line. Tap a moment to hear it.'],
+    ['calendar', 'Calendar', 'A ring for each recorded night, filled by its Snore Score.'],
+  ]],
+  ['When something goes wrong', '', [
+    ['no-space', 'Not enough space', 'Says how much is needed.'],
+    ['could-not-hear', 'Couldn’t hear clearly', 'The problem, the reason and the fix, in three short lines.'],
+    ['stopped', 'Stopped in the night', 'What was recorded is still saved.'],
+  ]],
+];
+
+// Live components: prototype/preview/storybook.tsx mounts one into each data-story slot.
+const story = (id, title, text) => `<article class="story"><div class="stage"><div data-story="${id}"></div></div><div class="about"><h3>${esc(title)}</h3>${text ? `<p>${esc(text)}</p>` : ''}</div></article>`;
+
+const STORE = [
+  ['1-record', 'Record your sleep with just your phone'],
+  ['2-start', 'One tap at bedtime'],
+  ['3-report', 'See your night, in plain words'],
+  ['4-listen', 'Hear what happened'],
+  ['5-private', 'Private. Recordings stay on your phone.'],
+];
+const storeRow = (shop) => STORE.map(([f, title]) => `<figure><img src="store/${shop}-${f}.jpg" alt="${esc(title)}" loading="lazy"><figcaption><a href="store/${shop}-${f}.jpg" download aria-label="Download: ${esc(title)}">Download</a></figcaption></figure>`).join('');
+
+const iconSvg = (i) => (i.d ? `<svg viewBox="0 -960 960 960" aria-hidden="true"><path d="${i.d}"/></svg>` : `<svg viewBox="0 0 48 48" aria-hidden="true">${i.paths.map((x) => `<path d="${x.d}"${x.evenodd ? ' fill-rule="evenodd" clip-rule="evenodd"' : ''}/>`).join('')}</svg>`);
+const allIcons = [...icons, ...healthIcons];
+const colourRow = (value, name, note) => `<tr><td><span class="dab" style="background:${esc(value)}"></span></td><td><code>${esc(name)}</code></td><td><code>${esc(value)}</code></td><td>${esc(note)}</td></tr>`;
+const roles = colorLines.filter((c) => !hexOf[c.name] || c.name !== c.ref);
+
+const styles = `
+  :root { ${palette.map((p) => `--${p.name}:${p.hex}`).join('; ')}; --line:rgba(179,189,211,.2); }
+  * { box-sizing:border-box; }
+  html, body { height:100%; margin:0; }
+  body { background:var(--midnight); color:var(--moon); font:400 16px/1.6 Inter, system-ui, sans-serif; }
+  h1,h2,h3,p,figure,ul,dl,dd { margin:0; }
+  h1,h2,h3 { font-family:Montserrat, system-ui, sans-serif; font-weight:600; }
+  h1 { font-size:40px; line-height:1.2; } h2 { font-size:24px; line-height:1.3; } h3 { font-size:18px; line-height:1.4; }
+  a { color:var(--breath); } b { font-weight:600; }
+  :focus-visible { outline:2px solid var(--breath); outline-offset:2px; border-radius:6px; } .page:focus { outline:0; }
+  code { font:13px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; color:var(--mist); }
+
+  .shell { display:grid; grid-template-columns:280px minmax(0,1fr); height:100%; }
+  .sidebar { display:flex; flex-direction:column; overflow-y:auto; background:var(--night); border-right:1px solid var(--line); }
+  .sidebar-top { padding:32px 24px 24px; border-bottom:1px solid var(--line); }
+  .sidebar-top a { display:inline-block; color:var(--moon); } .sidebar-top svg { height:28px; width:auto; display:block; }
+  .sidebar-top span { display:block; margin-top:12px; font-size:14px; color:var(--mist); }
+  .sidebar-nav { flex:1; padding:16px 12px 32px; }
+  .sidebar-nav div + div { margin-top:24px; padding-top:16px; border-top:1px solid var(--line); }
+  .sidebar-nav b { display:block; padding:8px 12px; }
+  .sidebar-nav a { display:block; min-height:32px; padding:4px 12px; border-left:4px solid transparent; border-radius:4px; color:var(--moon); text-decoration:none; }
+  .sidebar-nav a:hover { background:var(--midnight); }
+  .sidebar-nav a[aria-current] { background:var(--deep); border-left-color:var(--breath); font-weight:600; }
+  .sidebar-foot { padding:16px 24px; border-top:1px solid var(--line); font-size:14px; color:var(--mist); }
+  .menu { display:none; }
+  .content { overflow-y:auto; height:100%; }
+
+  .page { max-width:1120px; margin:0 auto; padding:64px 64px 48px; } .page[hidden] { display:none; }
+  .page-head { padding-bottom:32px; margin-bottom:48px; border-bottom:1px solid var(--line); }
+  .page-head p { margin-top:12px; font-size:18px; color:var(--mist); max-width:46rem; }
+  .sec { margin-bottom:64px; } .sec > h2 + * { margin-top:24px; } .sec > h2 + .intro { margin-top:8px; } .intro { color:var(--mist); max-width:46rem; } .intro + * { margin-top:24px; }
+  .pager { display:flex; justify-content:space-between; gap:24px; margin-top:64px; padding-top:24px; border-top:1px solid var(--line); } .pager a { padding:8px 0; }
+
+  .lockup { display:grid; grid-template-columns:2fr 3fr; margin-bottom:64px; border:1px solid var(--line); border-radius:24px; overflow:hidden; }
+  .lockup > :first-child { display:grid; place-items:center; min-height:240px; color:#fff; background:${gradient.splash}; } .lockup svg { width:150px; height:auto; }
+  .lockup p { align-self:center; padding:32px 48px; font:600 24px/1.4 Montserrat, sans-serif; }
+  .cards { display:grid; grid-template-columns:repeat(auto-fit, minmax(210px,1fr)); gap:16px; } .cards > div { background:var(--deep); border-radius:16px; padding:20px 24px; } .cards b { display:block; margin-bottom:4px; }
+  .swatches { display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:32px 16px; } .swatch > div { height:96px; border-radius:16px; border:1px solid var(--line); }
+  .swatch figcaption { display:flex; flex-direction:column; gap:2px; padding-top:12px; font-size:14px; } .swatch b { font-size:16px; } .swatch span { color:var(--mist); } .swatch code { overflow-wrap:anywhere; }
+  .ramp { height:40px; border-radius:12px; margin-bottom:24px; background:linear-gradient(90deg, ${loudness.map((l) => l.hex).join(', ')}); }
+  .logos { display:grid; gap:16px; grid-template-columns:repeat(3, minmax(0,1fr)); } .logos > div { border-radius:16px; min-height:240px; display:grid; place-items:center; padding:24px; } .logos svg { width:100%; height:auto; display:block; }
+  .art { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:32px 16px; } .art img { width:100%; aspect-ratio:1; object-fit:cover; display:block; border-radius:16px; } .art figcaption { padding-top:12px; font-size:14px; color:var(--mist); }
+  .named { display:grid; grid-template-columns:repeat(auto-fill, minmax(128px,1fr)); gap:28px 12px; } .named svg { width:28px; height:28px; fill:var(--moon); display:block; margin-bottom:8px; } .named code { overflow-wrap:anywhere; }
+  .bar { height:16px; border-radius:4px; background:var(--breath); } .corner { width:64px; height:64px; background:var(--deep); border:1px solid var(--breath); }
+  .demo { display:grid; grid-template-columns:120px 1fr; gap:16px; margin-top:16px; }
+  .demo button, .menu { min-height:48px; padding:0 20px; border:0; border-radius:999px; background:var(--breath); color:var(--midnight); font:400 16px Montserrat, sans-serif; cursor:pointer; }
+  .track { height:48px; border-radius:999px; background:var(--deep); overflow:hidden; position:relative; } .dot { position:absolute; top:10px; left:10px; width:28px; height:28px; border-radius:50%; background:var(--breath); }
+  .scroll { overflow-x:auto; } table { width:100%; border-collapse:collapse; } th, td { text-align:left; padding:12px 16px 12px 0; border-bottom:1px solid var(--line); vertical-align:top; } th { color:var(--mist); font-weight:400; }
+  .small { font-size:14px; } .dab { display:block; width:40px; height:24px; border-radius:6px; border:1px solid var(--line); } s { color:var(--mist); }
+
+  .row { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:32px; }
+  .phone { max-width:280px; background:var(--night); border-radius:44px; padding:8px; box-shadow:0 0 0 1px #4A5266; } .phone img { display:block; width:100%; height:auto; border-radius:36px; }
+  .shot figcaption { padding-top:16px; font-size:14px; color:var(--mist); max-width:280px; } .shot b { display:block; font-size:16px; color:var(--moon); }
+  .stories { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:40px 16px; align-items:start; }
+  .story { min-width:0; } .stage { background:var(--night); border:1px solid var(--line); border-radius:24px; padding:28px 20px; min-height:200px; display:grid; align-items:center; justify-items:center; } .stage > div { width:100%; max-width:380px; min-width:0; }
+  .about { padding-top:16px; } .about p { font-size:14px; color:var(--mist); }
+  .shop { display:grid; grid-template-columns:repeat(5, minmax(0,1fr)); gap:16px; } .shop img, .feature img { width:100%; height:auto; display:block; border-radius:16px; box-shadow:0 0 0 1px var(--line); }
+  .shop a, .feature a { display:inline-block; padding:10px 0; font-size:14px; } .play { display:grid; grid-template-columns:minmax(0,1fr) 200px; gap:16px; margin-bottom:16px; }
+  .ai.notify { border-radius:50%; background:#225ED8 url(img/notification-icon.png) center/56px no-repeat; } .ai.bar-icon { border-radius:16px; background:var(--night) url(img/notification-icon.png) center/24px no-repeat; border:1px solid var(--line); } .after { margin-top:12px; font-size:14px; }
+  .feature img.layer { background:var(--deep); }
+  .store-icon { width:200px; margin-bottom:16px; }
+  .appicons { display:flex; flex-wrap:wrap; gap:24px; } .appicons figure { width:112px; font-size:14px; color:var(--mist); } .appicons figcaption { margin-top:8px; }
+  .ai { width:112px; height:112px; display:block; } .ai.ios { border-radius:22.37%; }
+  .ai.android { background-image:url(img/android-icon-foreground.png), url(img/android-icon-background.png); background-size:150%, 150%; background-position:center; }
+  .ai.themed { background:#3C465A url(img/android-icon-monochrome.png) center/150%; border-radius:50%; }
+
+  @media (max-width:900px) {
+    .shell { grid-template-columns:minmax(0,1fr); }
+    .sidebar { position:fixed; inset:0 auto 0 0; width:280px; z-index:5; visibility:hidden; transform:translateX(-100%); transition:transform .3s, visibility .3s; } .menu-open .sidebar { transform:none; visibility:visible; }
+    .menu { display:block; position:fixed; top:12px; right:12px; z-index:6; }
+    .page { padding:72px 16px 32px; } h1 { font-size:32px; }
+    .lockup, .stories, .logos { grid-template-columns:minmax(0,1fr); } .lockup p { padding:24px; font-size:20px; } .swatches, .art { grid-template-columns:repeat(2, minmax(0,1fr)); }
+    .stage { padding:24px 10px; } .play { grid-template-columns:minmax(0,1fr); } .play .feature + .feature img, .store-icon img { width:120px; }
+    td[style*='240px'] { width:36% !important; }
+    .row, .shop { display:flex; overflow-x:auto; gap:16px; padding:2px 2px 12px; } .row > *, .shop > * { flex:0 0 240px; }
+  }
+  @media (prefers-reduced-motion:reduce) { .sidebar { transition:none; } }`;
+
+// The launcher cuts one adaptive icon to its own shape; themed icons use the monochrome layer.
+const androidIcons = `<figure><span class="ai android" style="border-radius:50%" role="img" aria-label="Android icon, circle"></span><figcaption>Android, circle</figcaption></figure>
+    <figure><span class="ai android" style="border-radius:32%" role="img" aria-label="Android icon, rounded"></span><figcaption>Android, rounded</figcaption></figure>
+    <figure><span class="ai android" style="border-radius:50% 50% 50% 14%" role="img" aria-label="Android icon, teardrop"></span><figcaption>Android, teardrop</figcaption></figure>
+    <figure><span class="ai themed" role="img" aria-label="Android themed icon"></span><figcaption>Android, themed</figcaption></figure>`;
+const androidLayers = [['foreground', 'Foreground'], ['background', 'Background'], ['monochrome', 'Monochrome']];
+
+const illustrations = [['1-hear.jpg', 'Onboarding: record your sleep'], ['2-private.jpg', 'Onboarding: private'], ['3-pattern.jpg', 'Onboarding: when to get checked'], ['microphone.png', 'Microphone permission'], ['notifications.png', 'Notifications permission'], ['update.png', 'App update'], ['space.png', 'Not enough space'], ['start.png', 'Couldn’t start recording'], ['faint.png', 'Couldn’t hear clearly'], ['stopped.png', 'Stopped in the night'], ['app-closed.png', 'Paused: another app closed Snoraire']];
+
+const pages = [
+  page('overview', `
+  <div class="lockup"><div>${logo('snoraire-logo.svg')}</div><p>Snoraire shows people what happened while they slept and helps them decide what to do next.</p></div>
+  ${sec('What Snoraire is', cards([['Private by default', 'Start at home, before any clinic, test or insurance question.'], ['Nothing extra to buy', 'Your phone does the work. No watch, ring or mat.'], ['Evidence you can hear', 'The night becomes short moments you can play back.'], ['A clearer next step', 'Know when to keep watching, when to share, and when to get checked.']]), 'A phone app by Easmed, for people in Singapore and Malaysia who think it’s just snoring. It records the night, finds snoring and breathing pauses, and explains them in plain words.')}
+  ${sec('The journey', `<div class="scroll"><table><tbody>${[['Dismissal', 'It’s just snoring.'], ['Curiosity', 'What does my night sound like?'], ['Evidence', 'I can hear it.'], ['Understanding', 'So that’s what it means.'], ['Concern', 'It keeps happening.'], ['Action', 'I should get this checked.']].map(([a, b]) => `<tr><td style="width:240px"><b>${a}</b></td><td>${b}</td></tr>`).join('')}</tbody></table></div>`, 'Each step needs its own message. Jumping straight to fear makes people delete the app.')}
+  <p><a href="../prototype/">Open the prototype</a></p>`),
+
+  page('logo', `
+  ${sec('Colours', `<div class="logos">
+    <div style="background:${gradient.splash};color:#fff"><div style="width:130px">${logo('snoraire-logo.svg')}</div></div>
+    <div style="border:1px solid var(--line);color:var(--moon)"><div style="width:130px">${logo('snoraire-logo.svg')}</div></div>
+    <div style="background:var(--deep);color:var(--mist)"><div style="width:210px">${logo('snoraire-logo-hori.svg')}</div></div></div>`, 'White on the splash gradient, Moon on dark, Mist when it signs off a page.')}
+  ${sec('App icon', `<div class="appicons">
+    <figure><img class="ai ios" src="img/icon.png" alt="App icon on iPhone"><figcaption>iPhone</figcaption></figure>
+    ${androidIcons}</div>`)}
+  ${sec('Downloads', '<p><a href="img/snoraire-logo.svg" download>Stacked logo, white SVG</a><br><a href="img/snoraire-logo-hori.svg" download>Horizontal logo, white SVG</a></p>')}`),
+
+  page('colour', `
+  ${sec('Palette', `<div class="swatches">${palette.map((p) => swatch(p.hex, cap(p.name), p.note)).join('')}</div>`)}
+  ${sec('Loudness', `<div class="ramp" role="img" aria-label="Loudness, from cyan through yellow and orange to red"></div><div class="swatches">${loudness.map((l) => swatch(l.hex, { light: 'Light', moderate: 'Moderate', loud: 'Loud', veryLoud: 'Very loud' }[l.name] ?? l.name, '')).join('')}</div>`, 'Charts only, never text or buttons.')}
+  ${sec('Gradients', `<div class="swatches">${gradients.map((g) => swatch(css(g), ...({ splash: ['Splash', 'Splash, Home, Recording'], hero: ['Ordinary night', 'Verdict card'], heroWatch: ['Moderate night', 'Verdict card'] }[g.name] ?? ['Severe night', 'Verdict card']))).join('')}</div>`)}`, 'Night, with one warm light.'),
+
+  page('typography', `
+  ${sec('Fonts', cards([['<span style="font:600 32px/1.4 Montserrat">Montserrat</span>', 'Titles and buttons'], ['<span style="font:400 32px/1.4 Inter">Inter</span>', 'Everything you read']]))}
+  ${sec('Sizes', `<div class="scroll"><table><tbody>${typeScale.map((t) => `<tr><td style="width:150px">${esc(t.name)}<br><span class="small" style="color:var(--mist)">${t.size} / ${t.lh}</span></td><td style="font:${t.weight} ${t.size}px/${t.lh}px ${t.family}, sans-serif">You snored for 42 minutes</td><td class="small" style="color:var(--mist)">${esc(t.note)}</td></tr>`).join('')}</tbody></table></div>`)}`),
+
+  page('space', `
+  ${sec('Spacing', `<div class="scroll"><table><tbody>${space.map((x) => `<tr><td style="width:120px">${x.name}</td><td style="width:60px">${x.value}</td><td><div class="bar" style="width:${x.value * 4}px"></div></td></tr>`).join('')}</tbody></table></div>`)}
+  ${sec('Corners', `<div class="swatches">${radius.map((r) => `<figure><div class="corner" style="border-radius:${Math.min(r.value, 32)}px"></div><figcaption style="padding-top:12px"><b>${r.name}</b> ${r.value}<br><span class="small" style="color:var(--mist)">${esc(r.note)}</span></figcaption></figure>`).join('')}</div>`)}`),
+
+  page('illustration', `<div class="art">${illustrations.map(([f, t]) => `<figure><img src="img/${f}" alt="" loading="lazy"><figcaption>${t}</figcaption></figure>`).join('')}</div>`, 'Glowing line art on a deep blue sphere, with warm Lamp highlights.'),
+
+  page('icons', `<div class="named">${allIcons.map((i) => `<div>${iconSvg(i)}<code>${i.name}</code></div>`).join('')}</div>`, 'Material Symbols, outlined. Health Icons for what Material doesn’t have.'),
+
+  page('motion', `
+  ${sec('Two speeds', presets.map((p) => `<div class="demo"><button type="button" data-d="${p.duration}" data-e="cubic-bezier(${p.easeInOut})">${cap(p.name)}</button><div class="track"><div class="dot"></div></div></div>`).join(''), 'Slow for arriving, fast for opening and closing.')}`, 'Everything starts and lands softly. No bounce.'),
+
+  page('voice', `
+  ${sec('Principles', `<div class="scroll"><table><thead><tr><th></th><th>Avoid</th><th>Use</th></tr></thead><tbody>${[['Plain', '17 respiratory events detected.', 'Your breathing was interrupted 17 times last night.'], ['Factual', 'You may have sleep apnoea.', 'Your breathing paused often last night.'], ['Calm', 'Poor sleep detected.', 'Last night was more broken than usual.'], ['Useful', 'Consult a doctor immediately.', 'Hear what happened at 2:14 am.']].map(([a, b, c]) => `<tr><td><b>${a}</b></td><td><s>${b}</s></td><td>${c}</td></tr>`).join('')}</tbody></table></div>`)}
+  ${sec('Moments', `<div class="scroll"><table><tbody>${[['First open', 'Let’s find out what happens while you sleep.'], ['A good night', 'A steadier night.'], ['A recording', '2:14 am. 40 seconds. Have a listen.'], ['Sharing with a partner', 'Here’s what last night sounded like.'], ['Couldn’t hear', 'Couldn’t hear clearly. Put your phone closer to the bed.'], ['Getting better', 'Your breathing was steadier this week.']].map(([a, b]) => `<tr><td style="width:240px">${a}</td><td>${b}</td></tr>`).join('')}</tbody></table></div>`)}
+  ${sec('Off limits', cards([['Diagnosing', 'We describe the night.'], ['Blaming', 'Not weight, age or drinking.'], ['Comparing people', '“Usual” means your own nights.'], ['Badges or streaks', 'Sleep isn’t a contest.'], ['Inventing urgency', 'No scary warnings.'], ['Overclaiming', 'Only what we can detect.']]))}`, 'Words a sleepy person understands at 6 am.'),
+
+  page('a11y', cards([['Contrast', '7:1 for text, 3:1 for icons and chart marks.'], ['Touch targets', '44 pt or larger.'], ['Text size', '12 pt minimum. Scales to 200%.'], ['Not colour alone', 'Words for levels, shapes for chart events.'], ['Gestures', 'A tap alternative for every one.'], ['Reduce Motion', 'Always respected.']]), 'WCAG 2.2 AAA.'),
+
+  page('screens', CHAPTERS.map(([title, , shots]) => sec(title, `<div class="row">${shots.map((x) => phone(...x)).join('')}</div>`)).join(''), 'In the order people meet them.'),
+
+  page('components', `
+  ${sec('Report', `<div class="stories">${story('three-nights', 'Scores and verdict', 'Switch between the three kinds of night.')}${story('night-in-sound', 'Your night in sound', 'Pick a moment, then press play. Playback is simulated.')}${story('calendar', 'Calendar', 'A ring for each night, filled by its Snore Score.')}${story('snoring', 'Data card', 'One number and the hours behind it.')}</div>`)}
+  ${sec('Recording', `<div class="stories">${story('record-dial', 'Record button', 'Tap to start.')}${story('listening-ring', 'Listening ring', 'Bars move with the sound in the room.')}${story('check-in', 'Check-in', 'What you choose shows in the banner.')}</div>`)}
+  ${sec('Buttons and controls', `<div class="stories">${story('buttons', 'Buttons', 'Blue by default, amber on a moderate night, coral on a severe one.')}${story('small-buttons', 'Icon button, avatar and info', '')}${story('tabs', 'Tab bar', '')}</div>`)}
+  ${sec('Forms and settings', `<div class="stories">${story('form', 'Text field and checkbox', '')}${story('switches', 'Setting rows', '')}${story('ruler', 'Ruler', 'Height and weight.')}${story('wheel', 'Wheel', 'Date of birth.')}${story('privacy', 'Privacy footer', '')}</div>`)}`, 'Live from the app, with sample data.'),
+
+  page('store', `
+  ${sec('App Store', `<figure class="feature store-icon"><img src="img/icon.png" alt="App Store icon" loading="lazy" style="border-radius:22.37%"><figcaption><a href="img/icon.png" download="app-store-icon-1024.png" aria-label="Download the App Store icon">Download</a></figcaption></figure><div class="shop">${storeRow('app-store')}</div>`, 'Icon 1024 × 1024 (Apple rounds the corners), iPhone screenshots 1320 × 2868.')}
+  ${sec('Google Play', `<div class="play"><figure class="feature"><img src="store/play-feature.jpg" alt="Feature graphic" loading="lazy"><figcaption><a href="store/play-feature.jpg" download aria-label="Download the feature graphic">Download</a></figcaption></figure><figure class="feature"><img src="store/play-store-512.png" alt="Google Play icon" loading="lazy" style="border-radius:20%"><figcaption><a href="store/play-store-512.png" download aria-label="Download the Google Play icon">Download</a></figcaption></figure></div><div class="shop">${storeRow('play-store')}</div>`, 'Feature graphic 1024 × 500, icon 512, phone screenshots 1080 × 1920.')}
+  ${sec('Android home screen', `<div class="appicons">${androidIcons}</div>`, 'One adaptive icon. Each phone cuts it to its own shape.')}
+  ${sec('Android icon files', `<div class="appicons">${androidLayers.map(([f, t]) => `<figure class="feature"><img class="layer" src="img/android-icon-${f}.png" alt="${t} layer" loading="lazy"><figcaption>${t}<br><a href="img/android-icon-${f}.png" download aria-label="Download the ${t.toLowerCase()} layer">Download</a></figcaption></figure>`).join('')}</div>`, 'Three layers, 1024 × 1024. Android combines the foreground and background, and tints the monochrome one for themed icons.')}
+  ${sec('Android notification icon', `<div class="appicons"><figure class="feature"><span class="ai notify" role="img" aria-label="Notification icon, white on blue"></span><figcaption>In a notification</figcaption></figure><figure class="feature"><span class="ai bar-icon" role="img" aria-label="Notification icon in the status bar"></span><figcaption>In the status bar</figcaption></figure></div><p class="after"><a href="img/notification-icon.png" download>Download</a></p>`, 'White on transparent, 96 × 96. Android puts it on the splash blue, #225ED8.')}`),
+
+  page('tokens', `
+  ${sec('Colour', `<div class="scroll small"><table><thead><tr><th></th><th>Token</th><th>Value</th><th>Use</th></tr></thead><tbody>
+    ${palette.map((p) => colourRow(p.hex, p.name, `${p.note}${Number(contrast(p.hex)) >= 3 ? ` · ${contrast(p.hex)}:1 on Midnight` : ''}`)).join('')}
+    ${roles.map((c) => colourRow(c.value, c.name, c.note || (c.ref ? `= ${c.ref}` : ''))).join('')}
+    ${loudness.map((l) => colourRow(l.hex, `loudness.${l.name}`, 'Charts only')).join('')}
+    ${gradients.map((g) => colourRow(css(g), `gradients.${g.name}`, '')).join('')}</tbody></table></div>`)}
+  ${sec('Layout', `<div class="scroll small"><table><tbody>${space.map((x) => `<tr><td><code>space.${x.name}</code></td><td>${x.value}</td><td>${esc(x.note)}</td></tr>`).join('')}${radius.map((r) => `<tr><td><code>radius.${r.name}</code></td><td>${r.value}</td><td>${esc(r.note)}</td></tr>`).join('')}
+    <tr><td><code>TAB_BAR_CLEARANCE</code></td><td>96</td><td>Room under the floating tab bar</td></tr></tbody></table></div>`)}
+  ${sec('Motion', `<div class="scroll small"><table><tbody>
+    ${presets.map((p) => `<tr><td><code>motion.${p.name}</code></td><td>${p.duration} ms</td><td>easeOut <code>${p.easeOut}</code><br>easeIn <code>${p.easeIn}</code><br>easeInOut <code>${p.easeInOut}</code></td></tr>`).join('')}
+    <tr><td><code>motion.ambient</code></td><td>${ambient} ms</td><td>Gradient drift, breathing</td></tr>
+    <tr><td><code>motion.attention</code></td><td>${attention[1]} ms, rest ${attention[2]} ms</td><td>Light round the record ring</td></tr>
+    <tr><td><code>motion.stagger</code></td><td>${stagger} ms</td><td>Delay between steps</td></tr>
+    <tr><td><code>motion.hold</code></td><td>${hold} ms</td><td>How long a passing message stays</td></tr></tbody></table></div>`)}`),
+
+  page('all-components', components.map((g) => sec(g.group, `<div class="scroll small"><table><tbody>${g.items.map((c) => `<tr><td style="width:200px"><a href="${REPO}/${c.path}">${c.name}</a></td><td>${esc(c.doc)}${c.used.length ? '' : ' (not used yet)'}</td></tr>`).join('')}</tbody></table></div>`)).join(''), `${components.reduce((n, g) => n + g.items.length, 0)} components, linked to their code.`),
+
+  page('patterns', `<div class="scroll"><table><tbody>${[['Levels of detail', 'Page, then a small sheet for “why?”, then a large sheet for “more”.'], ['Pages from a row', 'Back names where it goes.'], ['Editing', 'Changes save on Save. Back discards them.'], ['Destructive actions', 'Confirm in a sheet, then a toast.'], ['Permissions', 'Ask in onboarding, then again in context.'], ['Empty states', 'A heading and one sentence on what to do.'], ['Charts', 'A sentence above, shapes in the legend, a text alternative.'], ['Home banner', 'One message at a time, by priority.'], ['Graphs behind text', 'Text keeps 7:1 at the brightest point.']].map(([a, b]) => `<tr><td style="width:240px"><b>${a}</b></td><td>${b}</td></tr>`).join('')}</tbody></table></div>`),
 ];
 
 const html = `<!doctype html>
@@ -312,400 +523,61 @@ const html = `<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Snoraire Design System</title>
-<meta name="description" content="Tokens, type, motion, icons, brand assets and React Native components used to build Snoraire.">
+<title>Snoraire design system</title>
+<link rel="icon" href="img/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
-<style>
-  :root { --night:#05070F; --midnight:#0B1020; --deep:#19294E; --mist:#B3BDD3; --moon:#EEF1F7; --breath:#A1B5F5; --lamp:#EDB972; --line:rgba(179,189,211,.18); }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-  body { margin:0; background:var(--midnight); color:var(--moon); font:400 16px/1.6 Inter, system-ui, sans-serif; }
-  h1,h2,h3,.title-font { font-family:Montserrat, system-ui, sans-serif; }
-  a { color:var(--breath); }
-  a:focus-visible, summary:focus-visible { outline:2px solid var(--breath); outline-offset:3px; border-radius:4px; }
-  code { font:13px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; color:var(--mist); }
-  h1,h2,h3 { font-weight:600; margin:0; }
-  h1 { font-size:40px; line-height:1.15; }
-  h2 { font-size:28px; line-height:1.25; margin-bottom:8px; }
-  h3 { font-size:20px; line-height:1.4; margin:40px 0 12px; }
-  p { margin:0 0 12px; }
-  .muted { color:var(--mist); }
-  .wrap { max-width:1120px; margin:0 auto; padding:0 16px; }
-  header.top { padding:56px 0 40px; border-bottom:1px solid var(--line); }
-  header.top .wrap, footer .wrap { max-width:1400px; } /* lines up with the contents menu below */
-  header.top .brand { display:flex; align-items:center; gap:20px; margin-bottom:28px; color:var(--moon); }
-  header.top .brand svg { width:64px; height:auto; }
-  header.top .lead { font-size:18px; max-width:720px; color:var(--mist); }
-  .links { display:flex; flex-wrap:wrap; gap:8px 20px; margin-top:20px; font-size:14px; }
-  /* Wide screens: the contents on the left, built from the headings (script below). Narrow: the top bar. */
-  .layout { max-width:1400px; margin:0 auto; padding:0 16px; display:grid; grid-template-columns:240px minmax(0,1fr); gap:40px; }
-  .layout > main.wrap { max-width:none; margin:0; padding:0; min-width:0; }
-  aside.side { position:sticky; top:0; align-self:start; max-height:100vh; overflow-y:auto; padding:32px 12px 48px 0; border-right:1px solid var(--line); scrollbar-width:thin; }
-  aside.side ul { list-style:none; margin:0; padding:0; }
-  aside.side a { display:block; padding:6px 10px; border-radius:8px; color:var(--mist); text-decoration:none; font-size:14px; line-height:1.4; }
-  aside.side a:hover { color:var(--moon); }
-  aside.side a.on { color:var(--breath); background:rgba(157,180,255,.1); }
-  aside.side > ul > li { margin-bottom:6px; }
-  aside.side > ul > li > a { color:var(--moon); font-weight:600; }
-  aside.side li ul { margin:2px 0 6px 10px; padding-left:8px; border-left:1px solid var(--line); }
-  aside.side li ul a { font-size:13px; padding:4px 10px; }
-  @media (min-width:961px) { nav.toc { display:none; } }
-  @media (max-width:960px) { .layout { display:block; } aside.side { display:none; } }
-  nav.toc { position:sticky; top:0; z-index:5; background:rgba(11,16,32,.92); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); border-bottom:1px solid var(--line); }
-  nav.toc ul { list-style:none; margin:0; padding:0 16px; display:flex; gap:4px; overflow-x:auto; max-width:1120px; margin:0 auto; scrollbar-width:none; }
-  nav.toc a { display:block; padding:12px 12px; min-height:44px; color:var(--mist); text-decoration:none; font-size:14px; white-space:nowrap; }
-  nav.toc a:hover { color:var(--moon); }
-  section { padding:64px 0 24px; border-bottom:1px solid var(--line); scroll-margin-top:48px; }
-  section h3 { scroll-margin-top:24px; }
-  .rules { display:grid; gap:12px; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); margin-top:24px; }
-  .rule { background:var(--deep); border-radius:16px; padding:16px 20px; font-size:14px; }
-  .rule b { display:block; font-size:16px; margin-bottom:4px; }
-  .grid { display:grid; gap:16px; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); }
-  .swatch { margin:0; background:var(--deep); border-radius:16px; overflow:hidden; }
-  .swatch .chip { height:88px; border-bottom:1px solid var(--line); }
-  .swatch figcaption { padding:12px 16px 16px; display:flex; flex-direction:column; gap:2px; font-size:14px; }
-  .swatch figcaption span { color:var(--mist); }
-  .swatch .ratio { font-size:12px; color:var(--mist); }
-  .ramp { display:flex; border-radius:12px; overflow:hidden; height:56px; margin:8px 0 12px; }
-  .ramp div { flex:1; }
-  table { width:100%; border-collapse:collapse; font-size:14px; }
-  th, td { text-align:left; padding:12px 12px; border-bottom:1px solid var(--line); vertical-align:top; }
-  th { color:var(--mist); font-weight:400; font-size:12px; text-transform:uppercase; letter-spacing:1px; }
-  .scroll { overflow-x:auto; }
-  .specimen td:first-child { white-space:nowrap; }
-  .space-bar { height:16px; background:var(--breath); border-radius:4px; }
-  .radius-box { width:72px; height:72px; background:var(--deep); border:1px solid var(--breath); }
-  .demo { display:flex; align-items:center; gap:16px; }
-  .track { position:relative; height:44px; background:var(--deep); border-radius:999px; flex:1; overflow:hidden; }
-  .dot { position:absolute; top:8px; left:8px; width:28px; height:28px; border-radius:50%; background:var(--breath); }
-  .demo button { min-height:44px; padding:0 20px; border-radius:999px; border:0; background:var(--breath); color:var(--midnight); font:400 16px Montserrat, sans-serif; cursor:pointer; }
-  .icons { display:grid; gap:8px; grid-template-columns:repeat(auto-fill,minmax(120px,1fr)); }
-  .icon { background:var(--deep); border-radius:12px; padding:16px 8px 12px; text-align:center; }
-  .icon svg { width:32px; height:32px; fill:var(--moon); }
-  .icon code { display:block; margin-top:8px; font-size:11.5px; word-break:break-all; }
-  .logos { display:grid; gap:16px; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); }
-  .logo-tile { border-radius:16px; padding:40px 24px; display:flex; align-items:center; justify-content:center; min-height:200px; }
-  .logo-tile svg { width:100%; height:auto; display:block; }
-  .images { display:grid; gap:16px; grid-template-columns:repeat(auto-fill,minmax(180px,1fr)); }
-  .images figure { margin:0; }
-  .images img { width:100%; border-radius:16px; display:block; background:var(--deep); }
-  /* App icons, as each platform shows them */
-  .appicons { display:flex; flex-wrap:wrap; gap:24px 32px; align-items:flex-start; }
-  .appicons figure { margin:0; width:120px; }
-  .appicons figcaption { margin-top:8px; font-size:13px; color:var(--mist); }
-  .appicons .group { display:flex; flex-direction:column; gap:12px; }
-  .appicons .group > b { font-size:14px; }
-  .appicons .row { display:flex; flex-wrap:wrap; gap:16px; }
-  .ai { width:120px; height:120px; display:block; overflow:hidden; }
-  .ai.ios { border-radius:22.37%; }
-  /* Android adaptive: background and foreground stacked; the launcher shows the middle 72/108, so draw them at 150% */
-  .ai.android { background-image:url(img/android-icon-foreground.png), url(img/android-icon-background.png); background-size:150%, 150%; background-position:center, center; }
-  .ai.themed { background-image:url(img/android-icon-monochrome.png); background-size:150%; background-position:center; background-color:#3C465A; border-radius:50%; }
-  .ai.circle { border-radius:50%; }
-  .ai.squircle { border-radius:32%; }
-  .ai.rounded { border-radius:14%; }
-  .ai.teardrop { border-radius:50% 50% 50% 14%; }
-  .images figcaption { font-size:14px; color:var(--mist); margin-top:8px; }
-  .comp-group { margin-top:40px; }
-  .comps { display:grid; gap:12px; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); }
-  .comp { background:var(--deep); border-radius:16px; padding:16px 20px; scroll-margin-top:24px; }
-  .comp h4 { font:600 16px/1.4 Montserrat, system-ui, sans-serif; margin:0; padding-bottom:12px; border-bottom:1px solid var(--line); }
-  .comp .blurb { font-size:14px; margin:12px 0; }
-  .comp .meta { font-size:13px; color:var(--mist); overflow-wrap:anywhere; }
-  .tag { display:inline-block; font-size:12px; padding:2px 10px; border-radius:999px; background:rgba(244,182,95,.12); color:var(--lamp); margin-left:6px; }
-  footer { padding:56px 0 72px; text-align:center; color:var(--mist); font-size:14px; }
-  footer svg { width:48px; height:auto; color:var(--mist); display:block; margin:0 auto 16px; }
-  @media (max-width:600px) { h1 { font-size:32px; } h2 { font-size:24px; } section { padding:48px 0 16px; } .comps { grid-template-columns:1fr; } }
-</style>
+<style>${styles}</style>
 </head>
 <body>
-<header class="top">
-  <div class="wrap">
-    <div class="brand">${logo('snoraire-logo.svg')}<div><div class="muted" style="font-size:14px">Snoraire by Easmed · powered by The Air Station</div><h1>Design system</h1></div></div>
-    <p class="lead">Colour, type, spacing, motion, icons, brand assets and React Native components used in the Snoraire app. Generated from the code.</p>
-    <div class="links">
-      <a href="../v2/">Open the prototype</a>
-      <a href="${REPO}/design-system/docs/BRAND.md">Brand brief</a>
-      <a href="https://github.com/AUD-NCO/easmed/tree/main/The%20Air%20Station/Airese/design-system">This page on GitHub</a>
-    </div>
-    <div class="rules">
-      <div class="rule"><b>Tokens only</b>No hard-coded colours, sizes, timings or curves.</div>
-      <div class="rule"><b>One text, one icon</b>Text through <code>AppText</code>, icons through <code>Icon</code>.</div>
-      <div class="rule"><b>Two motion presets</b><code>slow</code> and <code>fast</code>. Reduce Motion respected.</div>
-      <div class="rule"><b>WCAG 2.2 AAA</b>7:1 text, 44 pt targets, 12 pt minimum.</div>
-    </div>
-  </div>
-</header>
-
-<nav class="toc" aria-label="Sections"><ul>${nav.map(([id, label]) => `<li><a href="#${id}">${label}</a></li>`).join('')}</ul></nav>
-
-<div class="layout">
-<aside class="side" aria-label="Contents"><ul>${nav.map(([id, label]) => `<li><a href="#${id}">${label}</a></li>`).join('')}</ul></aside>
-<main class="wrap">
-
-<section id="colour">
-  <h2>Colour</h2>
-  <p class="muted">Dark UI with one warm accent. One red, Flare: form errors and the loudest snoring in charts, plus one coral button (<code>urgentAction</code>, Book a call on a repeated pattern). See-through tints are written <code>alpha(colors.x, 0.16)</code>. Contrast ratios are against Midnight.</p>
-  <h3>Palette</h3>
-  <div class="grid">${palette.map((p) => swatch(p.hex, p.name[0].toUpperCase() + p.name.slice(1), p.note, Number(contrast(p.hex)) >= 3 ? `<span class="ratio">${contrast(p.hex)}:1 on Midnight</span>` : '')).join('')}</div>
-  <h3>Roles and special colours</h3>
-  <div class="grid">${roles.map((c) => swatch(c.value, c.name, c.note || (c.ref ? `= ${c.ref}` : ''))).join('')}</div>
-  <h3>Loudness ramp</h3>
-  <p class="muted">Snoring loudness, quiet to very loud: cyan, yellow, orange, red. Charts and graphs only, never text or UI.</p>
-  <div class="ramp" role="img" aria-label="Loudness ramp from quiet to very loud">${loudness.map((l) => `<div style="background:${l.hex}"></div>`).join('')}</div>
-  <div class="grid">${loudness.map((l) => swatch(l.hex, l.name, '')).join('')}</div>
-  <h3>Gradients</h3>
-  <div class="grid">${gradients
-    .map((g) =>
-      swatch(
-        `linear-gradient(180deg, ${g.stops.map((s) => `${s.color} ${s.offset * 100}%`).join(', ')})`,
-        g.name,
-        g.name === 'splash' ? 'Splash, Home, Recording, record button' : g.name === 'hero' ? 'Verdict card, ordinary night' : g.name === 'heroWatch' ? 'Verdict card, unusual night' : 'Verdict card, repeated pattern',
-      ),
-    )
-    .join('')}</div>
-  <h3>Verdict moods</h3>
-  <p class="muted">The verdict card on a report: card colours, the graph behind the words, and the one button.</p>
-  <div class="scroll"><table><thead><tr><th>Night</th><th>Card</th><th>Graph line</th><th>Button</th></tr></thead><tbody>
-    <tr><td>Ordinary, first night</td><td><code>gradients.hero</code></td><td>Breath, low and nearly flat</td><td>Keep tracking · Breath</td></tr>
-    <tr><td>Unusual</td><td><code>gradients.heroWatch</code></td><td>Lamp, climbing to tonight</td><td>Try using a remedy · Lamp</td></tr>
-    <tr><td>Repeated pattern</td><td><code>gradients.heroUrgent</code></td><td>Flare, a drawn climb across the card</td><td>Book a call · <code>urgentAction</code></td></tr>
-  </tbody></table></div>
-  <p class="muted" style="margin-top:12px">Behind the words the graph stays within a readability budget: Moon body text keeps 7:1 or more at the card's brightest point.</p>
-</section>
-
-<section id="type">
-  <h2>Typography</h2>
-  <p class="muted">Montserrat for titles and buttons; Inter for everything you read. Regular (400) and semibold (600) only. 12 pt minimum. Scales to 200% with system text size.</p>
-  <div class="scroll"><table class="specimen"><thead><tr><th>Variant</th><th>Sample</th><th>Font</th><th>Size / line</th><th>Weight</th><th>Use</th></tr></thead><tbody>
-  ${typeScale.map((t) => `<tr><td><code>${t.name}</code></td><td style="font-family:${t.family}, system-ui, sans-serif;font-size:${t.size}px;line-height:${t.lh}px;font-weight:${t.weight}">You snored for 42 minutes</td><td>${t.family}</td><td>${t.size} / ${t.lh}</td><td>${t.weight}</td><td class="muted">${esc(t.note)}</td></tr>`).join('')}
-  </tbody></table></div>
-  <p class="muted" style="margin-top:16px">Durations: “7h 36m”. Times use tabular figures. Form group titles: uppercase, 1 pt tracking.</p>
-</section>
-
-<section id="space">
-  <h2>Spacing and corners</h2>
-  <h3>Spacing (4-pt grid)</h3>
-  <div class="scroll"><table><tbody>${space.map((s) => `<tr><td style="width:120px"><code>space.${s.name}</code></td><td style="width:60px">${s.value}</td><td><div class="space-bar" style="width:${s.value * 4}px"></div></td><td class="muted">${esc(s.note)}</td></tr>`).join('')}</tbody></table></div>
-  <h3>Corners</h3>
-  <div class="grid">${radius.map((r) => `<figure class="swatch" style="padding:20px;display:flex;gap:16px;align-items:center"><div class="radius-box" style="border-radius:${Math.min(r.value, 36)}px"></div><figcaption style="padding:0"><b>radius.${r.name}</b><code>${r.value}</code><span>${esc(r.note)}</span></figcaption></figure>`).join('')}</div>
-  <h3>Layout</h3>
-  <div class="scroll"><table><tbody>
-    <tr><td>Screen edge</td><td>20 (<code>space.gutter</code>, <code>PAGE_SIDE</code>)</td></tr>
-    <tr><td>Touch target</td><td>44 pt minimum. Buttons 48, icon buttons 56, rows 64</td></tr>
-    <tr><td>Sticky top bar</td><td>44 pt below the status bar (<code>DetailPage</code>)</td></tr>
-    <tr><td>Tab bar clearance</td><td>96 pt (<code>TAB_BAR_CLEARANCE</code>)</td></tr>
-    <tr><td>Depth</td><td>No shadows. A soft glow on the record button and verdict card; frosted sticky bars; a soft shadow under the Recording tips box.</td></tr>
-  </tbody></table></div>
-</section>
-
-<section id="motion">
-  <h2>Motion</h2>
-  <p class="muted">Two presets. No bounce or overshoot. Press a button to see the curve.</p>
-  <div class="scroll"><table><thead><tr><th>Preset</th><th>Duration</th><th>easeOut (arriving)</th><th>easeIn (leaving)</th><th>easeInOut (between)</th></tr></thead><tbody>
-  ${presets.map((p) => `<tr><td><code>motion.${p.name}</code></td><td>${p.duration} ms</td><td><code>${p.easeOut}</code></td><td><code>${p.easeIn}</code></td><td><code>${p.easeInOut}</code></td></tr>`).join('')}
-  </tbody></table></div>
-  <div style="display:grid;gap:12px;margin-top:20px">
-  ${presets
-    .flatMap((p) =>
-      ['easeOut', 'easeInOut'].map(
-        (k) => `<div class="demo"><button type="button" data-d="${p.duration}" data-e="cubic-bezier(${p[k]})" aria-label="Play ${p.name} ${k}">${p.name} · ${k}</button><div class="track"><div class="dot"></div></div></div>`,
-      ),
-    )
-    .join('')}
-  </div>
-  <h3>Helpers</h3>
-  <div class="scroll"><table><tbody>
-    <tr><td><code>motion.ambient</code></td><td>${ambient} ms, sine in-out</td><td class="muted">Gradient drift, record button breathing</td></tr>
-    <tr><td><code>motion.attention</code></td><td>${attention[1]} ms, then ${attention[2]} ms rest</td><td class="muted">Light that runs round the record ring</td></tr>
-    <tr><td><code>motion.glint</code></td><td>${glint[1]} ms, then ${glint[2]} ms rest</td><td class="muted">A tiny shine that draws the verdict card's graph on load, then glides along it now and then</td></tr>
-    <tr><td><code>motion.stagger</code></td><td>${stagger} ms</td><td class="muted">Delay between steps</td></tr>
-    <tr><td><code>motion.hold</code></td><td>${hold} ms</td><td class="muted">How long a passing message stays</td></tr>
-  </tbody></table></div>
-  <p class="muted" style="margin-top:16px">Reduce Motion: fades instead of slides, no loops, charts drawn at once.</p>
-</section>
-
-<section id="icons">
-  <h2>Icons</h2>
-  <p class="muted">Material Symbols, Outlined, weight 400, via <code>Icon</code>. <code>_fill</code> is the selected state. ${icons.length + healthIcons.length} in use; the last ${healthIcons.length} are Health Icons (healthicons.org), for what Material doesn't have. Tab bar: SF Symbols on iOS, Material on Android.</p>
-  <div class="icons">${icons.map((i) => `<div class="icon"><svg viewBox="0 -960 960 960" aria-hidden="true"><path d="${i.d}"/></svg><code>${i.name}</code></div>`).join('')}${healthIcons.map((i) => `<div class="icon"><svg viewBox="0 0 48 48" aria-hidden="true">${i.paths.map((x) => `<path d="${x.d}"${x.evenodd ? ' fill-rule="evenodd" clip-rule="evenodd"' : ''}/>`).join('')}</svg><code>${i.name}</code></div>`).join('')}</div>
-</section>
-
-<section id="brand">
-  <h2>Brand assets</h2>
-  <h3>Logo</h3>
-  <div class="logos">
-    <div class="logo-tile" style="background:var(--midnight);border:1px solid var(--line);color:var(--moon)"><div style="width:110px">${logo('snoraire-logo.svg')}</div></div>
-    <div class="logo-tile" style="background:linear-gradient(180deg,#0B1020,#1C3470 50%,#225ED8);color:#fff"><div style="width:110px">${logo('snoraire-logo.svg')}</div></div>
-    <div class="logo-tile" style="background:var(--midnight);border:1px solid var(--line);color:var(--mist)"><div style="width:240px">${logo('snoraire-logo-hori.svg')}</div></div>
-  </div>
-  <p class="muted" style="margin-top:12px">Moon on dark, white on the splash gradient, Mist in footers. Horizontal logo not used yet. Files: <a href="${REPO}/v2/assets/brand/snoraire-logo.svg">snoraire-logo.svg</a>, <a href="${REPO}/v2/assets/brand/snoraire-logo-hori.svg">snoraire-logo-hori.svg</a>.</p>
-  <h3>App icon and splash</h3>
-  <p class="muted">The Snoraire mark in white on the splash gradient (Midnight to blue), 56% of the icon’s width. The icon’s mark has slightly thicker bars than the logo, so they stay visible at 29 pt. Native splash: plain Midnight, handing over to the animated splash screen. Play Store listing: <a href="${REPO}/v2/assets/store/play-store-512.png">play-store-512.png</a>.</p>
-  <div class="appicons">
-    <div class="group"><b>iOS · one icon</b>
-      <div class="row">
-        <figure><img class="ai ios" src="img/icon.png" alt="Snoraire app icon on iOS"><figcaption>icon.png, 1024, no transparency. iOS rounds the corners.</figcaption></figure>
-      </div>
-    </div>
-    <div class="group"><b>Android · one adaptive icon, cut to the launcher’s shape</b>
-      <div class="row">
-        <figure><span class="ai android circle" role="img" aria-label="Android icon, circle"></span><figcaption>Circle (Pixel)</figcaption></figure>
-        <figure><span class="ai android squircle" role="img" aria-label="Android icon, squircle"></span><figcaption>Squircle (Samsung)</figcaption></figure>
-        <figure><span class="ai android rounded" role="img" aria-label="Android icon, rounded square"></span><figcaption>Rounded square</figcaption></figure>
-        <figure><span class="ai android teardrop" role="img" aria-label="Android icon, teardrop"></span><figcaption>Teardrop</figcaption></figure>
-        <figure><span class="ai themed" role="img" aria-label="Android themed icon"></span><figcaption>Themed (Android 13+), from the monochrome layer</figcaption></figure>
-      </div>
-    </div>
-  </div>
-  <p class="muted" style="margin-top:16px">Android files: <a href="${REPO}/v2/assets/android-icon-foreground.png">foreground</a>, <a href="${REPO}/v2/assets/android-icon-background.png">background</a>, <a href="${REPO}/v2/assets/android-icon-monochrome.png">monochrome</a>, all 1024; the mark stays inside the central safe zone, so every shape keeps it whole.</p>
-  <h3>Illustrations</h3>
-  <p class="muted">One style for every prompt: glowing line art on a deep blue sphere, warm Lamp highlights. Shown at 200 pt.</p>
-  <div class="images">
-    <figure><img src="img/1-hear.jpg" alt="" loading="lazy"><figcaption>Onboarding 1: Record your sleep with just your phone</figcaption></figure>
-    <figure><img src="img/2-private.jpg" alt="" loading="lazy"><figcaption>Onboarding 2: Private. Recordings stay on your phone</figcaption></figure>
-    <figure><img src="img/3-pattern.jpg" alt="" loading="lazy"><figcaption>Onboarding 3: Know when it’s worth getting checked</figcaption></figure>
-    <figure><img src="img/microphone.png" alt="" loading="lazy"><figcaption>Microphone permission</figcaption></figure>
-    <figure><img src="img/notifications.png" alt="" loading="lazy"><figcaption>Notifications permission</figcaption></figure>
-    <figure><img src="img/update.png" alt="" loading="lazy"><figcaption>App update</figcaption></figure>
-    <figure><img src="img/space.png" alt="" loading="lazy"><figcaption>Not enough space (and space ran out)</figcaption></figure>
-    <figure><img src="img/start.png" alt="" loading="lazy"><figcaption>Couldn’t start recording</figcaption></figure>
-    <figure><img src="img/faint.png" alt="" loading="lazy"><figcaption>Couldn’t hear clearly</figcaption></figure>
-    <figure><img src="img/stopped.png" alt="" loading="lazy"><figcaption>Stopped in the night</figcaption></figure>
-    <figure><img src="img/app-closed.png" alt="" loading="lazy"><figcaption>Paused: another app closed Snoraire</figcaption></figure>
-  </div>
-  <h3>Fonts</h3>
-  <p>Montserrat via <code>@expo-google-fonts/montserrat</code> and Inter via <code>@expo-google-fonts/inter</code>, 400 and 600 of each.</p>
-</section>
-
-<section id="components">
-  <h2>Components</h2>
-  <p class="muted">${components.reduce((n, g) => n + g.items.length, 0)} components in <code>design-system/components/</code> (shared by v1 and v2) and each version’s <code>src/components/</code>, with where each is used.</p>
-  ${components
-    .map(
-      (g) => `<div class="comp-group"><h3>${g.group}</h3><div class="comps">${g.items
-        .map(
-          (c) => `<article class="comp" id="c-${c.name}" data-nav="${c.name}"><h4>${c.name}${c.used.length ? '' : '<span class="tag">not used</span>'}</h4>
-          <p class="blurb">${esc(c.doc || '—')}</p>
-          <div class="meta">Used in: ${c.used.length ? esc(c.used.slice(0, 8).join(', ')) + (c.used.length > 8 ? ` and ${c.used.length - 8} more` : '') : 'nothing yet'}<br><a href="${REPO}/${c.path}">${c.path}</a></div></article>`,
-        )
-        .join('')}</div></div>`,
-    )
-    .join('')}
-</section>
-
-<section id="patterns">
-  <h2>Patterns</h2>
-  <div class="scroll"><table><tbody>
-    <tr><td>Levels of detail</td><td>Page → small sheet for “why?” → large sheet for “more”.</td></tr>
-    <tr><td>Pages from a row</td><td><code>DetailPage</code>. Back names where it goes.</td></tr>
-    <tr><td>Grouped settings</td><td><code>FormGroup</code> with inputs, rows or switches.</td></tr>
-    <tr><td>Editing</td><td>Changes save on Save; Back discards them.</td></tr>
-    <tr><td>Destructive actions</td><td>Confirm in a sheet, then a toast.</td></tr>
-    <tr><td>Permissions</td><td>Ask in onboarding; ask again in context with <code>PermissionSheet</code>.</td></tr>
-    <tr><td>Empty states</td><td>Heading, one sentence on what to do, one action.</td></tr>
-    <tr><td>Charts</td><td>A sentence above each chart. Shapes in legends. A text alternative.</td></tr>
-    <tr><td>Numbers</td><td>No small units. Levels are words, not colour alone.</td></tr>
-    <tr><td>One message</td><td>Home shows one banner message at a time, by priority, with its action under the text.</td></tr>
-    <tr><td>Tabs</td><td>Every tab's page uses <code>PageTitle</code>'s row: same title, position and glassy control.</td></tr>
-    <tr><td>Graphs behind text</td><td>Everything behind the words must leave body text at 7:1 or more; strengthen the graph only where there's no text.</td></tr>
-    <tr><td>Check-ins</td><td><code>CheckInBanner</code> opens icons to tap (<code>IconChoiceGrid</code>); once filled, the banner shows them as an <code>IconStack</code>. “Same as last night” in one tap.</td></tr>
-    <tr><td>Brand</td><td>Logo in Mist with “Powered by The Air Station” on the splash and at the end of Profile and Our centres.</td></tr>
-  </tbody></table></div>
-</section>
-
-<section id="a11y">
-  <h2>Accessibility</h2>
-  <div class="rules">
-    <div class="rule"><b>Contrast</b>7:1 for text, 3:1 for data marks.</div>
-    <div class="rule"><b>Targets</b>44 pt minimum for every control.</div>
-    <div class="rule"><b>Text size</b>12 pt minimum; scales to 200%.</div>
-    <div class="rule"><b>Not colour alone</b>Words for levels, shapes for chart events.</div>
-    <div class="rule"><b>Gestures</b>One-finger alternative for every gesture.</div>
-    <div class="rule"><b>Motion</b>Reduce Motion respected.</div>
-  </div>
-</section>
-
-</main>
+<div class="shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-top"><a href="#overview" aria-label="Snoraire design system home">${logo('snoraire-logo-hori.svg')}</a><span>Design system</span></div>
+    <nav class="sidebar-nav" aria-label="Design system">${nav.map(([section, items]) => `<div><b>${section}</b>${items.map(([id, label]) => `<a href="#${id}">${label}</a>`).join('')}</div>`).join('')}</nav>
+    <div class="sidebar-foot">Powered by The Air Station</div>
+  </aside>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="sidebar">Menu</button>
+  <main class="content">
+${pages.join('\n')}
+  </main>
 </div>
-
-<footer>
-  ${logo('snoraire-logo.svg')}
-  Powered by The Air Station<br>
-  <span style="font-size:12px">Generated from the source on ${new Date().toISOString().slice(0, 10)}</span>
-</footer>
-
 <script>
-  // Contents on the left: each section, its headings, and in Components each component. Highlights where you are.
-  (function () {
-    const side = document.querySelector('aside.side ul');
-    if (!side) return;
-    const slug = (t) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-    const targets = [];
-    side.querySelectorAll(':scope > li').forEach((li) => {
-      const a = li.firstElementChild;
-      const section = document.querySelector(a.getAttribute('href'));
-      if (!section) return;
-      targets.push([section, a]);
-      const subs = [...section.querySelectorAll('h3')];
-      if (!subs.length) return;
-      const ul = document.createElement('ul');
-      subs.forEach((h) => {
-        h.id = h.id || section.id + '-' + slug(h.textContent);
-        const item = document.createElement('li');
-        item.innerHTML = '<a href="#' + h.id + '"></a>';
-        item.firstChild.textContent = h.textContent;
-        ul.appendChild(item);
-        targets.push([h, item.firstChild]);
-        // Components: each one under its group
-        const comps = h.nextElementSibling ? [...h.nextElementSibling.querySelectorAll('[data-nav]')] : [];
-        if (comps.length) {
-          const inner = document.createElement('ul');
-          comps.forEach((c) => {
-            const ci = document.createElement('li');
-            ci.innerHTML = '<a href="#' + c.id + '"></a>';
-            ci.firstChild.textContent = c.dataset.nav;
-            inner.appendChild(ci);
-            targets.push([c, ci.firstChild]);
-          });
-          item.appendChild(inner);
-        }
-      });
-      li.appendChild(ul);
-    });
-    let on = null;
-    const mark = () => {
-      let current = targets[0];
-      for (const t of targets) if (t[0].getBoundingClientRect().top < 120) current = t;
-      if (!current || current[1] === on) return;
-      on && on.classList.remove('on');
-      on = current[1];
-      on.classList.add('on');
-      const box = side.parentElement, r = on.getBoundingClientRect(), b = box.getBoundingClientRect();
-      if (r.top < b.top || r.bottom > b.bottom) on.scrollIntoView({ block: 'nearest' });
-    };
-    let queued = false;
-    addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; mark(); }); } }, { passive: true });
-    mark();
-  })();
-
-  // Motion demos: move the dot with the real preset's duration and curve (skipped with Reduce Motion).
+  // One page at a time, by the URL hash. Links to the old one-page version still land in the right place.
+  const OLD = { brand: 'logo', type: 'typography' };
+  const all = [...document.querySelectorAll('.page')], links = [...document.querySelectorAll('.sidebar-nav a')];
+  const shell = document.querySelector('.shell'), menu = document.querySelector('.menu');
+  const toggle = (open) => { shell.classList.toggle('menu-open', open); menu.setAttribute('aria-expanded', open); menu.textContent = open ? 'Close' : 'Menu'; };
+  const show = (moved) => {
+    const hash = location.hash.slice(1), id = OLD[hash] || hash;
+    const on = all.find((p) => p.id === id) || all[0];
+    all.forEach((p) => { p.hidden = p !== on; });
+    links.forEach((a) => (a.hash === '#' + on.id ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
+    document.title = (on === all[0] ? '' : on.getAttribute('aria-label') + ' · ') + 'Snoraire design system';
+    toggle(false);
+    if (moved) on.focus({ preventScroll: true });
+    document.querySelector('.content').scrollTo(0, 0);
+  };
+  addEventListener('hashchange', () => show(true));
+  menu.addEventListener('click', () => toggle(!shell.classList.contains('menu-open')));
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && shell.classList.contains('menu-open')) { toggle(false); menu.focus(); } });
+  show(false);
+  // Motion demos use the real durations and curves.
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   document.querySelectorAll('.demo button').forEach((b) => b.addEventListener('click', () => {
-    const dot = b.nextElementSibling.firstElementChild;
-    const end = b.nextElementSibling.clientWidth - 44;
-    const at = dot.dataset.at === '1';
-    if (still) { dot.style.transform = 'translateX(' + (at ? 0 : end) + 'px)'; dot.dataset.at = at ? '0' : '1'; return; }
-    dot.animate([{ transform: 'translateX(' + (at ? end : 0) + 'px)' }, { transform: 'translateX(' + (at ? 0 : end) + 'px)' }], { duration: +b.dataset.d, easing: b.dataset.e, fill: 'forwards' });
+    const dot = b.nextElementSibling.firstElementChild, end = b.nextElementSibling.clientWidth - 48, at = dot.dataset.at === '1';
+    const x = (on) => 'translateX(' + (on ? end : 0) + 'px)';
+    dot.animate([{ transform: x(at) }, { transform: x(!at) }], { duration: still ? 0 : +b.dataset.d, easing: b.dataset.e, fill: 'forwards' });
     dot.dataset.at = at ? '0' : '1';
   }));
 </script>
+<script src="storybook.js" defer></script>
 </body>
 </html>`;
 
+for (const f of ['snoraire-logo.svg', 'snoraire-logo-hori.svg']) copyFileSync(join(root, APP, 'assets/brand', f), join(out, 'img', f));
+
 // Images keep their names across versions, so tag each with a hash of its contents: a changed image always reloads.
-const fingerprint = (file) => createHash('sha1').update(readFileSync(join(out, 'img', file))).digest('hex').slice(0, 8);
-writeFileSync(join(out, 'index.html'), html.replace(/img\/([\w.-]+\.(?:png|jpg|svg))/g, (m, file) => `${m}?v=${fingerprint(file)}`));
-console.log(`Design system written to preview-dist/design-system/index.html (${(html.length / 1024).toFixed(0)} KB, ${icons.length} icons, ${components.reduce((n, g) => n + g.items.length, 0)} components)`);
+// storybook.js is built just before this (prototype/scripts/build-storybook.mjs), so it gets one too.
+const fingerprint = (file) => createHash('sha1').update(readFileSync(join(out, file))).digest('hex').slice(0, 8);
+writeFileSync(join(out, 'index.html'), html.replace(/(?:(?:img|screens|store)\/[\w.-]+\.(?:png|jpg|svg)|storybook\.js(?="))/g, (file) => `${file}?v=${fingerprint(file)}`));
+console.log(`Design system written to preview-dist/design-system/index.html (${(html.length / 1024).toFixed(0)} KB, ${allIcons.length} icons, ${components.reduce((n, g) => n + g.items.length, 0)} components)`);

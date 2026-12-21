@@ -65,9 +65,9 @@ export function SettingRow({
   );
 }
 
-export function SettingSwitch({ icon, title, detail, value, enabled = true, onChange }: { icon?: IconName; title: string; detail?: string; value: boolean; enabled?: boolean; onChange: (on: boolean) => void }) {
+export function SettingSwitch({ icon, title, detail, value, onChange }: { icon?: IconName; title: string; detail?: string; value: boolean; onChange: (on: boolean) => void }) {
   return (
-    <View style={[styles.row, !enabled && styles.disabled]}>
+    <View style={styles.row}>
       {icon && <Icon name={icon} size={24} color="text" />}
       <View style={{ flex: 1 }}>
         <AppText color="text">{title}</AppText>
@@ -79,7 +79,6 @@ export function SettingSwitch({ icon, title, detail, value, enabled = true, onCh
       </View>
       <Switch
         value={value}
-        disabled={!enabled}
         onValueChange={onChange}
         accessibilityLabel={`${title}${detail ? `, ${detail}` : ''}`}
         trackColor={{ false: alpha(colors.mist, 0.3), true: colors.accent }}

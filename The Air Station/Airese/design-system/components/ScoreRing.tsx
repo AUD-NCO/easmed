@@ -2,34 +2,28 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Animated, StyleSheet, View } from 'react-native';
 import Svg, { Circle, Path } from 'react-native-svg';
 import { alpha, colors, motion, rampColor, useReducedMotion } from '../theme';
-import { Icon, type IconName } from './Icon';
 
 /**
- * A ring showing how far along its scale a score sits, with the data's icon (or the score) in the middle.
+ * A ring showing how far along its scale a score sits, with an icon or the score in the middle (`children`).
  * `ramp`: colours spread around the whole scale (start to full), so the arc runs through them and ends
  * in the colour its score has reached (the loudness ramp: a low score stays cyan, only near-full reaches red).
  * Fills in once on arrival (slow ease-out); Reduce Motion shows it filled.
  */
 export function ScoreRing({
   fraction,
-  color,
   ramp,
-  icon,
-  size = 64,
-  stroke = 6,
+  size,
+  stroke,
   children,
 }: {
   fraction: number;
-  color: string;
-  ramp?: readonly string[];
-  icon?: IconName;
-  size?: number;
-  stroke?: number;
+  ramp: readonly string[];
+  size: number;
+  stroke: number;
   children?: React.ReactNode;
 }) {
   const reduced = useReducedMotion();
   const r = (size - stroke) / 2;
-  const c = 2 * Math.PI * r;
   const f = Math.max(0.04, Math.min(1, fraction));
   // Progress drives a plain SVG circle (animated SVG elements leak native-only props on web).
   const t = useRef(new Animated.Value(reduced ? 1 : 0)).current;
@@ -46,24 +40,10 @@ export function ScoreRing({
     <View style={{ width: size, height: size }} accessible={false}>
       <Svg width={size} height={size} style={{ transform: [{ rotate: '-90deg' }] }}>
         <Circle cx={size / 2} cy={size / 2} r={r} stroke={alpha(colors.moon, 0.1)} strokeWidth={stroke} fill="none" />
-        {ramp ? (
-          <RampArc size={size} r={r} stroke={stroke} to={f * p} ramp={ramp} />
-        ) : (
-          <Circle
-            cx={size / 2}
-            cy={size / 2}
-            r={r}
-            stroke={color}
-            strokeWidth={stroke}
-            strokeLinecap="round"
-            fill="none"
-            strokeDasharray={`${c} ${c}`}
-            strokeDashoffset={c - c * f * p}
-          />
-        )}
+        <RampArc size={size} r={r} stroke={stroke} to={f * p} ramp={ramp} />
       </Svg>
       <View style={[StyleSheet.absoluteFill, { alignItems: 'center', justifyContent: 'center' }]}>
-        {children ?? (icon ? <Icon name={icon} size={22} color="text" /> : null)}
+        {children}
       </View>
     </View>
   );

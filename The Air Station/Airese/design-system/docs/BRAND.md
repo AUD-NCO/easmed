@@ -235,7 +235,7 @@ Easmed's medical B2B tools and Snoraire show the same data, but they're built di
 - Comparison bars: tonight in the ramp, earlier nights in neutral grey (faded colour turns muddy on Deep).
 - Charts always label or shape their marks too, so colour is never the only cue.
 - **Graphs behind text** (the verdict card) keep a readability budget: everything behind the words together (card gradient, glow, fill, line, shine) must leave Moon body text at 7:1 or more. Strengthen the graph only where there's no text.
-- **The verdict card** changes colour with the night (Oct 2026): blue when ordinary, a subtle warm dusk when unusual, wine into plum with a slowly breathing Flare glow for a repeated pattern. Behind the words, the week as a graph in Breath, Lamp or Flare, and one button: Breath, Lamp, or the coral `urgentAction`. No status icons or dial: the words and the graph carry it. In v1's report (Nov 2026) the card has the same words and button on softened mood colours, with no graph.
+- **The verdict card** changes colour with the night (Oct 2026): blue when ordinary, a subtle warm dusk when unusual, wine into plum with a slowly breathing Flare glow for a repeated pattern. Behind the words, the week as a graph in Breath, Lamp or Flare, and one button: Breath, Lamp, or the coral `urgentAction`. No status icons or dial: the words and the graph carry it. In the report today (Nov 2026) the card has the same words and button on softened mood colours, with no graph.
 
 Lamp is the only warm UI colour. **One red, Flare `#FF5A4F`**, used for marks only: the loudest snoring in charts (`loudness.veryLoud`), the repeated-pattern graph line, and form-error marks (`errorMark`: the field ring and icon). Error text uses a light tint of it (`error` `#FFA49B`, 7.5:1 on Deep, 10:1 on Midnight) to keep AAA contrast. Never red for headlines, status marks or written results: the words stay calm.
 
@@ -312,7 +312,7 @@ There are two presets in `theme/motion.ts`. Every animation uses one of them; do
 | **slow**: elegant, smooth | 1200 ms | cubic-bezier(0.3, 0, 0.2, 1) | cubic-bezier(0.47, 0, 0.745, 0.715) | cubic-bezier(0.37, 0, 0.63, 1) |
 | **fast**: a little snappier | 500 ms | cubic-bezier(0.2, 0, 0, 1) | cubic-bezier(0.4, 0, 0.8, 0.4) | cubic-bezier(0.45, 0, 0.2, 1) |
 
-Also: `ambient` (9 s sine loop, for background breathing), `attention` (1.8 s lap of light around the record dial, then a 3 s rest; the one call-to-action loop), `glint` (2.4 s: on load a tiny shine draws the verdict card's graph from left to right, then glides along the finished line again after each 7 s rest; with Reduce Motion the graph is simply there) and `stagger` (350 ms offset between overlapping elements).
+Also: `ambient` (9 s sine loop, for background breathing), `attention` (1.8 s lap of light around the record dial, then a 3 s rest; the one call-to-action loop) and `stagger` (350 ms offset between overlapping elements).
 
 **Where each is used so far**
 
@@ -326,11 +326,10 @@ Also: `ambient` (9 s sine loop, for background breathing), `attention` (1.8 s la
 | Bottom sheet and top sheet: settling back after a short drag | fast |
 | Home banner: the next message fading in | fast |
 | Recording: the screen surfacing out of the record button's blue | slow |
-| Verdict card: the graph drawn by a shine, then the occasional shine (v2) | glint |
 | Verdict card, repeated pattern: the glow breathing | attention |
-| v1 report, Breathing pauses tile: the flip on arrival | slow |
-| v1 report, Breathing pauses tile: the ring breathing | ambient |
-| v1 report, severe night, Listen: the lights around its border and the sound wave | attention |
+| Report, Breathing pauses tile: the flip on arrival | slow |
+| Report, Breathing pauses tile: the ring breathing | ambient |
+| Report, severe night, Listen: the lights around its border and the sound wave | attention |
 
 Overlap steps instead of chaining them, so motion flows. Swipes and scrolls follow the finger, with no easing. Respect the system Reduce Motion setting.
 

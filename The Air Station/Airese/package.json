@@ -1,12 +1,11 @@
 {
   "name": "snoraire-workspace",
   "private": true,
-  "workspaces": ["v1", "v2"],
+  "workspaces": ["prototype"],
   "scripts": {
-    "v1": "npm run web --workspace v1 -- --port 8081",
-    "v2": "npm run web --workspace v2 -- --port 8082",
+    "prototype": "npm run web --workspace prototype -- --port 8081",
     "preview": "npm run preview --workspaces && npm run design-system",
-    "design-system": "node design-system/scripts/build-design-system.mjs",
+    "design-system": "node prototype/scripts/build-storybook.mjs && node design-system/scripts/build-design-system.mjs",
     "lint": "npm run lint --workspaces",
     "typecheck": "npm run typecheck --workspaces"
   }

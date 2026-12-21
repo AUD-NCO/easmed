@@ -1,8 +1,7 @@
 # Builds the browser previews (iPhone frame, one self-contained HTML file each) and the
 # shared design system page, and publishes them to GitHub Pages on every push to main.
-#   /the-air-station/airese/v1/             pilot
-#   /the-air-station/airese/v2/             full prototype
-#   /the-air-station/airese/design-system/  shared by v1 and v2
+#   /the-air-station/airese/prototype/      the app (old /v1/ and /v2/ links redirect here)
+#   /the-air-station/airese/design-system/
 name: Deploy prototypes to GitHub Pages
 
 on:
@@ -41,7 +40,7 @@ jobs:
         run: |
           mkdir -p ../../_site/the-air-station
           cp -R preview-dist ../../_site/the-air-station/airese
-          printf '<!doctype html><meta http-equiv="refresh" content="0; url=the-air-station/airese/v2/"><a href="the-air-station/airese/v2/">Snoraire</a>\n' > ../../_site/index.html
+          printf '<!doctype html><meta http-equiv="refresh" content="0; url=the-air-station/airese/prototype/"><a href="the-air-station/airese/prototype/">Snoraire</a>\n' > ../../_site/index.html
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
