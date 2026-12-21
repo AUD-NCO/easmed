@@ -141,7 +141,7 @@ const BLURB = {
   "MailDemo": "Browser preview only. Stands in for the phone's mail app, open on the code email.",
   "IconChoiceGrid": "Multi-select as a grid of round icons with labels, four to a row. Chosen: Breath ring and a check.",
   "IconStack": "A short row of overlapping round icons, fading out towards the end: what's chosen, at a glance.",
-  "CheckInCard": "What was logged in a night’s Bedtime check-in, as icons with their names. Left out when nothing was logged.",
+  "CheckInCard": "How much was logged in a night’s Bedtime check-in, opening a sheet with each as an icon and its name.",
   "CheckInBanner": "A small bright banner that opens something: one line of text, what's chosen as fading icons, a chevron.",
   "SettingSwitch": "A label (with an optional icon) and a switch. Greyed out when disabled.",
   "SegmentedControl": "iOS-style segmented control with a sliding Breath thumb.",

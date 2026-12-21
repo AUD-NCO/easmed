@@ -322,7 +322,7 @@ The most important screen: one night's results. It is the Reports tab's page (se
 2. **The verdict card.** Full-width words over the night's mood colours, softened. No graph and no dial.
    - A headline and one short, general line: no numbers or times, 120 characters at most, two lines at most. The numbers live in the cards around it. E.g. "A steadier night" / "Your breathing was steadier than on your recent nights."
    - **One button,** coloured by the night: **Record tonight** (Breath) · **Talk to our sleep care team** (Lamp, the one warm light) with a round outlined **Use a remedy** button beside it · **Talk to our sleep care team** (coral `urgentAction`, the one button allowed a red tint; BRAND §4).
-   - **Under the verdict: the Bedtime check-in card.** What was logged that night, as icons with their names; not tappable. Left out when nothing was logged.
+   - **Under the verdict: the Bedtime check-in row.** How much was logged that night; tap for a sheet with each as an icon and its name. Left out when nothing was logged.
 3. **Your night in sound.** The chart and the clips in one card.
    - **Opening line,** e.g. "Louder than a conversation for 1 hr 30 min, mostly between 12 and 2 am."
    - **The chart:**

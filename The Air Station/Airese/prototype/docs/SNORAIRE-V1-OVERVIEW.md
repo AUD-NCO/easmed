@@ -285,7 +285,7 @@ Every readable night is one of three, using **the higher of** its two bands. Not
    - *Ordinary:* "Easy breathing. Only a few breathing pauses."
    - *Moderate:* "A noisier night. Your snoring was loud at times."
    - *Severe:* "Breathing paused a lot. This is worth getting checked."
-4. **Bedtime check-in.** What was logged that night, as icons with their names. Nothing logged: no card.
+4. **Bedtime check-in.** One row with how much was logged; tap for a sheet with each as an icon and its name. Nothing logged: no row.
 5. **Your night in sound.** A chart of the whole night. Tap a moment to hear it.
 6. **The moment player.** Up to three key moments: the two loudest snoring episodes and a breathing pause. It opens on the pause, as that's the clearest proof. You can step between them.
 7. **Snoring and Sleep tiles.** Time with a comparison to your usual and small hourly bars; and sleep time with a level and a strip showing restless gaps.

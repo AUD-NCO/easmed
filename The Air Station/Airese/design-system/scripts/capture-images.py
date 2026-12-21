@@ -25,7 +25,7 @@ CAPTURE = {
     'walkthrough': ('onboarding', 0), 'microphone': ('microphone', 0), 'about-you': ('about-you', 0),
     'home': ('home', 0), 'recording': ('recording', 0), 'bedtime-check-in': ('notes-before', 0),
     'report-ordinary': ('night-ordinary', 0),
-    'night-in-sound': ('night-moderate', 735), 'calendar': ('night-ordinary', 0),
+    'night-in-sound': ('night-moderate', 635), 'calendar': ('night-ordinary', 0),
     'could-not-hear': ('night-poor', 0), 'stopped': ('night-stopped-phone', 0), 'no-space': ('no-space', 0),
 }
 READY = "window.__snoraireSession = { permissions: { microphone: 'granted', notifications: 'granted' } }"
