@@ -18,6 +18,7 @@ export default function Home() {
     <HomeScreen
       openGuide={state === 'setup-guide'}
       onOpenProfile={() => router.push('/profile')}
+      onOpenNotes={() => router.push('/night-notes')}
       onOpenLastNight={(night) => {
         setDemoLastNightStopped(null); // seen
         router.navigate({ pathname: '/reports', params: { state: night } });

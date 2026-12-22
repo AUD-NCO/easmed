@@ -13,15 +13,24 @@ const DISC = 44;
 /**
  * On a night's report: one row saying how much was logged in its Bedtime check-in. Tap for a sheet with
  * each as an icon and its name, so the report stays short however many there are.
+ * With onEdit: the sheet has Edit (forgot something at bedtime? add it in the morning), and a night with
+ * nothing logged shows the row as "Add", which goes straight to the check-in.
  */
-export function CheckInCard({ logged }: { logged: NoteOption[] }) {
+export function CheckInCard({ logged, onEdit }: { logged: NoteOption[]; onEdit?: () => void }) {
   const { height } = useWindowDimensions();
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
+  const empty = logged.length === 0;
   return (
     <>
       <View style={styles.card}>
-        <SettingRow icon="bedtime" title="Bedtime check-in" detail={`${logged.length} logged`} chevron onPress={() => setOpen(true)} />
+        <SettingRow
+          icon="bedtime"
+          title="Bedtime check-in"
+          detail={empty ? 'Add' : `${logged.length} logged`}
+          chevron
+          onPress={empty ? onEdit : () => setOpen(true)}
+        />
       </View>
       <BottomSheet visible={open} onClose={close} dragFrom="top" fit>
         <AppText variant="heading" color="text" accessibilityRole="header">
@@ -40,6 +49,17 @@ export function CheckInCard({ logged }: { logged: NoteOption[] }) {
           ))}
         </ScrollView>
         <Button label="Got it" onPress={close} style={{ marginTop: space.xl }} />
+        {onEdit && (
+          <Button
+            label="Edit"
+            variant="quiet"
+            onPress={() => {
+              close();
+              onEdit();
+            }}
+            style={{ marginTop: space.sm }}
+          />
+        )}
       </BottomSheet>
     </>
   );

@@ -50,7 +50,7 @@ function PreviewApp() {
   const [resetDemo, setResetDemo] = useState(false); // demo menu: Forgot password's new-password step
   const [loginEmail, setLoginEmail] = useState('');
   const [openGuide, setOpenGuide] = useState(false); // demo menu: Home, open on the setup guide
-  const [recordingNotes, setRecordingNotes] = useState(false); // Before sleeping, opened from Recording's banner
+  const [homeNotes, setHomeNotes] = useState(false); // Bedtime check-in, opened from Home's banner
   const nightNotes = useNightNotes();
   const latest = useNights()[0]; // the night just recorded shows as the latest sample night
   const [registerDemo, setRegisterDemo] = useState<'mail' | null>(null); // demo nav: the email step
@@ -77,11 +77,11 @@ function PreviewApp() {
       setResetDemo(key === 'forgot-password-new');
       if (key === 'forgot-password-new') key = 'forgot-password';
       if (key === 'reports-empty') key = 'night-empty';
-      // Bedtime check-in, over Recording
       setOpenGuide(key === 'setup-guide');
       if (key === 'setup-guide') key = 'home';
-      setRecordingNotes(key === 'notes-before');
-      if (key === 'notes-before') key = 'recording';
+      // Bedtime check-in, over Home
+      setHomeNotes(key === 'notes-before');
+      if (key === 'notes-before') key = 'home';
       // Recording problems (see src/lib/recordingIssues.ts)
       const cantStart: StartProblem | null = key === 'no-space' ? 'space' : key === 'start-failed' ? 'start' : null;
       setDemoStartProblem(cantStart);
@@ -179,6 +179,7 @@ function PreviewApp() {
               setStep('login');
             }}
             openGuide={openGuide}
+            onOpenNotes={() => setHomeNotes(true)}
             onAccountDeleted={() => {
               setStep('splash');
               setRun((n) => n + 1);
@@ -205,8 +206,6 @@ function PreviewApp() {
               startedAt={recording.startedAt}
               pausedAt={recording.pausedAt}
               from={recording.from}
-              notesTonight={optionsOf(nightNotes.tonight)}
-              onOpenNotes={() => setRecordingNotes(true)}
               onStop={() => {
                 // Stopping in the morning goes straight to the night, as in the app: looked through, then the report
                 if (latest) finishNight(latest.id);
@@ -219,9 +218,9 @@ function PreviewApp() {
             />
           </View>
         )}
-        {step === 'recording' && recordingNotes && (
+        {step === 'home' && homeNotes && (
           <View style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 }}>
-            <NightNotesScreen onClose={() => setRecordingNotes(false)} slideIn />
+            <NightNotesScreen onClose={() => setHomeNotes(false)} slideIn />
           </View>
         )}
         <SystemAlertHost />
@@ -243,9 +242,11 @@ function HomeTabs({
   onOpenLastNight,
   onCantStart,
   openGuide,
+  onOpenNotes,
 }: {
   tab: string;
   openGuide: boolean;
+  onOpenNotes: () => void;
   onOpenLastNight: (state: string) => void;
   onCantStart: (problem: StartProblem) => void;
   onTab: (key: string) => void;
@@ -260,7 +261,7 @@ function HomeTabs({
   return (
     <View style={{ flex: 1 }}>
       {tab === 'home' ? (
-        <HomeScreen openGuide={openGuide} onStartRecording={onStartRecording} onOpenProfile={() => setProfile('profile')} onOpenLastNight={onOpenLastNight} onCantStart={onCantStart} />
+        <HomeScreen openGuide={openGuide} onStartRecording={onStartRecording} onOpenProfile={() => setProfile('profile')} onOpenNotes={onOpenNotes} onOpenLastNight={onOpenLastNight} onCantStart={onCantStart} />
       ) : (
         <ReportsScreen key={reportState ?? 'default'} demoState={reportState} onRecordAgain={() => onTab('home')} />
       )}

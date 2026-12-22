@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Animated, StyleSheet, View, type LayoutChangeEvent } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
-import { AmbientGradient, AppText, BottomSheet, Button, CheckInBanner, ExplainSheet, Icon, InfoButton, ListeningRing, PAGE_SIDE, type IconName } from '../components';
+import { AmbientGradient, AppText, BottomSheet, Button, ExplainSheet, Icon, InfoButton, ListeningRing, PAGE_SIDE } from '../components';
 import { MAX_RECORDING_MINUTES, formatClock, fromMinutes, minutesSince } from '../lib/time';
 import { alpha, colors, gradients, motion, radius, space, useInsets, useReducedMotion } from '@ds/theme';
 import { pausedCopy } from '../lib/recordingIssues';
@@ -24,8 +24,7 @@ const GRADIENT_STRETCH = 1.4;
  * Type: the title, then one style for everything else (Inter 16 regular). Importance comes from
  * colour alone: Moon for what matters (the tips, the safety stop), Mist for the subtitle.
  *
- * Under the title, a small bright banner (CheckInBanner) opens tonight's Bedtime check-in; once
- * added, it shows their icons.
+ * The Bedtime check-in is on Home, before recording starts (so everything is set, then record).
  *
  * Runs until you stop it when you wake: tap the button, then confirm, so a half-asleep tap never
  * ends the night. Stops by itself after 8 hours (MAX_RECORDING_MINUTES) if you forget.
@@ -39,8 +38,6 @@ export function RecordingScreen({
   startedAt,
   from,
   onStop,
-  notesTonight = [],
-  onOpenNotes,
   pausedAt,
 }: {
   startedAt: Date;
@@ -48,9 +45,6 @@ export function RecordingScreen({
   pausedAt?: Date;
   from?: RecordOrigin;
   onStop: () => void;
-  /** Tonight's Bedtime check-in; empty when none yet. */
-  notesTonight?: { icon: IconName; label: string }[];
-  onOpenNotes?: () => void;
 }) {
   const insets = useInsets();
   const reduced = useReducedMotion();
@@ -196,18 +190,6 @@ export function RecordingScreen({
             </AppText>
             <InfoButton color="textMuted" label="How recording works" onPress={() => setInfo(true)} />
           </View>
-        </Animated.View>
-
-        {/* Tonight's Bedtime check-in */}
-        <Animated.View style={[{ paddingHorizontal: PAGE_SIDE, paddingTop: space.xl }, rise(12)]}>
-          {onOpenNotes && (
-            <CheckInBanner
-              text={notesTonight.length ? 'Bedtime check-in' : 'Add your Bedtime check-in'}
-              icons={notesTonight.map((n) => n.icon)}
-              label={notesTonight.length ? `Bedtime check-in: ${notesTonight.map((n) => n.label).join(', ')}` : undefined}
-              onPress={onOpenNotes}
-            />
-          )}
         </Animated.View>
 
         <View style={styles.ringArea} onLayout={(e: LayoutChangeEvent) => setRingRoom(e.nativeEvent.layout)}>

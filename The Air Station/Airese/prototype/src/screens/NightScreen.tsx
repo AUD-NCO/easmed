@@ -86,6 +86,7 @@ export function NightScreen({
   onRecordAgain,
   tag,
   logged = [],
+  onEditCheckIn,
 }: {
   night: Night;
   state: NightState;
@@ -102,6 +103,8 @@ export function NightScreen({
   trailing?: React.ComponentProps<typeof DetailPage>['trailing'];
   /** What was logged in this night's Bedtime check-in. Nothing logged: no card. */
   logged?: NoteOption[];
+  /** Add to or change this night's check-in (e.g. forgotten at bedtime). Given: the card shows even with nothing logged. */
+  onEditCheckIn?: () => void;
   /** Room for the tab bar when it's a tab's page. */
   bottomInset?: number;
   /** "Record again tonight": where that goes (Reports: to Home). Defaults to going back. */
@@ -117,6 +120,7 @@ export function NightScreen({
   const [remedies, setRemedies] = useState(false);
   const [pausesInfo, setPausesInfo] = useState(false); // the (i) on Breathing pauses
   const [careSheet, setCareSheet] = useState(false);
+  const [recordNote] = useState(() => RECORD_NOTES[Math.floor(Math.random() * RECORD_NOTES.length)]); // picked once per page
   const [heroBottom, setHeroBottom] = useState(0); // where the verdict card ends: the footer waits until it's scrolled past
   const player = useClipPlayer();
   const audioDeleted = useAudioDeleted(); // Profile → Delete all recordings: the report stays, the sound doesn't
@@ -139,7 +143,7 @@ export function NightScreen({
 
   // The night's one next step, in the verdict card and (once that's scrolled away) the sticky footer:
   // the same button in both places (label, icon, colour), so the page never offers two different actions.
-  // Ordinary night: record tonight, and why (RECORD_NOTE). Moderate: talk to our sleep care team, with remedies to try tonight as a
+  // Ordinary night: record tonight, and why (one of RECORD_NOTES). Moderate: talk to our sleep care team, with remedies to try tonight as a
   // round button beside it. Severe: talk to our sleep care team.
   const mood: Mood = tier === 'severe' ? 'urgent' : tier === 'moderate' ? 'watch' : 'calm';
   const step = (leave: (then: () => void) => void): VerdictAction =>
@@ -269,7 +273,7 @@ export function NightScreen({
                 <AppText variant="small" color="text">{`Partial recording · stopped at ${stopTime(wholeNight, stopped)}`}</AppText>
               </View>
               {readable && scores(scrollTo)}
-              {logged.length > 0 && <CheckInCard logged={logged} />}
+              {(logged.length > 0 || onEditCheckIn) && <CheckInCard logged={logged} onEdit={onEditCheckIn} />}
               {sound_}
               <PrivacyFooter onMore={() => setExplain('privacy')} />
             </>
@@ -282,11 +286,11 @@ export function NightScreen({
                 <ReportTrio
                   snore={snoreTile(scrollTo)}
                   pauses={pausesTile(scrollTo)}
-                  verdict={<MellowVerdict mood={mood} title={sum.headline} body={sum.body} action={step(leave)} secondary={secondary} note={tier === 'ordinary' ? RECORD_NOTE : undefined} />}
+                  verdict={<MellowVerdict mood={mood} title={sum.headline} body={sum.body} action={step(leave)} secondary={secondary} note={tier === 'ordinary' ? recordNote : undefined} />}
                 />
               </View>
 
-              {logged.length > 0 && <CheckInCard logged={logged} />}
+              {(logged.length > 0 || onEditCheckIn) && <CheckInCard logged={logged} onEdit={onEditCheckIn} />}
 
               {sound_}
 
@@ -339,8 +343,18 @@ export function NightScreen({
   );
 }
 
-/** Under Record tonight, on an ordinary night: why to come back. One line. */
-export const RECORD_NOTE = 'Record a few nights to see a pattern.';
+/** Under Record tonight, on an ordinary night: why to come back. One line each (37 characters at most);
+ *  the page picks one at random when it opens, so it doesn't repeat word for word every morning. */
+export const RECORD_NOTES = [
+  'Record a few nights to see a pattern.',
+  'Each night adds to your pattern.',
+  'One night is a snapshot. Keep going.',
+  'Patterns show up over a few nights.',
+  'More nights, a clearer pattern.',
+  'Tonight helps fill in the picture.',
+];
+/** The first of RECORD_NOTES: for places that need a fixed line (the design system). */
+export const RECORD_NOTE = RECORD_NOTES[0];
 
 // The (i) on Breathing pauses: what they are, and why Snoraire listens for them. Short, calm, not a diagnosis.
 const PAUSES_INFO = {

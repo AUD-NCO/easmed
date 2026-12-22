@@ -211,7 +211,7 @@ The bedtime screen, with one job: start a recording.
 | 1 | Microphone is off | Snoraire needs your microphone to record your night. | Turn on microphone |
 | 2 | Last night stopped early | Last night's recording stopped at 2:14 am. Everything up to then is saved. | See what was saved |
 | 3 | Notifications are off | Turn on notifications for a bedtime reminder. | Turn on notifications |
-| 4 | Otherwise | Keep your phone on charge while you record. | None |
+| 4 | Otherwise | Keep your phone on charge, or above 70%, while you record. | None |
 
 The avatar opens Profile.
 

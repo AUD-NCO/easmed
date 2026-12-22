@@ -336,7 +336,7 @@ All in [`src/components/`](components/), imported from `'../components'`. Groupe
 | [`Avatar`](components/Avatar.tsx) | 44 pt glassy circle with initials (or a person icon); opens Profile. Exports `titleControl`, the look it shares with the Reports calendar button. | `initials`, `onPress` | Home |
 | [`IconChoiceGrid`](components/IconChoiceGrid.tsx) | Multi-select as a grid of round icons with labels, four to a row; chosen gets a Breath ring and a check. Reads as checkboxes. | `options` (`id`, `label`, `icon`), `selected`, `onToggle` | Sleep Diary |
 | [`IconStack`](components/IconStack.tsx) | A short row of overlapping round icons on Breath, fading out towards the end (five at most): what's chosen, without a list of words. Decorative. | `icons` | Sleep Diary banners |
-| [`CheckInBanner`](components/CheckInBanner.tsx) | Small bright banner (Breath) that opens something: one line of text, what's chosen as an `IconStack`, a chevron. The whole row is the button. | `text`, `icons`, `label`, `onPress` | Sleep Diary: Bedtime check-in (Recording) |
+| [`CheckInBanner`](components/CheckInBanner.tsx) | Small bright banner (Breath) that opens something: one line of text, what's chosen as an `IconStack`, a chevron. The whole row is the button. | `text`, `icons`, `label`, `onPress` | Sleep Diary: Bedtime check-in (Home, above the record dial) |
 | [`SettingSwitch`](components/SettingRows.tsx) | A label (with an optional icon, to line up with `SettingRow`) and a native switch (Breath track, white thumb). Greyed out when disabled. | `icon`, `title`, `value`, `enabled`, `onChange` | Profile (Bedtime reminder) |
 | [`SegmentedControl`](components/SegmentedControl.tsx) | iOS-style segmented control with a sliding Breath thumb. Radio group for screen readers. | `segments`, `selected`, `onSelect`, `label` | Height and weight sheets (units) |
 
@@ -445,7 +445,7 @@ All in [`src/components/`](components/), imported from `'../components'`. Groupe
 | **Charts** | A sentence above every chart. Single series has no legend; two or more get a legend with shapes. Each has a text alternative. Grows in once with the slow preset. |
 | **Graphs behind text** | Everything behind the words (gradient, glow, fill, line, shine) must leave body text at 7:1 or more; strengthen a graph only where there's no text. |
 | **Numbers** | One big number, no small units. Levels are words (Low, Moderate, High; Rarely, Sometimes, Often), never colour alone. |
-| **Check-ins (Sleep Diary)** | A `CheckInBanner` opens a page of icons to tap (`IconChoiceGrid`); once filled in, the banner shows them as an `IconStack`, never a list of words. "Same as last night" fills in the previous night's choices in one tap. Bedtime check-in on Recording. |
+| **Check-ins (Sleep Diary)** | A `CheckInBanner` opens a page of icons to tap (`IconChoiceGrid`); once filled in, the banner shows them as an `IconStack`, never a list of words. "Same as last night" fills in the previous night's choices in one tap. Bedtime check-in on Home, above the record dial: set everything, then record. |
 | **Brand presence** | Quiet: the logo with "Powered by The Air Station" on the splash and at the end of Profile and Our centres. |
 
 ---

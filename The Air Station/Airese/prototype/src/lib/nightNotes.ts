@@ -4,7 +4,7 @@ import { sampleNights, type Night } from './recordings';
 import { recall, remember } from './session';
 
 /**
- * Night Notes: the Bedtime check-in, from Recording. What happened today that may affect tonight,
+ * Night Notes: the Bedtime check-in, from Home before recording. What happened today that may affect tonight,
  * and the remedies used.
  * Kept in memory for the prototype. Engineering: store with each night's recording, on device.
  */
@@ -53,7 +53,7 @@ export const ordered = (ids: string[]) => [...ids].sort((a, b) => ORDER.indexOf(
 export const optionsOf = (ids: string[]): NoteOption[] => ordered(ids).flatMap((id) => BY_ID.get(id) ?? []);
 
 /**
- * Tonight: added from Recording. Each night: its notes, and how the person rated it (1 to 5, straight
+ * Tonight: added from Home, before recording. Each night: its notes, and how the person rated it (1 to 5, straight
  * after stopping).
  */
 export type NightEntry = { notes: string[]; rating?: number };
@@ -104,6 +104,9 @@ export function finishNight(nightId: string) {
   setNight(nightId, { notes: state.tonight });
   set({ tonight: [] });
 }
+
+/** From a night's report, the morning after or later: change what was logged for that night. */
+export const saveNight = (nightId: string, ids: string[]) => setNight(nightId, { notes: ordered(ids) });
 
 /** Straight after stopping: how the night felt, 1 to 5. */
 export const rateNight = (nightId: string, rating: number) => setNight(nightId, { rating });

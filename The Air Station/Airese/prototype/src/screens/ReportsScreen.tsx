@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
+import { router } from 'expo-router';
 import { AppText, BottomSheet, Button, Icon, MonthCalendar, titleControl, PAGE_SIDE, PAGE_TITLE_TOP, PageTitle, PermissionSheet, TAB_BAR_CLEARANCE, TopSheet } from '../components';
 import { nightEntry, optionsOf, rateNight, useNightNotes } from '../lib/nightNotes';
 import { nightState } from '../lib/nightDetails';
@@ -87,6 +88,7 @@ export function ReportsScreen({ demoState, onRecordAgain }: { demoState?: string
         bottomInset={TAB_BAR_CLEARANCE}
         tag={tag}
         logged={optionsOf(nightEntry(notes, night.id).notes)}
+        onEditCheckIn={() => router.push(`/night-notes?night=${night.id}`)}
         onRecordAgain={onRecordAgain}
         trailing={calendarButton}
       />

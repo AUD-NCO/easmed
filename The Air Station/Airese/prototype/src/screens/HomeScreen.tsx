@@ -1,7 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Animated, AppState, StyleSheet, View, type LayoutChangeEvent } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
-import { AmbientGradient, AppText, Avatar, Button, Icon, PAGE_SIDE, PAGE_TITLE_TOP, PageTitle, PermissionSheet, RecordDial, SetupGuideSheet, TAB_BAR_CLEARANCE, type DialRect } from '../components';
+import { AmbientGradient, AppText, Avatar, Button, CheckInBanner, Icon, PAGE_SIDE, PAGE_TITLE_TOP, PageTitle, PermissionSheet, RecordDial, SetupGuideSheet, TAB_BAR_CLEARANCE, type DialRect } from '../components';
+import { optionsOf, useNightNotes } from '../lib/nightNotes';
 import { initials, useProfile } from '../lib/profile';
 import { refreshPermissions, usePermissionStatus, type PermissionKind } from '../lib/permissionStatus';
 import { checkCanRecord, demoLastNightStopped, demoStop, stopTime, type StartProblem } from '../lib/recordingIssues';
@@ -24,7 +25,8 @@ const DIAL_LABEL = 84; // room under the dial for "Tap to start recording" and t
  *   2. The banner (Breath): one message at a time, the most useful for right now, with its action
  *      under the text (lib/tips: microphone → notifications → charging). Keep it charging is the
  *      message once nothing more urgent is left, with no action.
- *   3. The panel (Midnight) with the record dial.
+ *   3. The panel (Midnight) with tonight's Bedtime check-in (CheckInBanner) above the record dial:
+ *      set everything, then record. Once added, the banner shows their icons.
  */
 /** Where the record button sits, in Home's own coordinates, so Recording can grow out of it. */
 export type RecordOrigin = { x: number; y: number; r: number };
@@ -32,12 +34,15 @@ export type RecordOrigin = { x: number; y: number; r: number };
 export function HomeScreen({
   onStartRecording,
   onOpenProfile,
+  onOpenNotes,
   onOpenLastNight,
   onCantStart,
   openGuide = false,
 }: {
   onStartRecording?: (from: RecordOrigin) => void;
   onOpenProfile?: () => void;
+  /** Tonight's Bedtime check-in. */
+  onOpenNotes?: () => void;
   /** Last night stopped early: "See what was saved" opens its report. */
   onOpenLastNight?: (state: string) => void;
   /** Recording can't start (no space, or the recorder failed): opens the problem screen. */
@@ -48,6 +53,7 @@ export function HomeScreen({
   const rootRef = useRef<View>(null);
   const insets = useInsets();
   const profile = useProfile();
+  const tonight = optionsOf(useNightNotes().tonight);
   const [width, setWidth] = useState(0);
   const mic = usePermissionStatus('microphone');
   const notifications = usePermissionStatus('notifications');
@@ -141,6 +147,17 @@ export function HomeScreen({
         <Banner message={message} onAction={onMessageAction} />
 
         <View style={styles.panel}>
+          {/* Tonight's Bedtime check-in, before recording */}
+          {onOpenNotes && (
+            <View style={styles.checkIn}>
+              <CheckInBanner
+                text={tonight.length ? 'Bedtime check-in' : 'Add your Bedtime check-in'}
+                icons={tonight.map((n) => n.icon)}
+                label={tonight.length ? `Bedtime check-in: ${tonight.map((n) => n.label).join(', ')}` : undefined}
+                onPress={onOpenNotes}
+              />
+            </View>
+          )}
           {/* The dial takes the room that's left, up to its full size */}
           <View style={styles.dialArea} onLayout={(e: LayoutChangeEvent) => setDialRoom(e.nativeEvent.layout)}>
             {dialSize > 0 && <RecordDial size={dialSize} note="Private. Recordings stay on this phone." ready={!micOff && !checkCanRecord() && guideHidden} onStart={startRecording} />}
@@ -235,5 +252,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: PAGE_SIDE,
     paddingBottom: TAB_BAR_CLEARANCE,
   },
+  checkIn: { marginTop: space.lg },
   dialArea: { flex: 1, alignItems: 'center', justifyContent: 'center', marginTop: space.lg, marginBottom: space.sm },
 });

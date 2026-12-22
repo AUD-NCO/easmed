@@ -32,12 +32,13 @@ READY = "window.__snoraireSession = { permissions: { microphone: 'granted', noti
 
 # (name, layout, screen, headline, supporting line). Copy from the walkthrough and the brand brief.
 SHOTS = [
-    ('1-record', 'top', 'recording', 'Record your sleep with just your phone', 'No watch, ring or mat to buy.'),
-    ('2-start', 'bottom', 'home', 'One tap at bedtime', 'Then lock your phone and go to sleep.'),
-    ('3-report', 'centre', 'report-ordinary', 'See your night, in plain words', ''),
-    ('4-listen', 'art', 'night-in-sound', 'Hear what happened', 'Tap a moment in the night and listen.'),
-    ('5-private', 'brand', None, 'Private. Recordings stay on your phone.', ''),
+    ('1-record', 'top', 'recording', 'Track snoring and breathing disturbances with just your phone.', 'No watch, ring or mat needed.'),
+    ('2-start', 'bottom', 'home', 'One tap at bedtime.', 'Wake up to your snoring analysis.'),
+    ('3-report', 'centre', 'report-ordinary', 'See how much you snored overnight.', ''),
+    ('4-listen', 'art', 'night-in-sound', 'Hear what happened while you slept.', 'Breathing interruptions included.'),
+    ('5-private', 'brand', None, 'Privacy first.', 'Your recordings stay on your phone.'),
 ]
+FEATURE = SHOTS[0][3]  # the Google Play feature graphic's headline: the first screenshot's
 
 
 def uri(path):
@@ -70,19 +71,28 @@ def shot_html(layout, screen, title, sub, w, h):
     phone = lambda css: f'<div class="phone" style="{css}"><img src="{uri(SCREENS / (screen + "@full.png"))}"></div>' if screen else ''
     art = lambda f: f'<div class="art" style="background-image:url({uri(ASSETS / f)})"></div>'
     if layout == 'top':
-        body = art('onboarding/1-hear.jpg') + f'<div class="copy" style="top:calc(var(--u)*56)">{logo}{words}</div>' + phone(f'--pw:calc(var(--u)*320);left:calc(50% - var(--pw)/2);top:{37 if tall else 41}%')
+        # The longest headline: a size down, so it takes three lines above the phone
+        body = ('<style>.copy h1{font-size:calc(var(--u)*38)}</style>' + art('onboarding/1-hear.jpg')
+                + f'<div class="copy" style="top:calc(var(--u)*56);right:calc(var(--u)*24)">{logo}{words}</div>'
+                + phone(f'--pw:calc(var(--u)*320);left:calc(50% - var(--pw)/2);top:{40 if tall else 47}%'))
     elif layout == 'bottom':
         body = phone(f'--pw:calc(var(--u)*340);left:calc(50% - var(--pw)/2);bottom:{31 if tall else 29}%') + f'<div class="copy" style="bottom:calc(var(--u)*{70 if tall else 50})">{words}</div>'
         body = '<style>body{background:linear-gradient(0deg,#0B1020 8%,#1C3470 55%,#225ED8)}</style>' + body
     elif layout == 'centre':
-        body = f'<div class="copy" style="top:calc(var(--u)*64);text-align:center">{words}</div>' + phone(f'--pw:calc(var(--u)*350);left:calc(50% - var(--pw)/2);top:{25 if tall else 27}%')
+        body = f'<div class="copy" style="top:calc(var(--u)*64);text-align:center">{words}</div>' + phone(f'--pw:calc(var(--u)*350);left:calc(50% - var(--pw)/2);top:{27 if tall else 33}%')
     elif layout == 'art':
-        body = art('onboarding/3-pattern.jpg') + f'<div class="copy" style="top:calc(var(--u)*64)">{words}</div>' + phone(f'--pw:calc(var(--u)*380);left:18%;top:38%;transform:rotate(-8deg)')
+        body = art('onboarding/3-pattern.jpg') + f'<div class="copy" style="top:calc(var(--u)*64);right:calc(var(--u)*24)">{words}</div>' + phone(f'--pw:calc(var(--u)*380);left:18%;top:38%;transform:rotate(-8deg)')
     else:
         body = ('<style>body{background:linear-gradient(0deg,#0B1020 25%,#1C3470 65%,#225ED8)}</style>'
-                f'<div style="position:absolute;width:78%;left:11%;top:{9 if tall else 7}%;border-radius:50%;aspect-ratio:1;background:url({uri(ASSETS / "onboarding/2-private.jpg")}) 50% 48%/120%"></div>'
-                f'<div class="copy" style="top:{53 if tall else 58}%;text-align:center">{words}</div>'
-                f'<div class="copy" style="bottom:calc(var(--u)*70);text-align:center"><img src="{uri(ASSETS / "brand/snoraire-logo-hori.svg")}" style="width:56%"><p style="font-size:calc(var(--u)*17)">Powered by The Air Station</p></div>')
+                f'<div style="position:absolute;width:{78 if tall else 60}%;left:{11 if tall else 20}%;top:{9 if tall else 6}%;border-radius:50%;aspect-ratio:1;background:url({uri(ASSETS / "onboarding/2-private.jpg")}) 50% 48%/120%"></div>'
+                f'<div class="copy" style="top:{53 if tall else 45}%;text-align:center">{words}</div>'
+                # Snoraire, then "Powered by" between two hairlines, then The Air Station's logo
+                f'<div class="copy" style="bottom:calc(var(--u)*{64 if tall else 40});text-align:center"><img src="{uri(ASSETS / "brand/snoraire-logo-hori.svg")}" style="width:56%">'
+                '<div style="display:flex;align-items:center;gap:calc(var(--u)*14);margin:calc(var(--u)*18) 6% calc(var(--u)*14)">'
+                '<span style="flex:1;height:1px;background:rgba(238,241,247,.5)"></span>'
+                '<span style="font-size:calc(var(--u)*14);color:#EEF1F7">Powered by</span>'
+                '<span style="flex:1;height:1px;background:rgba(238,241,247,.5)"></span></div>'
+                f'<img src="{uri(ASSETS / "brand/the-air-station-logo.png")}" style="width:44%"></div>')
     return page_html(body, w, h, u)
 
 
@@ -93,7 +103,7 @@ def page_html(body, w, h, u):
 
 def feature_html():
     return page_html(f'''<style>body{{background:#0B1020}}.a{{position:absolute;right:-40px;top:-70px;width:640px;height:640px;border-radius:50%;background:url({uri(ASSETS / "onboarding/1-hear.jpg")}) center/cover;-webkit-mask:radial-gradient(circle,#000 55%,transparent 70%)}}</style>
-<div class="a"></div><div style="position:absolute;left:64px;top:128px;width:500px;z-index:2"><img src="{uri(ASSETS / "brand/snoraire-logo-hori.svg")}" style="height:58px;display:block"><h1 style="font-size:36px;margin-top:40px;line-height:1.25">Record your sleep with just your phone</h1></div>''', 1024, 500, 1)
+<div class="a"></div><div style="position:absolute;left:64px;top:128px;width:500px;z-index:2"><img src="{uri(ASSETS / "brand/snoraire-logo-hori.svg")}" style="height:58px;display:block"><h1 style="font-size:36px;margin-top:40px;line-height:1.25">{FEATURE}</h1></div>''', 1024, 500, 1)
 
 
 async def capture(browser, name, screen, scroll):

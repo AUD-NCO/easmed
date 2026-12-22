@@ -1,35 +1,41 @@
 import React, { useState } from 'react';
 import { Platform, Pressable, StyleSheet, View } from 'react-native';
 import { AppText, Button, DetailPage, FormTitle, Icon, IconChoiceGrid, PAGE_SIDE } from '../components';
-import { BEFORE_SLEEP, REMEDY_GROUPS, previousNotes, saveTonight, useNightNotes } from '../lib/nightNotes';
+import { BEFORE_SLEEP, REMEDY_GROUPS, nightEntry, previousNotes, saveNight, saveTonight, useNightNotes } from '../lib/nightNotes';
 import { useNights } from '../lib/recordings';
 import { space } from '@ds/theme';
 
 /**
- * Bedtime check-in (code: Night Notes), opened from Recording: what happened today that may affect
+ * Bedtime check-in (code: Night Notes), opened from Home before recording: what happened today that may affect
  * tonight, then any remedies for tonight, as icons to tap. It goes with the night when recording stops.
  * "Same as last night" fills in the previous night's choices in one tap (shown while there are any to add).
  * Done saves (and says how many are chosen); back leaves without saving.
  * Same template as a night's details (DetailPage): "‹ Back", large title, sticky header.
+ *
+ * With nightId (from a night's report): the same screen, to add or change what was logged for a night
+ * already recorded, e.g. something forgotten at bedtime. It starts with that night's choices and saves to
+ * that night; worded in the past tense, without "Same as last night".
  */
-export function NightNotesScreen({ onClose, slideIn = Platform.OS === 'web' }: { onClose: () => void; slideIn?: boolean }) {
+export function NightNotesScreen({ onClose, nightId, slideIn = Platform.OS === 'web' }: { onClose: () => void; nightId?: string; slideIn?: boolean }) {
   const notes = useNightNotes();
-  const [draft, setDraft] = useState<string[]>(notes.tonight);
+  const [draft, setDraft] = useState<string[]>(nightId ? nightEntry(notes, nightId).notes : notes.tonight);
   const toggle = (id: string) => setDraft((d) => (d.includes(id) ? d.filter((x) => x !== id) : [...d, id]));
-  const toAdd = previousNotes(notes, useNights()).filter((id) => !draft.includes(id));
+  const previous = previousNotes(notes, useNights());
+  const toAdd = nightId ? [] : previous.filter((id) => !draft.includes(id));
 
   return (
     <DetailPage
-      backLabel="Recording"
+      backLabel={nightId ? 'Report' : 'Home'}
       title="Bedtime check-in"
-      subtitle="Anything that may affect tonight."
+      subtitle={nightId ? 'Anything that may have affected this night.' : 'Anything that may affect tonight.'}
       onBack={onClose}
       slideIn={slideIn}
       footer={(leave) => (
         <Button
           label={draft.length ? `Done · ${draft.length} selected` : 'Done'}
           onPress={() => {
-            saveTonight(draft);
+            if (nightId) saveNight(nightId, draft);
+            else saveTonight(draft);
             leave(onClose);
           }}
         />
@@ -46,7 +52,7 @@ export function NightNotesScreen({ onClose, slideIn = Platform.OS === 'web' }: {
           <IconChoiceGrid options={BEFORE_SLEEP} selected={draft} onToggle={toggle} />
         </View>
         <AppText variant="heading" color="text" accessibilityRole="header" style={styles.remedies}>
-          Using a remedy tonight?
+          {nightId ? 'Used a remedy?' : 'Using a remedy tonight?'}
         </AppText>
         {REMEDY_GROUPS.map((group) => (
           <View key={group.title} style={styles.group}>
