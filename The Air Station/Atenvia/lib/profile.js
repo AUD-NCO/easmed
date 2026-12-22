@@ -1,5 +1,5 @@
 // Patient details the mock data doesn't carry yet: address, body measurements, medical history and
-// caregiver. Made up from each patient's id, so they stay the same on every load. Used by V1 and V2.
+// caregiver. Made up from each patient's id, so they stay the same on every load.
 // With real data, replace the function body and keep the shape.
 
 import { between, pick, round1, seed } from "@/lib/clinical";

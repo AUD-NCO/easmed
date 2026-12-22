@@ -37,7 +37,7 @@ export function useSession() {
 
   useEffect(() => {
     // Default to the first demo user so deep links work without logging in.
-    setSession(read() || signIn("u1"));
+    setSession(read() || signIn(users[0].id));
   }, []);
 
   if (!session) return { ready: false };

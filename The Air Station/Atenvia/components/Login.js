@@ -41,10 +41,9 @@ function maskPhone(phone) {
 }
 
 const RESEND_SECONDS = 30;
-const TEAM_OFF = ["internal"]; // personas that can't log in to V2 yet
+const TEAM_OFF = ["internal"]; // personas that can't log in yet
 
-// simple: V1's login. Log in works with empty fields, no mobile code option, no demo account picker.
-export default function Login({ home = "/v2/dashboard", simple = false }) {
+export default function Login({ home = "/dashboard" }) {
   const router = useRouter();
   const [step, setStep] = useState("login");
   const [email, setEmail] = useState("");
@@ -83,9 +82,9 @@ export default function Login({ home = "/v2/dashboard", simple = false }) {
   }
 
   function finish(by) {
-    // The Air Station team login is switched off in V2 for now (22 Dec): it stays in the list,
+    // The Air Station team login is switched off for now (22 Dec): it stays in the list,
     // disabled, and its email or number logs in as the first demo doctor instead.
-    const allowed = simple ? users : users.filter((x) => !TEAM_OFF.includes(x.persona));
+    const allowed = users.filter((x) => !TEAM_OFF.includes(x.persona));
     const u =
       (by === "phone"
         ? allowed.find((x) => x.phone && digits(x.phone) === digits(phone))
@@ -98,7 +97,6 @@ export default function Login({ home = "/v2/dashboard", simple = false }) {
 
   function submitLogin(e) {
     e.preventDefault();
-    if (simple) return finish("email");
     const next = {};
     if (!EMAIL.test(email.trim())) next.email = "Enter your work email, like name@clinic.sg.";
     if (!password) next.password = "Enter your password.";
@@ -193,13 +191,11 @@ export default function Login({ home = "/v2/dashboard", simple = false }) {
                   </div>
                 </div>
                 <Button type="submit" renderIcon={ArrowRight}>Log in</Button>
-                {!simple && (
-                  <p>
-                    <Link href="#" size="lg" onClick={(e) => { e.preventDefault(); go("mobile"); }}>
-                      Log in with a code sent to your mobile instead
-                    </Link>
-                  </p>
-                )}
+                <p>
+                  <Link href="#" size="lg" onClick={(e) => { e.preventDefault(); go("mobile"); }}>
+                    Log in with a code sent to your mobile instead
+                  </Link>
+                </p>
               </Stack>
             </Form>
           )}
@@ -351,7 +347,7 @@ export default function Login({ home = "/v2/dashboard", simple = false }) {
             <Link href="#" size="sm">Privacy</Link>
             <Link href="#" size="sm">Terms</Link>
           </div>
-          {!simple && <div className="at-login-demo">
+          <div className="at-login-demo">
             <Select
               id="demo"
               size="sm"
@@ -364,7 +360,7 @@ export default function Login({ home = "/v2/dashboard", simple = false }) {
                 <SelectItem key={u.id} value={u.id} text={`${u.role} · ${u.name}`} disabled={TEAM_OFF.includes(u.persona)} />
               ))}
             </Select>
-          </div>}
+          </div>
         </div>
       </section>
 

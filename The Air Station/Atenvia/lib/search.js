@@ -2,10 +2,16 @@
 // name, the referring doctor, "blocked nose" or "ramp", and sees which patient it was and why
 // they matched.
 //
-// Every word typed must match somewhere on the patient. A word matches the start of a word in a
-// field, or with one typo for words of 5 letters or more (two for 8 or more).
+// Searching starts at 2 characters (MIN_QUERY). Every word typed must match somewhere on the
+// patient. A word matches the start of a word in a field, or with one typo for words of 5 letters or
+// more (two for 8 or more). A query of only short words (under 3 letters, e.g. "ng") matches just
+// the name, ID and referring doctor: in the notes it would match nearly everyone. In a longer
+// phrase ("no answer") short words count everywhere.
 // Device make and model are left out on purpose: hundreds of patients share one model, so they
 // would flood the results (Dr Riane).
+
+export const MIN_QUERY = 2;
+const SHORT = 3; // a query of only words shorter than this matches name, ID and doctor only
 
 const norm = (s) => (s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
 const words = (s) => norm(s).split(/[^a-z0-9]+/).filter(Boolean);
@@ -38,9 +44,9 @@ function wordMatches(token, word) {
 // The fields searched, most telling first. weight orders the results.
 function fieldsOf(p) {
   const f = [
-    { label: "Name", text: p.name, weight: 5 },
-    { label: "ID", text: p.id, weight: 5 },
-    { label: "Referred by", text: p.referringDoctor, weight: 2 },
+    { label: "Name", text: p.name, weight: 5, short: true },
+    { label: "ID", text: p.id, weight: 5, short: true },
+    { label: "Referred by", text: p.referringDoctor, weight: 2, short: true },
   ];
   if (p.diagnosis) f.push({ label: "Sleep test", text: `${p.diagnosis.severity} sleep apnoea, AHI ${p.diagnosis.ahi}`, weight: 1 });
   if (p.followUp) f.push({ label: "Follow-up", text: `${p.followUp.cause}. ${p.followUp.action}.`, weight: 2 });
@@ -62,11 +68,12 @@ function snippet(text, tokens) {
 }
 
 // Returns null when the patient doesn't match, else { score, where, snippet }.
-// where/snippet are null when the match is on the name or ID (nothing to explain).
+// where/snippet are null when the match is on the name, ID or referring doctor (already in the row).
 export function matchPatient(p, query) {
   const tokens = words(query);
-  if (!tokens.length) return { score: 0, where: null, snippet: null };
-  const fields = fieldsOf(p).map((f) => ({ ...f, words: words(f.text) }));
+  if (!tokens.length || norm(query).trim().length < MIN_QUERY) return { score: 0, where: null, snippet: null };
+  const onlyShort = tokens.every((t) => t.length < SHORT);
+  const fields = fieldsOf(p).filter((f) => !onlyShort || f.short).map((f) => ({ ...f, words: words(f.text) }));
   let score = 0;
   for (const t of tokens) {
     const hits = fields.filter((f) => f.words.some((w) => wordMatches(t, w)));
@@ -77,6 +84,6 @@ export function matchPatient(p, query) {
   const best = fields
     .map((f) => ({ f, n: tokens.filter((t) => f.words.some((w) => wordMatches(t, w))).length }))
     .sort((a, b) => b.n - a.n || b.f.weight - a.f.weight)[0].f;
-  if (best.label === "Name" || best.label === "ID") return { score, where: null, snippet: null };
+  if (best.short) return { score, where: null, snippet: null };
   return { score, where: best.label, snippet: snippet(best.text, tokens) };
 }

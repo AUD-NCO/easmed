@@ -42,7 +42,7 @@ export function alertsOf(patients) {
 
 // Where an alert opens: the patient, on the part of the page the alert is about.
 export function alertHref(a) {
-  const base = `/v2/patients/${a.p.id}`;
+  const base = `/patients/${a.p.id}`;
   if (a.type === "Sleep test not booked") return `${base}?tab=profile`;
   if (a.type === "CPAP trial not booked") return `${base}?tab=sleep`;
   return `${base}?tab=therapy`;

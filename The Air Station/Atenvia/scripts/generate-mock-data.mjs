@@ -1,12 +1,11 @@
 // Generates mock patients for the Atenvia prototype.
-//   node scripts/generate-mock-data.mjs data/patients.json           15 patients (V1)
-//   node scripts/generate-mock-data.mjs data/patients-v2.json 100     100 patients (V2)
-// The first 15 are the same in both files; the rest follow a realistic spread of stages,
-// clinics and doctors.
+//   node scripts/generate-mock-data.mjs data/patients.json
+// 100 patients: 15 hand-picked to show each case, the rest following a realistic spread of
+// stages, clinics and doctors. Seeded, so the same file every run.
 import fs from "node:fs";
 
-const out = process.argv[2];
-const COUNT = Number(process.argv[3] || 15);
+const out = process.argv[2] || "data/patients.json";
+const COUNT = Number(process.argv[3] || 100);
 let seed = 7;
 const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
 const pick = (a) => a[Math.floor(rnd() * a.length)];
@@ -57,7 +56,7 @@ const roster = [
   ["compliant", "c1"], ["dropped_off", "c1"], ["trial", "c2"], ["compliant", "c1"],
   ["non_compliant", "c1"], ["awaiting_study", "c1"], ["compliant", "c2"],
 ];
-// Beyond the first 15: roughly what a clinic panel looks like. Most patients on long-term CPAP,
+// Beyond the hand-picked 15: roughly what a clinic panel looks like. Most patients on long-term CPAP,
 // about a quarter of them below goal, a steady flow of new referrals and trials.
 {
   let s2 = 99;
@@ -261,15 +260,15 @@ const patients = people.slice(0, roster.length).map(([name, sex, age], i) => {
   };
 });
 
-// V2 only (patients after the first 15, so V1's file never changes). No randomness, so every
-// other value stays as it was. From the 22 Dec 2026 review:
+// Changes from the 22 Dec 2026 reviews, made to patients after the hand-picked 15 (which stay as
+// they were). No randomness, so every other value stays as it was:
 //   - "Waiting to start CPAP": sleep test done, moderate or severe sleep apnoea, CPAP trial not
 //     started yet, so a doctor can see who to start first (Dia).
 //   - After the trial review: bought the machine (the date counts as CPAP adoption), or returned
 //     the trial unit and went another way, e.g. an oral appliance (Andrew).
 //   - Each machine says whether it's a trial unit or the patient's own; a bought machine keeps
 //     the trial unit's serial number as history.
-if (COUNT > 15) {
+{
   const later = (i) => i >= 15;
   const plusDays = (isoDate, n) => iso(new Date(new Date(`${isoDate}T00:00:00`).getTime() + n * 864e5));
   // Five of the longer waits for a sleep test become "sleep test done, waiting to start CPAP".

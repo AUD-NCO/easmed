@@ -28,10 +28,10 @@ import { signOut } from "@/lib/session";
 // Doctors and Machines are for The Air Station team only: the doctors on the panel and what
 // each can see, and the CPAP fleet.
 const LINKS = [
-  { href: "/v2/dashboard", label: "Dashboard" },
-  { href: "/v2/patients", label: "Patients" },
-  { href: "/v2/doctors", label: "Doctors", internalOnly: true },
-  { href: "/v2/machines", label: "Machines", internalOnly: true },
+  { href: "/dashboard", label: "Dashboard" },
+  { href: "/patients", label: "Patients" },
+  { href: "/doctors", label: "Doctors", internalOnly: true },
+  { href: "/machines", label: "Machines", internalOnly: true },
 ];
 
 export default function TopNav({ session }) {
@@ -42,7 +42,7 @@ export default function TopNav({ session }) {
 
   return (
     <Header aria-label="Atenvia" className="at-shell">
-      <NextLink href="/v2/dashboard" className="at-topbar-logo" aria-label="Atenvia, go to dashboard">
+      <NextLink href="/dashboard" className="at-topbar-logo" aria-label="Atenvia, go to dashboard">
         <img src="/atenvia-logo-white.svg" alt="" width={103} height={24} />
       </NextLink>
 
@@ -87,8 +87,8 @@ export default function TopNav({ session }) {
         <MenuButton label={user.name} kind="ghost" size="lg" menuAlignment="bottom-end">
           <MenuItem label={`${user.role} · ${user.email}`} disabled />
           <MenuItemDivider />
-          <MenuItem label="Settings" onClick={() => router.push("/v2/settings")} />
-          <MenuItem label="Log out" onClick={() => { signOut(); clearAlertsRead(); router.push("/v2"); }} />
+          <MenuItem label="Settings" onClick={() => router.push("/settings")} />
+          <MenuItem label="Log out" onClick={() => { signOut(); clearAlertsRead(); router.push("/"); }} />
         </MenuButton>
       </HeaderGlobalBar>
     </Header>

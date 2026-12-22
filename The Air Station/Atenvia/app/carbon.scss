@@ -1,6 +1,6 @@
 // Atenvia design system: IBM Carbon, used as is, with three system-level choices.
 //   1. Theme: Carbon Gray 10 (a light grey page, white cards and tables on top, like IBM's own
-//      products), with the header and side navigation in Carbon's dark theme, recoloured (.at-shell).
+//      products), with the header in Carbon's dark theme, recoloured (.at-shell).
 //   2. Colour comes from one palette of --at-* tokens (below). Every Carbon colour token that
 //      carries brand or status colour reads from it, so changing the palette re-colours the whole
 //      app: buttons, links, focus, selection, status icons, banners, charts, header, login panel.
@@ -56,7 +56,7 @@
 // ---------------------------------------------------------------------------
 // Palette: the only colour values in the app.
 // ---------------------------------------------------------------------------
-// Brand palette, from public/atenvia-logo.svg (V2, and the default).
+// Brand palette, from public/atenvia-logo.svg.
 $at-palette-brand: (
   brand: #1d4ed8,             // logo blue: buttons, links, focus, chart bars (6.7:1 on white)
   brand-hover: #1a45c2,       // button hover
@@ -87,7 +87,7 @@ $at-palette-brand: (
   tag-therapy-text: #005d5d,
   tag-therapy-hover: #9ef0f0,
   chart-neutral: #6f6f6f,     // set values on charts (Carbon gray-60)
-  shell: #25346e,             // header and V1 side navigation: logo navy
+  shell: #25346e,             // header: logo navy
   shell-hover: #2f3f82,
   shell-active: #1c2857,
   shell-raised: #374994,
@@ -96,49 +96,6 @@ $at-palette-brand: (
   shell-accent: #9db6f6,
   shell-text: #ffffff,
   logo-filter: none,          // the logo image as drawn (blue A)
-);
-
-// TEMPORARY (Dec 2026): V1 is shown in black and white for the Dec 22 review. Same structure,
-// only the palette changes. Applied by components/v1/Palette.js: the .at-v1 wrapper, and
-// html[data-palette='v1'] for Carbon menus that open outside it. Delete this map and that rule
-// below to give V1 the brand palette.
-$at-palette-mono: (
-  brand: #161616,             // Carbon gray-100
-  brand-hover: #393939,       // gray-80
-  brand-dark: #000000,
-  brand-tint: #e0e0e0,        // gray-20
-  brand-light: #c6c6c6,       // gray-30, 7.5:1 on #393939
-  brand-light-hover: #e0e0e0,
-  placeholder: #525252,
-  status-error: #161616,      // status by icon shape and words only
-  status-warning: #161616,
-  status-warning-mark: #ffffff,
-  status-info: #6f6f6f,
-  status-success: #6f6f6f,
-  status-error-inverse: #f4f4f4,
-  status-warning-inverse: #f4f4f4,
-  status-info-inverse: #c6c6c6,
-  status-success-inverse: #c6c6c6,
-  notification-error: #f4f4f4,
-  notification-warning: #f4f4f4,
-  notification-info: #f4f4f4,
-  notification-success: #f4f4f4,
-  tag-sleep: #e0e0e0,         // gray-20
-  tag-sleep-text: #161616,
-  tag-sleep-hover: #c6c6c6,
-  tag-therapy: #c6c6c6,       // gray-30
-  tag-therapy-text: #161616,
-  tag-therapy-hover: #a8a8a8,
-  chart-neutral: #8d8d8d,
-  shell: #161616,
-  shell-hover: #262626,
-  shell-active: #000000,
-  shell-raised: #393939,
-  shell-border: #393939,
-  shell-border-strong: #6f6f6f,
-  shell-accent: #c6c6c6,
-  shell-text: #ffffff,
-  logo-filter: brightness(0), // the logo image drawn in solid black
 );
 
 // Emits a palette as --at-* tokens, then re-declares every token built from them on the same
@@ -168,7 +125,6 @@ $at-palette-mono: (
   // Carbon Charts take colours as strings; components/charts pass these (see lib/status.js).
   --at-chart-bar: var(--at-brand);
   --at-chart-goal: var(--at-status-success);
-  --at-chart-limit: var(--at-status-error);
   --at-chart-set: var(--at-chart-neutral);
   --at-login-panel: radial-gradient(120% 90% at 100% 0%, var(--at-brand) 0%, var(--at-shell) 100%);
 }
@@ -176,9 +132,8 @@ $at-palette-mono: (
 // Declared on the page, so every part of Carbon (including prebuilt CSS such as Carbon Charts and
 // the base reset) reads the same values.
 :root { @include at-palette($at-palette-brand); }
-html[data-palette='v1'], .at-v1 { @include at-palette($at-palette-mono); }
 
-// App shell (header, and V1's side navigation): Carbon's dark Gray 100 theme with its surfaces from
+// App shell (header): Carbon's dark Gray 100 theme with its surfaces from
 // the palette's shell colours. Popovers opened from the header put .at-light on their PopoverContent,
 // so the box, its caret and everything inside switch back to the light theme.
 .at-shell {
@@ -287,6 +242,11 @@ $at-type-map: (
 .at-metric-value { @include type.type-style('heading-03'); font-weight: var(--at-weight-regular); }
 .at-body { @include type.type-style('body-01'); }
 .at-helper { @include type.type-style('label-01'); color: var(--cds-text-secondary); }
+// One line, cut with … (the full text is in the title).
+.at-one-line { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+// A table cell with a second line (search matches): room above and below, so it sits in the taller
+// row like the one-line cells beside it.
+.at-cell-two-line { padding-block: $spacing-03; }
 .at-tile-value { @include type.type-style('heading-05'); }
 // Small brand-blue icon that anchors a dashboard tile.
 .at-tile-icon { flex: none; fill: var(--cds-interactive); }
@@ -316,12 +276,12 @@ $at-type-map: (
 .at-filter-sm { flex: none; }
 // A form field at a readable width instead of the full panel width.
 .at-field { inline-size: 18rem; max-inline-size: 100%; }
-// Plain text beside a large (48px) field, centred on the field.
-.at-field-text { display: flex; align-items: center; min-block-size: $spacing-09; }
 // Fill the grid cell, so tiles in one row share the tallest one's height.
 .at-fill { block-size: 100%; }
-// Dashboard counts: five tiles in one row on large screens (Carbon's 16 columns don't divide by five).
-// Patients: the four tabs fill the row, Filters (48px, like the tabs) on the right.
+// Dashboard counts: the cards in one row on large screens (Carbon's 16 columns don't divide by five).
+.at-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: $spacing-07; }
+// Patients: the four tabs fill the row (our own row around Carbon's content switcher), Filters
+// (48px, like the tabs) on the right.
 .at-tabs-row { display: flex; align-items: stretch; gap: $spacing-05; }
 .at-tabs-row > .cds--content-switcher { flex: 1; }
 // The Filters flyout on Patients: date ranges stacked, Carbon's ButtonSet (Reset, Apply) along the bottom.
@@ -329,10 +289,9 @@ $at-type-map: (
 .at-filter-flyout-body { display: flex; flex-direction: column; gap: $spacing-06; padding: $spacing-05; }
 // Applied filters as tags above the table, with "Clear filters" after them.
 .at-filters-tags { display: flex; flex-wrap: wrap; align-items: center; gap: $spacing-03; padding: $spacing-03 $spacing-05; }
-.at-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: $spacing-07; }
-// Read-only details: label above value, on one grid so columns line up across sections.
 // Two fields side by side, e.g. email and mobile.
 .at-two { display: grid; grid-template-columns: 1fr 1fr; gap: $spacing-06 $spacing-07; }
+// Read-only details: label above value, on one grid so columns line up across sections.
 .at-kv { display: grid; grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr)); gap: $spacing-06 $spacing-05; }
 
 // "See all" link under a shortened dashboard table.
@@ -350,11 +309,11 @@ $at-type-map: (
 .at-status-icon--info { fill: var(--cds-support-info); }
 .at-status-icon--success { fill: var(--cds-support-success); }
 
-// Exception (22 Dec 2026, to confirm with Kedar): Carbon's set buttons are 196px each, but a popover is
+// Approved exception (22 Dec 2026): Carbon's set buttons are 196px each, but a popover is
 // at most 368px, so Reset and Apply would overhang the Filters flyout. They share its width equally.
 .at-filter-flyout .cds--btn-set .cds--btn { flex: 1 1 50%; max-inline-size: none; }
 
-// Exception (22 Dec 2026, to confirm with Kedar), V2 only (.at-page): Carbon fills table headers with
+// Approved exception (22 Dec 2026), inside the app (.at-page): Carbon fills table headers with
 // gray-20, which reads heavy on white. Headers here sit on the table's own white with Carbon's strong
 // border under them; a sortable header still turns Carbon's hover grey.
 .at-page .cds--data-table { --cds-layer-accent: var(--cds-layer-01); --cds-layer-accent-hover: var(--cds-layer-hover-01); }
@@ -409,7 +368,7 @@ html[data-input='mouse'] {
 // The three containers on the patient page (summary card, data panel, notes panel) all keep their
 // content 24px from every edge. Here the tab row, its rule and the content start 24px in.
 .at-data-panel { flex: 1; display: flex; flex-direction: column; background: var(--cds-layer-01); padding: $spacing-06; }
-// Exception (22 Dec 2026, to confirm with Kedar): Carbon pads the tab content 16px on every side, which
+// Approved exception (22 Dec 2026): Carbon pads the tab content 16px on every side, which
 // would put it 40px in. Only the 24px gap under the tabs stays; the panel gives the 24px edges.
 .at-data-panel > .cds--tab-content { padding: $spacing-06 0 0; }
 .at-data-panel > .cds--tab-content:not([hidden]) { flex: 1; display: flex; flex-direction: column; }
@@ -421,9 +380,9 @@ html[data-input='mouse'] {
 .at-panel-sections > .at-after-list { margin-block-start: $spacing-07; padding-block-start: 0; border-block-start: 0; }
 // Key numbers in a row, on the same left edge as the title above them; columns set apart by space.
 .at-metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: $spacing-07; }
-// The patient page summary card: 24px on every side (Carbon's 16px tile padding plus 8px), key
-// numbers, then the journey (its own line divides the two).
-.at-summary { padding: $spacing-03; }
+// Cards (tiles) with 24px on every side, like the other containers: Carbon's 16px tile padding plus
+// 8px. Used by the patient page summary (key numbers, then the journey) and the Settings cards.
+.at-card-inset { padding: $spacing-03; }
 // Each journey step's box is 28px tall but its date line hangs 20px below it: room for that line,
 // so the card has the same 24px under the dates as above the first label.
 .at-summary-journey { margin-block-start: $spacing-07; padding-block-end: 1.25rem; }
@@ -441,7 +400,6 @@ html[data-input='mouse'] {
 .at-notes > .at-section-title { margin-block-end: $spacing-05; }
 .at-notes-compose { display: flex; flex-direction: column; gap: $spacing-03; padding-block-end: $spacing-06; border-block-end: 1px solid var(--cds-border-subtle-01); }
 .at-notes-tools { display: grid; grid-template-columns: minmax(0, 1fr) 13rem; gap: $spacing-03; padding-block: $spacing-06 $spacing-03; }
-.at-notes-tools--single { grid-template-columns: minmax(0, 1fr); }
 .at-notes-list { flex: 1; min-block-size: 0; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--cds-border-subtle-01) transparent; }
 // Posted notes: author, role and date, then the note; a full-width rule between notes, no fill.
 .at-note-list > .at-note { display: flex; flex-direction: column; gap: $spacing-02; padding-block: $spacing-05; border-block-end: 1px solid var(--cds-border-subtle-01); }
@@ -470,41 +428,17 @@ html[data-input='mouse'] {
 .at-login-demo { max-inline-size: 18rem; padding: $spacing-04; border: 1px dashed var(--cds-border-strong-01); }
 .at-login-right { display: flex; flex-direction: column; justify-content: flex-end; gap: $spacing-05; padding: $spacing-10; background: var(--at-login-panel); }
 
-// ---------------------------------------------------------------------------
-// V1 prototype (/v1): layout only, same tokens. Fixed left navigation is Carbon's 16rem SideNav.
-// ---------------------------------------------------------------------------
-.at-v1-content { margin-inline-start: 16rem; padding: $spacing-09 + $spacing-05 $spacing-07 $spacing-10; }
-// V1 header search: always open. At rest it blends into the header (no lighter block, no extra
-// line); while typing it switches to the light theme (white field, dark text), so it's clear where you type.
-.at-v1-search { inline-size: 22rem; }
-.at-v1-search .cds--search-input { background-color: transparent; border-block-end-color: transparent; }
-.at-v1-search .cds--search-input:hover { background-color: var(--cds-background-hover); }
-.at-v1-search .cds--search:focus-within { @include theme.theme(); }
-.at-v1-search .cds--search:focus-within .cds--search-input { background-color: var(--cds-field-01); color: var(--cds-text-primary); }
-.at-v1-search .cds--search:focus-within .cds--search-input::placeholder { color: var(--cds-text-placeholder); }
-.at-v1-search .cds--search:focus-within .cds--search-magnifier-icon,
-.at-v1-search .cds--search:focus-within .cds--search-close svg { fill: var(--cds-icon-primary); }
-// Alerts popover (V1 and V2): as wide as Carbon allows a popover (368px), scrolls inside.
+// Alerts popover: as wide as Carbon allows a popover (368px), scrolls inside.
 .at-notif { display: flex; flex-direction: column; gap: $spacing-05; inline-size: 23rem; max-block-size: calc(100vh - 6rem); padding: $spacing-05; }
 .at-notif-list { flex: 1; min-block-size: 0; overflow-y: auto; border-block-start: 1px solid var(--cds-border-subtle-01); }
 .at-notif-item { display: flex; flex-direction: column; gap: $spacing-03; padding-block: $spacing-05; border-block-end: 1px solid var(--cds-border-subtle-01); }
-// Two fields or two values side by side.
-.at-v1-two { display: grid; grid-template-columns: 1fr 1fr; gap: $spacing-06 $spacing-07; }
-// Tile with a heading row and a body, like the sections of the patient card. No rule under the
-// heading: lists and tables inside bring their own top line.
-.at-v1-tile-head { display: flex; align-items: center; justify-content: space-between; gap: $spacing-05; margin-block-end: $spacing-06; }
 // Approved exception (Dec 2026): Carbon's line tabs only underline the tabs themselves. Continue that
 // same 2px line across the full width, so the tab row reads as one separator.
 .at-tabs-full { box-shadow: inset 0 -2px 0 var(--cds-border-subtle); } // the same token Carbon uses under each tab
-// Exception (22 Dec 2026, to confirm with Kedar: the tabs anchor the patient page): Carbon's large text
+// Approved exception (22 Dec 2026, the tabs anchor the patient page): Carbon's large text
 // size (16px) for the tab labels, the selected one bold. Their 48px height comes from Carbon's Layout size.
 .at-tabs-lg .cds--tabs__nav-link { @include type.type-style('body-compact-02'); }
 .at-tabs-lg .cds--tabs__nav-item--selected { @include type.type-style('heading-compact-02'); }
-// Metric strip: numbers in a row, each with a thin rule on its left (no box around every number).
-.at-v1-metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: $spacing-07 $spacing-06; }
-.at-v1-metrics > * { display: flex; flex-direction: column; gap: $spacing-02; padding-inline-start: $spacing-04; border-inline-start: 2px solid var(--cds-border-subtle-01); }
-.at-v1-value { @include type.type-style('heading-03'); }
-.at-v1-files > li { display: flex; align-items: center; justify-content: space-between; gap: $spacing-05; padding-block: $spacing-04; border-block-end: 1px solid var(--cds-border-subtle-01); }
 
 // Desktop only: below 1056px (Carbon's lg breakpoint, where the header links show), a message instead of the app.
 .at-desktop-gate { display: none; }

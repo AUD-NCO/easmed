@@ -71,7 +71,7 @@ export default function AlertsPanel({ onClose }) {
         ))}
       </ul>
 
-      <Link href="/v2/alerts" renderIcon={ArrowRight} onClick={(e) => { e.preventDefault(); open("/v2/alerts"); }}>
+      <Link href="/alerts" renderIcon={ArrowRight} onClick={(e) => { e.preventDefault(); open("/alerts"); }}>
         See all alerts by priority
       </Link>
     </div>

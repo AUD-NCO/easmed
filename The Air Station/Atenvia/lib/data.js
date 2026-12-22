@@ -1,9 +1,10 @@
-// Data layer for V2 (100 mock patients). V1 reads data/patients.json (15 patients) on its own.
+// Data layer (100 mock patients).
 // Patient screens read patient data through these functions. To connect real APIs,
 // replace the bodies below with fetch calls; the return shapes are the contract
 // the UI expects (see /data/*.json for examples).
 
-import patients from "@/data/patients-v2.json";
+import patients from "@/data/patients.json";
+import clinics from "@/data/clinics.json";
 import { alertsOf } from "@/lib/alerts";
 import { isBehind } from "@/lib/patient";
 import { between, pick, seed } from "@/lib/clinical";
@@ -66,7 +67,7 @@ export async function getMachines() {
       brand: m.brand,
       model: m.model,
       cloud: m.cloud,
-      clinicId: i % 3 === 2 ? "c2" : "c1",
+      clinicId: clinics[i % 3 === 2 ? 1 : 0].id, // two of every three at the first clinic
       status,
       patient: null,
       since: new Date(TODAY.getTime() - back * 864e5).toISOString().slice(0, 10),

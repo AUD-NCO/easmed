@@ -52,7 +52,7 @@ import { useAppSession } from "@/components/AppShell";
 import { TODAY, formatShortDate } from "@/lib/format";
 import { GROUPS, columnsOf, groupOf, stageOrder } from "@/lib/pathway";
 import { inClinic } from "@/lib/session";
-import { matchPatient } from "@/lib/search";
+import { MIN_QUERY, matchPatient } from "@/lib/search";
 import PathwayCell from "@/components/PathwayCell";
 
 const ALL_DOCTORS = "All referring doctors";
@@ -129,7 +129,7 @@ export default function PatientsView({ patients: all, initialFilter }) {
   // Visible patients in journey order (stage), then by name.
   // While searching, best matches first, each with where it matched (see lib/search.js).
   const matches = useMemo(() => {
-    if (!query.trim()) return null;
+    if (query.trim().length < MIN_QUERY) return null;
     return Object.fromEntries(clinicPatients.map((p) => [p.id, matchPatient(p, query)]).filter(([, m]) => m));
   }, [clinicPatients, query]);
 
@@ -168,15 +168,15 @@ export default function PatientsView({ patients: all, initialFilter }) {
     if (key !== "name") { const c = columns.find((x) => x.key === key); return c ? <PathwayCell column={c} p={p} /> : null; }
     const m = matches?.[p.id];
     const link = (
-      <Link href={`/v2/patients/${p.id}`} onClick={(e) => { e.preventDefault(); e.stopPropagation(); router.push(`/v2/patients/${p.id}`); }}>
+      <Link href={`/patients/${p.id}`} onClick={(e) => { e.preventDefault(); e.stopPropagation(); router.push(`/patients/${p.id}`); }}>
         {p.name}
       </Link>
     );
-    // While searching, a second line says where the words were found.
+    // While searching, a second line says where the words were found (one line, cut with …).
     return m?.where ? (
-      <div className="at-stack-02">
+      <div className="at-stack-02 at-cell-two-line">
         {link}
-        <p className="at-helper">{m.where}: {m.snippet}</p>
+        <p className="at-helper at-one-line" title={`${m.where}: ${m.snippet}`}>{m.where}: {m.snippet}</p>
       </div>
     ) : link;
   }
@@ -327,7 +327,7 @@ export default function PatientsView({ patients: all, initialFilter }) {
                       if (!patient) return null;
                       const { key, ...props } = getRowProps({ row });
                       return (
-                        <TableRow key={key} {...props} className="at-row-link" onClick={() => router.push(`/v2/patients/${row.id}`)}>
+                        <TableRow key={key} {...props} className="at-row-link" onClick={() => router.push(`/patients/${row.id}`)}>
                           {row.cells.map((cell) => (
                             <TableCell key={cell.id}>{renderCell(cell.info.header, patient)}</TableCell>
                           ))}

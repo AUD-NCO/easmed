@@ -142,7 +142,7 @@ export default function DashboardView({ patients: all }) {
               <TableRow><TableCell colSpan={columns.length}>No patients in {g.label.toLowerCase()}.</TableCell></TableRow>
             )}
             {rows.slice(0, LIMIT).map((p) => (
-              <TableRow key={p.id} className="at-row-link" onClick={() => go(`/v2/patients/${p.id}`)}>
+              <TableRow key={p.id} className="at-row-link" onClick={() => go(`/patients/${p.id}`)}>
                 {columns.map((c) => <TableCell key={c.key}>{c.key === "name" ? name(p) : <PathwayCell column={c} p={p} />}</TableCell>)}
               </TableRow>
             ))}
@@ -150,7 +150,7 @@ export default function DashboardView({ patients: all }) {
         </Table>
         {rows.length > LIMIT && (
           <div className="at-table-more">
-            <Link href={`/v2/patients?status=${g.id}`} onClick={(e) => { e.preventDefault(); go(`/v2/patients?status=${g.id}`); }} renderIcon={ArrowRight}>
+            <Link href={`/patients?status=${g.id}`} onClick={(e) => { e.preventDefault(); go(`/patients?status=${g.id}`); }} renderIcon={ArrowRight}>
               See all {rows.length}
             </Link>
           </div>
@@ -221,7 +221,7 @@ export default function DashboardView({ patients: all }) {
     .sort((a, b) => b.attention - a.attention || b.patients - a.patients);
 
   const name = (p) => (
-    <Link href={`/v2/patients/${p.id}`} onClick={(e) => { e.preventDefault(); e.stopPropagation(); go(`/v2/patients/${p.id}`); }}>
+    <Link href={`/patients/${p.id}`} onClick={(e) => { e.preventDefault(); e.stopPropagation(); go(`/patients/${p.id}`); }}>
       {p.name}
     </Link>
   );
@@ -250,7 +250,7 @@ export default function DashboardView({ patients: all }) {
               title={`${unread} new alert${unread === 1 ? "" : "s"} to review`}
               subtitle={[...new Set(alerts.filter((a) => a.unread).map((a) => a.type))].join(" · ")}
               actionButtonLabel="Review alerts"
-              onActionButtonClick={() => go("/v2/alerts")}
+              onActionButtonClick={() => go("/alerts")}
               onCloseButtonClick={() => setBannerOpen(false)}
             />
           </div>
@@ -261,7 +261,7 @@ export default function DashboardView({ patients: all }) {
             <Notification size={16} aria-hidden="true" />
             {unread > 0 ? `${unread} new alert${unread === 1 ? "" : "s"}` : "No new alerts"}
             {alerts.length > 0 && (
-              <Link href="/v2/alerts" onClick={(e) => { e.preventDefault(); go("/v2/alerts"); }}>
+              <Link href="/alerts" onClick={(e) => { e.preventDefault(); go("/alerts"); }}>
                 See all {alerts.length} alerts
               </Link>
             )}
@@ -275,8 +275,8 @@ export default function DashboardView({ patients: all }) {
       {tiles.map((t) => (
           <ClickableTile
             key={t.key}
-            href={`/v2/patients?status=${t.href ?? t.key}`}
-            onClick={(e) => { e.preventDefault(); go(`/v2/patients?status=${t.href ?? t.key}`); }}
+            href={`/patients?status=${t.href ?? t.key}`}
+            onClick={(e) => { e.preventDefault(); go(`/patients?status=${t.href ?? t.key}`); }}
             renderIcon={ArrowRight}
             className="at-fill"
           >
@@ -307,7 +307,7 @@ export default function DashboardView({ patients: all }) {
               headers: ["Machine", "Data from", "In use", "On trial", "Service due in 30 days"],
               rows: machines.map((m) => [m.name, m.cloud, m.inUse, m.onTrial, m.serviceSoon || "—"]),
               empty: "No machines out.",
-              href: "/v2/machines",
+              href: "/machines",
             })}
           </Column>
           <Column sm={4} md={8} lg={16} className="at-section">
@@ -317,7 +317,7 @@ export default function DashboardView({ patients: all }) {
               headers: ["Doctor", "Patients", "Need attention", "Status"],
               rows: panel.map((d) => [d.name, d.patients, d.attention || "—", d.status]),
               empty: "No doctors yet.",
-              href: "/v2/doctors",
+              href: "/doctors",
             })}
           </Column>
         </>

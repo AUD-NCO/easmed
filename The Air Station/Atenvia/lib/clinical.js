@@ -1,7 +1,7 @@
 // Clinical numbers the mock data doesn't carry yet: central AHI and P95 pressure per night,
 // sleep study detail (RDI, central and REM AHI, oxygen, heart rate, stages, hypnogram),
 // and why a patient fell behind. Made up from each patient's id, so they stay the same on
-// every load. Used by V1 and V2. With real APIs these come from AirView, prisma CLOUD,
+// every load. With real APIs these come from AirView, prisma CLOUD,
 // WatchPAT and Somfit; replace the function bodies and keep the shapes.
 
 import { TODAY } from "@/lib/format";
@@ -41,22 +41,6 @@ export function ahiSeverity(ahi) {
   return "Severe";
 }
 
-// Why a patient stopped or fell behind: a reason category, and whether it's clinical or operational.
-const REASONS = [
-  { match: /leak/i, reason: "Mask fit", kind: "Clinical" },
-  { match: /pressure/i, reason: "Pressure discomfort", kind: "Clinical" },
-  { match: /nose|nasal/i, reason: "Nasal blockage", kind: "Clinical" },
-  { match: /closed in|claustro/i, reason: "Mask discomfort", kind: "Clinical" },
-  { match: /unanswered|no use/i, reason: "Lost contact", kind: "Operational" },
-  { match: /cost|price|afford/i, reason: "Cost", kind: "Operational" },
-];
-export function reasonOf(p) {
-  const cause = p.followUp?.cause;
-  if (!cause) return null;
-  const r = REASONS.find((x) => x.match.test(cause)) || { reason: "Other", kind: "Operational" };
-  return { ...r, cause, action: p.followUp.action };
-}
-
 /* ---------- Nights with central AHI and P95 pressure ---------- */
 
 export function pressureRange(p) {
@@ -77,14 +61,6 @@ export function nightsOf(p) {
       ahi: used ? n.ahi : null,
     };
   });
-}
-
-// Share of nights at or over 4 hours in the 30 nights up to a date.
-export function usagePctOn(p, iso) {
-  const from = addDays(iso, -(USAGE_GOAL.nights - 1));
-  const window = (p.nights || []).filter((n) => n.date >= from && n.date <= iso);
-  if (window.length < 7) return null;
-  return Math.round((window.filter((n) => n.hours >= USAGE_GOAL.hours).length / window.length) * 100);
 }
 
 /* ---------- Sleep study detail ---------- */

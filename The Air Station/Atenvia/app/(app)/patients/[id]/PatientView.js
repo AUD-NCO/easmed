@@ -75,7 +75,7 @@ import EmptyState from "@/components/EmptyState";
 import { useAppSession } from "@/components/AppShell";
 import { TODAY, formatDate, formatShortDate, hrs, num, timeAgo } from "@/lib/format";
 import { dueItems, flagOf, isOverdue } from "@/lib/patient";
-import { STAGE_NAMES, USAGE_GOAL, ahiSeverity, nightsOf, pressureRange, sleepStudyOf } from "@/lib/clinical";
+import { STAGE_NAMES, USAGE_GOAL, addDays, ahiSeverity, nightsOf, pressureRange, sleepStudyOf } from "@/lib/clinical";
 import { profileOf } from "@/lib/profile";
 import { BRAND, LINE_GOAL, LINE_SET } from "@/lib/status";
 import StatusLabel from "@/components/StatusLabel";
@@ -87,8 +87,6 @@ const TABS = [
   { id: "reports", label: "Reports", has: (p) => p.reports.length > 0 },
   { id: "profile", label: "Profile", has: () => true },
 ];
-const DAY = 864e5;
-const addDays = (iso, n) => new Date(new Date(iso).getTime() + n * DAY).toISOString().slice(0, 10);
 
 export default function PatientView({ patient: p, initialTab, focusNote }) {
   const { user } = useAppSession();
@@ -105,7 +103,7 @@ export default function PatientView({ patient: p, initialTab, focusNote }) {
         <div className="at-stack-05">
           <Breadcrumb noTrailingSlash>
             <BreadcrumbItem>
-              <NextLink href="/v2/patients">Patients</NextLink>
+              <NextLink href="/patients">Patients</NextLink>
             </BreadcrumbItem>
             <BreadcrumbItem isCurrentPage>{p.name}</BreadcrumbItem>
           </Breadcrumb>
@@ -126,7 +124,7 @@ export default function PatientView({ patient: p, initialTab, focusNote }) {
       {/* Summary: the patient in one look, then where they are in the journey */}
       <Column sm={4} md={8} lg={16} className="at-section-sm">
         <Tile>
-          <div className="at-summary">
+          <div className="at-card-inset">
             <Glance p={p} />
             <div className="at-summary-journey">
               <Journey p={p} />

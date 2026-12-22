@@ -1,7 +1,8 @@
 "use client";
 
-// V1 priority alerts: every active alert, most severe first. Opened from the dashboard banner
-// and from Notifications. Each row opens the patient.
+// Alerts: every active alert for the clinic picked in the top bar, most severe first.
+// Opened from the dashboard banner and the bell (Dr Riane: a banner must lead somewhere).
+// Each row opens the patient.
 // Carbon only: Grid/Column, Breadcrumb, Dropdown, Table parts, Link, OverflowMenu.
 
 import { useState } from "react";
@@ -23,31 +24,32 @@ import {
   TableHeader,
   TableRow,
 } from "@carbon/react";
-import { useV1 } from "@/components/v1/Shell";
+import { useAppSession } from "@/components/AppShell";
 import { timeAgo } from "@/lib/format";
+import { alertHref } from "@/lib/alerts";
 import StatusLabel from "@/components/StatusLabel";
 
 const FILTERS = ["All alerts", "Critical", "Warning", "Information"];
 
-export default function V1Alerts() {
+export default function AlertsPage() {
   const router = useRouter();
-  const { alerts, markRead } = useV1();
+  const { alerts, markRead, clinic } = useAppSession();
   const [filter, setFilter] = useState(FILTERS[0]);
   const shown = alerts.filter((a) => filter === FILTERS[0] || a.severity === filter);
-  const open = (a) => { markRead([a.id]); router.push(`/v1/patients/${a.p.id}?tab=${a.type === "Sleep test not booked" ? "card" : "cpap"}`); };
+  const open = (a) => { markRead([a.id]); router.push(alertHref(a)); };
 
   return (
     <Grid>
       <Column sm={4} md={8} lg={16}>
         <div className="at-stack-05">
           <Breadcrumb noTrailingSlash>
-            <BreadcrumbItem href="/v1/dashboard" onClick={(e) => { e.preventDefault(); router.push("/v1/dashboard"); }}>Dashboard</BreadcrumbItem>
-            <BreadcrumbItem isCurrentPage>Priority alerts</BreadcrumbItem>
+            <BreadcrumbItem href="/dashboard" onClick={(e) => { e.preventDefault(); router.push("/dashboard"); }}>Dashboard</BreadcrumbItem>
+            <BreadcrumbItem isCurrentPage>Alerts</BreadcrumbItem>
           </Breadcrumb>
           <div className="at-row">
             <div className="at-stack-02">
-              <h1 className="at-page-title">Priority alerts</h1>
-              <p className="at-body">{alerts.length} active alerts, most severe first</p>
+              <h1 className="at-page-title">Alerts</h1>
+              <p className="at-body">{clinic.name} · {alerts.length} active alerts, most severe first</p>
             </div>
             <div className="at-field">
               <Dropdown id="alert-filter" titleText="Show" hideLabel label="Show" items={FILTERS} selectedItem={filter} onChange={({ selectedItem }) => setFilter(selectedItem)} />
@@ -71,9 +73,9 @@ export default function V1Alerts() {
                 <TableRow key={a.id} className="at-row-link" onClick={() => open(a)}>
                   <TableCell><StatusLabel text={a.severity} /></TableCell>
                   <TableCell>
-                    <Link href={`/v1/patients/${a.p.id}`} onClick={(e) => { e.preventDefault(); e.stopPropagation(); open(a); }}>{a.p.name}</Link>
+                    <Link href={alertHref(a)} onClick={(e) => { e.preventDefault(); e.stopPropagation(); open(a); }}>{a.p.name}</Link>
                   </TableCell>
-                  <TableCell>{a.type}</TableCell>
+                  <TableCell>{a.unread ? `${a.type} (new)` : a.type}</TableCell>
                   <TableCell>{a.detail}</TableCell>
                   <TableCell>{timeAgo(a.at)}</TableCell>
                   <TableCell className="cds--table-column-menu" onClick={(e) => e.stopPropagation()}>

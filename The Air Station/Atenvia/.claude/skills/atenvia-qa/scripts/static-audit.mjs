@@ -46,19 +46,13 @@ const code = (text) => text.replace(/\/\*[\s\S]*?\*\//g, (m) => m.replace(/[^\n]
   report("Colour values only in the palette (app/carbon.scss)", problems);
 }
 
-// 2. Both palettes define the same tokens.
+// 2. No routes left from the V1/V2 prototype days: the app lives at the root (old /v2 links are
+//    redirected in next.config.mjs; V1 is archived in git under the tag atenvia-v1-archive).
 {
-  const keys = (name) => {
-    const s = scss.indexOf(`${name}: (`);
-    const body = scss.slice(s, scss.indexOf(");", s));
-    return [...body.matchAll(/^\s*([a-z0-9-]+):/gm)].map((m) => m[1]).filter((k) => k !== name.slice(1));
-  };
-  const a = keys("$at-palette-brand"), b = keys("$at-palette-mono");
-  const problems = [
-    ...a.filter((k) => !b.includes(k)).map((k) => `missing in mono palette: ${k}`),
-    ...b.filter((k) => !a.includes(k)).map((k) => `missing in brand palette: ${k}`),
-  ];
-  report("Brand and mono palettes have the same tokens", problems, `${a.length} tokens`);
+  const problems = [];
+  for (const f of js)
+    lines(code(read(f))).forEach((l, i) => { if (/["'`]\/v[12](\/|["'`?])/.test(l)) problems.push(`${f}:${i + 1}  ${l.trim().slice(0, 100)}`); });
+  report("No /v1 or /v2 routes in the code", problems);
 }
 
 // 3. Every --at-* token used is defined.
@@ -119,7 +113,7 @@ const code = (text) => text.replace(/\/\*[\s\S]*?\*\//g, (m) => m.replace(/[^\n]
   const prefixes = [...used.keys()].filter((c) => c.endsWith("-"));
   const missing = [...used].filter(([c]) => !c.endsWith("-") && !defined.has(c)).map(([c, f]) => `used, not defined: ${c}  (${f})`);
   const unused = [...defined]
-    .filter((c) => !used.has(c) && !prefixes.some((p) => c.startsWith(p)) && !["at-v1", "at-shell", "at-light"].includes(c) && !js.some((f) => read(f).includes(c)))
+    .filter((c) => !used.has(c) && !prefixes.some((p) => c.startsWith(p)) && !["at-shell", "at-light"].includes(c) && !js.some((f) => read(f).includes(c)))
     .map((c) => `defined, never used: .${c}`);
   report("at-* classes: all used ones defined, no unused ones", [...missing, ...unused], `${used.size} used, ${defined.size} defined`);
 }
@@ -131,7 +125,7 @@ const code = (text) => text.replace(/\/\*[\s\S]*?\*\//g, (m) => m.replace(/[^\n]
   ls.forEach((l, i) => {
     if (!/^\s*[^/]*\.cds--[a-z]/.test(l) || /^\s*\/\//.test(l)) return;
     const before = ls.slice(Math.max(0, i - 12), i).join("\n");
-    if (!/Approved|approved|Carbon draws|Carbon's|Carbon has|V1 header search|stretches|Login|Some Carbon/.test(before)) problems.push(`${SCSS}:${i + 1}  ${l.trim().slice(0, 100)}`);
+    if (!/Approved|approved|Carbon draws|Carbon's|Carbon has|stretches|Login|Some Carbon/.test(before)) problems.push(`${SCSS}:${i + 1}  ${l.trim().slice(0, 100)}`);
   });
   report("Carbon overrides are documented", problems);
 }
@@ -196,13 +190,13 @@ const code = (text) => text.replace(/\/\*[\s\S]*?\*\//g, (m) => m.replace(/[^\n]
   report("No debug leftovers or placeholder text", problems);
 }
 
-// 11. Wording rule: nothing in the source describes V1 negatively.
+// 11. Wording rule: nothing in the source describes an earlier design (e.g. V1) negatively.
 {
   const problems = [];
   const BAD = /kill time|shitty|bad design|poor design|illiterate|throwaway|filler/i;
   for (const f of [...js, SCSS, "README.md"].filter(existsSync))
     lines(read(f)).forEach((l, i) => { if (BAD.test(l)) problems.push(`${f}:${i + 1}`); });
-  report("No negative framing of V1", problems);
+  report("No negative framing of earlier designs", problems);
 }
 
 console.log(failed ? `\n${failed} check(s) failed` : "\nAll static checks passed");

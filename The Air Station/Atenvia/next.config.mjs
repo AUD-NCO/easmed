@@ -11,14 +11,12 @@ const nextConfig = {
     silenceDeprecations: ["legacy-js-api", "import", "global-builtin"],
     quietDeps: true,
   },
-  // Two prototype versions, each fully under its own address: /v1 and /v2 (/ opens /v2).
-  // Links shared before V2 moved under /v2 still work.
+  // Links shared while the prototype lived under /v2 still work.
   async redirects() {
-    return ["dashboard", "patients", "alerts", "doctors", "machines", "settings"].map((s) => ({
-      source: `/${s}/:path*`,
-      destination: `/v2/${s}/:path*`,
-      permanent: false,
-    }));
+    return [
+      { source: "/v2", destination: "/", permanent: true },
+      { source: "/v2/:path*", destination: "/:path*", permanent: true },
+    ];
   },
 };
 
