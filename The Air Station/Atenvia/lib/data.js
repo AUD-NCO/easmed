@@ -21,7 +21,7 @@ export async function getPatient(id) {
 
 // Alerts for the bell, banner and /alerts, with just enough of each patient to show and filter.
 export async function getAlerts() {
-  return alertsOf(patients, { notes: true }).map((a) => ({ ...a, p: { id: a.p.id, name: a.p.name, clinicId: a.p.clinicId } }));
+  return alertsOf(patients).map((a) => ({ ...a, p: { id: a.p.id, name: a.p.name, clinicId: a.p.clinicId } }));
 }
 
 // Per patient, what Doctors needs to count: clinic, referring doctor, needs attention.

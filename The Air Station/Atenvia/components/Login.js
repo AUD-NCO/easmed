@@ -41,6 +41,7 @@ function maskPhone(phone) {
 }
 
 const RESEND_SECONDS = 30;
+const TEAM_OFF = ["internal"]; // personas that can't log in to V2 yet
 
 // simple: V1's login. Log in works with empty fields, no mobile code option, no demo account picker.
 export default function Login({ home = "/v2/dashboard", simple = false }) {
@@ -82,10 +83,13 @@ export default function Login({ home = "/v2/dashboard", simple = false }) {
   }
 
   function finish(by) {
+    // The Air Station team login is switched off in V2 for now (22 Dec): it stays in the list,
+    // disabled, and its email or number logs in as the first demo doctor instead.
+    const allowed = simple ? users : users.filter((x) => !TEAM_OFF.includes(x.persona));
     const u =
       (by === "phone"
-        ? users.find((x) => x.phone && digits(x.phone) === digits(phone))
-        : users.find((x) => x.email === email.trim().toLowerCase())) || users[0];
+        ? allowed.find((x) => x.phone && digits(x.phone) === digits(phone))
+        : allowed.find((x) => x.email === email.trim().toLowerCase())) || users[0];
     signIn(u.id);
     router.push(home);
   }
@@ -138,7 +142,7 @@ export default function Login({ home = "/v2/dashboard", simple = false }) {
 
   function pickDemo(id) {
     const u = users.find((x) => x.id === id);
-    if (!u) return;
+    if (!u || TEAM_OFF.includes(u.persona)) return;
     setEmail(u.email);
     setPassword("demo-password");
     setStep("login");
@@ -357,7 +361,7 @@ export default function Login({ home = "/v2/dashboard", simple = false }) {
             >
               <SelectItem value="" text="Choose a demo account" />
               {users.map((u) => (
-                <SelectItem key={u.id} value={u.id} text={`${u.role} · ${u.name}`} />
+                <SelectItem key={u.id} value={u.id} text={`${u.role} · ${u.name}`} disabled={TEAM_OFF.includes(u.persona)} />
               ))}
             </Select>
           </div>}

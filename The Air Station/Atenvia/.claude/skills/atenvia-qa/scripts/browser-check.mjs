@@ -48,6 +48,8 @@ const PAGES = [
   ["v2", "/v2/patients/10294", DOCTOR, "V2 patient stopped"],
   ["v2", "/v2/patients/10616", DOCTOR, "V2 patient waiting to start CPAP"],
   ["v2", "/v2/patients/10378", DOCTOR, "V2 patient trial ended"],
+  ["v2", "/v2/patients/10273", DOCTOR, "V2 patient in screening"],
+  ["v2", "/v2/patients/10420", DOCTOR, "V2 patient sleep test completed"],
   ["v2", "/v2/alerts", DOCTOR, "V2 doctor alerts"],
   ["v2", "/v2/settings", DOCTOR, "V2 doctor settings"],
   ["v2", "/v2/dashboard", INTERNAL, "V2 internal dashboard"],
@@ -140,6 +142,7 @@ const ALLOWED_V2 = new Set([
   "#1d4ed8", "#1a45c2", "#25346e", "#dce5fb", "#9db6f6", "#c4d3fa", "#2f3f82", "#1c2857", "#374994", "#3d4f96", "#6d7fc4",
   "#da1e28", "#f1c21b", "#24a148", "#fa4d56", "#42be65", "#ff8389", "#6fdc8c", "#78a9ff",
   "#fff1f1", "#fcf4d6", "#defbe6", "#edf5ff", "#f1c21b",
+  "#d9fbfb", "#005d5d", "#9ef0f0", // pathway group tags (Therapy), from the palette
 ]);
 
 const results = [];

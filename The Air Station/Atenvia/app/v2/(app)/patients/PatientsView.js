@@ -1,33 +1,40 @@
 "use client";
 
-// Patient list. Answers "where is each patient, and what's coming up?" at a glance.
-// Carbon's standard table: size lg, five columns, Carbon's own 14 px cell text so the table, toolbar,
-// content switcher and pagination share one height (48 px) and one text size, one short value per cell, every row one line.
-// A grey tag always means the same thing: this patient needs attention.
+// Patient list. Four tabs, the same groups and order as the dashboard cards (22 Dec dashboard
+// review): Screening, Sleep study, Therapy and All. Each tab has its own columns (lib/pathway.js);
+// "Stage" uses the CRM's stage names, so the list says where a patient is, not what to do.
+// Carbon's standard table: size lg, Carbon's own 14 px cell text so the table, toolbar, content
+// switcher and pagination share one height (48 px) and one text size, every row one line.
+// Usage has an (i) that explains how it's worked out, shown on hover.
 //
 // More filters (22 Dec review: Pam and the team look patients up by when they were referred or
-// started CPAP): a "Filters" button opens two date ranges under the toolbar, like an advanced search,
-// and each filter in use shows as a tag that clears it. Where the doctor saw the patient is the
+// started CPAP), as Carbon's data table filter: "Filters", right of the four tabs, opens a flyout with the
+// date ranges, Reset and Apply; each filter in use shows as a tag above the table that clears it. Where the doctor saw the patient is the
 // clinic switch in the top bar.
 //
 // Carbon only: Grid/Column, ContentSwitcher, DataTable (sorting, toolbar, search), Dropdown (inline),
-// DatePicker (range), DismissibleTag, Layer, Pagination, Link, Button. The at-* classes come from app/carbon.scss (Carbon tokens).
+// DatePicker (range) in a Popover flyout with a ButtonSet, DismissibleTag, IconButton (tooltip),
+// Pagination, Link, Button.
+// The at-* classes come from app/carbon.scss (Carbon tokens).
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import {
   Button,
+  ButtonSet,
   Column,
   ContentSwitcher,
   DataTable,
   DatePicker,
   DatePickerInput,
   DismissibleTag,
-  Layer,
   Grid,
   Dropdown,
+  IconButton,
   Link,
   Pagination,
+  Popover,
+  PopoverContent,
   Switch,
   Table,
   TableBody,
@@ -40,183 +47,143 @@ import {
   TableToolbarContent,
   TableToolbarSearch,
 } from "@carbon/react";
-import { Download, Filter } from "@carbon/icons-react";
+import { Download, Filter, Information } from "@carbon/icons-react";
 import { useAppSession } from "@/components/AppShell";
-import { TODAY, formatDate, formatShortDate } from "@/lib/format";
-import { dueItems, flagOf, isLongTerm, isOverdue } from "@/lib/patient";
+import { TODAY, formatShortDate } from "@/lib/format";
+import { GROUPS, columnsOf, groupOf, stageOrder } from "@/lib/pathway";
 import { inClinic } from "@/lib/session";
 import { matchPatient } from "@/lib/search";
-import StatusLabel from "@/components/StatusLabel";
+import PathwayCell from "@/components/PathwayCell";
 
-
-// Same groups, names and order as the dashboard tiles.
 const ALL_DOCTORS = "All referring doctors";
-// A doctor's "Referred by" choice is remembered, and starts on their own patients (Dr Riane:
-// a specialist shouldn't filter out other doctors' patients every visit).
-const DOCTOR_KEY = "atenvia.referredBy";
 
+// Same groups, names and order as the dashboard cards.
 const FILTERS = [
+  ...GROUPS.map((g) => ({ id: g.id, label: g.label, test: (p) => groupOf(p) === g.id })),
   { id: "all", label: "All", test: () => true },
-  { id: "awaiting_study", label: "Waiting for sleep test", test: (p) => p.status === "awaiting_study" },
-  { id: "awaiting_trial", label: "Waiting to start CPAP", test: (p) => p.status === "awaiting_trial" },
-  { id: "trial", label: "On CPAP trial", test: (p) => p.status === "trial" },
-  { id: "long_term", label: "On long-term CPAP", test: isLongTerm },
-  { id: "attention", label: "Below usage goal", test: (p) => p.status === "non_compliant" || p.status === "dropped_off" },
 ];
 
-// Five columns, one short value each, so every row reads as a single line.
-const HEADERS = [
-  { key: "name", header: "Patient" },
-  { key: "flag", header: "Needs attention" },
-  { key: "stage", header: "Stage" },
-  { key: "nights", header: "Nights 4h+" },
-  { key: "next", header: "Next due" },
-];
-// Fixed column widths (%), so columns stay put when the filter changes the rows shown.
-const WIDTHS = { name: 24, flag: 24, stage: 14, nights: 14, next: 24 };
-const WIDTHS_WITH_DOCTOR = { name: 20, flag: 20, stage: 12, nights: 12, next: 20, doctor: 16 };
+// Fixed column widths (%), so columns stay put when the tab changes the rows shown:
+// the patient's name a little wider, the rest shared evenly.
+const NAME_WIDTH = 24;
 
-function stageOf(p) {
-  if (p.status === "awaiting_study") return { order: 0, label: "Sleep test" };
-  if (p.status === "awaiting_trial") return { order: 1, label: "Starting CPAP" };
-  if (p.status === "trial") return { order: 2, label: `Trial, day ${p.trialDay}` };
-  if (p.status === "trial_ended") return { order: 4, label: "Trial ended" };
-  return { order: 3, label: "Long-term" };
-}
-
-// The earliest dated item, as one line.
 // Dates are calendar days ("2026-11-30"), read and written in local time so they never shift a day.
 const toLocal = (iso) => (iso ? new Date(`${iso}T00:00:00`) : null);
 const toIso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 const startedOn = (p) => (p.journey[3].done ? p.journey[3].date : null);
 const inRange = (d, [from, to]) => !!d && (!from || d >= from) && (!to || d <= to);
-// The date filters: what each one reads from a patient, and how its tag reads.
+// The date filters: what each one reads from a patient, how its tag reads, and the tabs it applies
+// to (no one in Screening or Sleep study has started CPAP).
 const DATE_FILTERS = [
-  { id: "referred", label: "Referred", of: (p) => p.referredOn },
-  { id: "started", label: "Started CPAP", of: startedOn },
+  { id: "referred", label: "Referred", of: (p) => p.referredOn, tabs: ["screening", "sleep_study", "therapy", "all"] },
+  { id: "started", label: "Started CPAP", of: startedOn, tabs: ["therapy", "all"] },
 ];
 const NO_DATES = { referred: [null, null], started: [null, null] };
 
-function nextOf(p) {
-  if (p.status === "awaiting_study" && !p.studyBooking.booked) return { date: "", text: "Book sleep test" };
-  if (p.status === "awaiting_trial" && !p.trialBooking.booked) return { date: "", text: "Book mask fitting" };
-  if (p.status === "trial_ended") return { date: "", text: p.afterTrial.next };
-  const d = dueItems(p)[0];
-  if (!d) return null;
-  return { date: d.date, text: isOverdue(d.date) ? `${d.label}, overdue` : `${d.label}, ${new Date(d.date).getFullYear() === TODAY.getFullYear() ? formatShortDate(d.date) : formatDate(d.date)}` };
-}
-
 export default function PatientsView({ patients: all, initialFilter }) {
   const router = useRouter();
-  const { clinic, user, isInternal } = useAppSession();
+  const { clinic, isInternal } = useAppSession();
   const [filter, setFilter] = useState(FILTERS.some((f) => f.id === initialFilter) ? initialFilter : "all");
   const [query, setQuery] = useState("");
   const [doctor, setDoctor] = useState(ALL_DOCTORS);
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(25);
+  // Carbon's data table filter: a flyout from the toolbar's Filters button. Choices wait in a draft
+  // until Apply; applied filters show as tags above the table.
   const [filtersOpen, setFiltersOpen] = useState(false);
-  const [dates, setDates] = useState(NO_DATES);
-  const setDate = (id, range) => { setDates((d) => ({ ...d, [id]: range })); setPage(1); };
-  const activeDates = DATE_FILTERS.filter((f) => dates[f.id][0] || dates[f.id][1]);
+  const [dates, setDates] = useState(NO_DATES); // applied
+  const [draft, setDraft] = useState(NO_DATES);
+  const filterRef = useRef(null);
+  const tabFilters = DATE_FILTERS.filter((f) => f.tabs.includes(filter));
+  const activeDates = tabFilters.filter((f) => dates[f.id][0] || dates[f.id][1]);
+  const openFilters = () => { setDraft(dates); setFiltersOpen(true); };
+  const applyFilters = (next) => { setDates(next); setDraft(next); setFiltersOpen(false); setPage(1); };
+  const clearDate = (id) => applyFilters({ ...dates, [id]: [null, null] });
+
+  // Close on a click outside the flyout (the calendar opens outside it, so it counts as inside) or Esc.
+  useEffect(() => {
+    if (!filtersOpen) return;
+    const calendarOpen = () => !!document.querySelector(".flatpickr-calendar.open");
+    const onDown = (e) => {
+      if (!filterRef.current?.contains(e.target) && !e.target.closest?.(".flatpickr-calendar")) setFiltersOpen(false);
+    };
+    const onKey = (e) => { if (e.key === "Escape" && !calendarOpen()) setFiltersOpen(false); };
+    document.addEventListener("mousedown", onDown, true);
+    document.addEventListener("keydown", onKey);
+    return () => { document.removeEventListener("mousedown", onDown, true); document.removeEventListener("keydown", onKey); };
+  }, [filtersOpen]);
 
   const clinicPatients = useMemo(() => all.filter((p) => inClinic(p, clinic)), [all, clinic]);
   // Looked up from every patient, not just this clinic's: when the clinic changes, Carbon's DataTable
   // still holds the previous rows for one render, and those must still resolve.
   const byId = useMemo(() => Object.fromEntries(all.map((p) => [String(p.id), p])), [all]);
 
-  // "Referred by" and its filter only appear when the account covers more than one doctor
-  // (hospitals, group clinics). A single GP never sees them.
+  // A doctor sees every patient at the clinic, with who referred them in a column (22 Dec: no
+  // "Referred by" filter for a doctor). The Air Station team can still filter by doctor.
   const doctors = useMemo(() => [...new Set(clinicPatients.map((p) => p.referringDoctor))].sort(), [clinicPatients]);
-  const manyDoctors = doctors.length > 1;
+  const doctorFilter = isInternal && doctors.length > 1;
+  const pickDoctor = (d) => { setDoctor(d); setPage(1); };
+  const columns = columnsOf(filter);
+  const colWidth = (key) => (key === "name" ? NAME_WIDTH : (100 - NAME_WIDTH) / (columns.length - 1));
 
-  useEffect(() => {
-    if (isInternal) return;
-    // Arriving from a dashboard "See all" link: show every referring doctor, so the count matches.
-    if (initialFilter && initialFilter !== "all") return;
-    const saved = localStorage.getItem(DOCTOR_KEY);
-    if (saved && (saved === ALL_DOCTORS || doctors.includes(saved))) setDoctor(saved);
-    else if (doctors.includes(user.name)) setDoctor(user.name);
-  }, [isInternal, doctors, user.name, initialFilter]);
-  const pickDoctor = (d) => { setDoctor(d); setPage(1); if (!isInternal) localStorage.setItem(DOCTOR_KEY, d); };
-  const columns = manyDoctors ? [...HEADERS, { key: "doctor", header: "Referred by" }] : HEADERS;
-
-  // Visible patients: patients needing attention first, then by journey stage.
+  // Visible patients in journey order (stage), then by name.
   // While searching, best matches first, each with where it matched (see lib/search.js).
   const matches = useMemo(() => {
     if (!query.trim()) return null;
     return Object.fromEntries(clinicPatients.map((p) => [p.id, matchPatient(p, query)]).filter(([, m]) => m));
   }, [clinicPatients, query]);
 
-  const visible = useMemo(() => {
-    const f = FILTERS.find((x) => x.id === filter);
-    return clinicPatients
-      .filter(f.test)
-      .filter((p) => doctor === ALL_DOCTORS || p.referringDoctor === doctor)
-      .filter((p) => !matches || matches[p.id])
-      .filter((p) => activeDates.every((f) => inRange(f.of(p), dates[f.id])))
-      .sort((a, b) =>
-        (matches ? matches[b.id].score - matches[a.id].score : 0) ||
-        !!flagOf(b) - !!flagOf(a) || stageOf(a).order - stageOf(b).order || a.name.localeCompare(b.name));
-  }, [clinicPatients, filter, matches, doctor, dates]); // eslint-disable-line react-hooks/exhaustive-deps
+  // Patients that pass "Referred by" and search. Each tab, and its count, then adds its group and
+  // the date filters that apply to it, so every count matches the rows its tab shows.
+  const shown = useMemo(() => clinicPatients
+    .filter((p) => doctor === ALL_DOCTORS || p.referringDoctor === doctor)
+    .filter((p) => !matches || matches[p.id]),
+  [clinicPatients, matches, doctor]);
+  // A tab's patients: its group, with the date filters that apply to that tab.
+  const inTab = (tabId, p) =>
+    FILTERS.find((x) => x.id === tabId).test(p) &&
+    DATE_FILTERS.every((f) => !f.tabs.includes(tabId) || (!dates[f.id][0] && !dates[f.id][1]) || inRange(f.of(p), dates[f.id]));
+
+  const visible = useMemo(() => shown
+    .filter((p) => inTab(filter, p))
+    .sort((a, b) =>
+      (matches ? matches[b.id].score - matches[a.id].score : 0) ||
+      stageOrder(a) - stageOrder(b) || a.name.localeCompare(b.name)),
+  [shown, filter, matches, dates]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // DataTable sorts on these plain values; cells are drawn from the patient record.
-  const rows = visible.map((p) => ({
-    id: p.id,
-    name: p.name,
-    flag: flagOf(p) ?? "",
-    stage: stageOf(p).order,
-    nights: p.therapy?.compliancePct ?? -1,
-    next: nextOf(p)?.date ?? "",
-    doctor: p.referringDoctor,
-  }));
+  const rows = visible.map((p) => ({ id: p.id, ...Object.fromEntries(columns.map((c) => [c.key, c.sort(p)])) }));
 
   function exportCsv() {
-    const head = ["Patient", "ID", "Needs attention", "Stage", "Nights 4h+ (%)", "Next due", "Mask change", "Machine service", "Referring doctor"];
-    const lines = visible.map((p) => [
-      p.name, p.id, flagOf(p) ?? "", stageOf(p).label, p.therapy?.compliancePct ?? "",
-      nextOf(p)?.text ?? "",
-      p.maskChangeDue ?? "", p.serviceDue ?? "", p.referringDoctor,
-    ]);
+    const head = ["ID", ...columns.map((c) => c.header)];
+    const lines = visible.map((p) => [p.id, ...columns.map((c) => c.text(p))]);
     const csv = [head, ...lines].map((r) => r.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n");
     const url = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
-    const a = Object.assign(document.createElement("a"), { href: url, download: `atenvia-patients-${clinic.id}.csv` });
+    const a = Object.assign(document.createElement("a"), { href: url, download: `atenvia-patients-${clinic.id}-${filter}.csv` });
     a.click();
     URL.revokeObjectURL(url);
   }
 
   function renderCell(key, p) {
-    switch (key) {
-      case "name": {
-        const m = matches?.[p.id];
-        const link = (
-          <Link href={`/v2/patients/${p.id}`} onClick={(e) => { e.preventDefault(); e.stopPropagation(); router.push(`/v2/patients/${p.id}`); }}>
-            {p.name}
-          </Link>
-        );
-        // While searching, a second line says where the words were found.
-        return m?.where ? (
-          <div className="at-stack-02">
-            {link}
-            <p className="at-helper">{m.where}: {m.snippet}</p>
-          </div>
-        ) : link;
-      }
-      case "flag": {
-        const flag = flagOf(p);
-        return <StatusLabel text={flag} />;
-      }
-      case "stage":
-        return stageOf(p).label;
-      case "nights":
-        return p.therapy ? `${p.therapy.compliancePct}%` : "—";
-      case "next":
-        return nextOf(p)?.text ?? "—";
-      case "doctor":
-        return p.referringDoctor;
-      default:
-        return null;
-    }
+    if (key !== "name") { const c = columns.find((x) => x.key === key); return c ? <PathwayCell column={c} p={p} /> : null; }
+    const m = matches?.[p.id];
+    const link = (
+      <Link href={`/v2/patients/${p.id}`} onClick={(e) => { e.preventDefault(); e.stopPropagation(); router.push(`/v2/patients/${p.id}`); }}>
+        {p.name}
+      </Link>
+    );
+    // While searching, a second line says where the words were found.
+    return m?.where ? (
+      <div className="at-stack-02">
+        {link}
+        <p className="at-helper">{m.where}: {m.snippet}</p>
+      </div>
+    ) : link;
   }
+
+  // A column with an explanation (Usage): the (i) shows it on hover. Not sortable, so the
+  // explanation's button isn't inside the sort button.
+  const infoOf = (key) => columns.find((c) => c.key === key)?.info;
 
   const selectedIndex = FILTERS.findIndex((f) => f.id === filter);
 
@@ -233,17 +200,54 @@ export default function PatientsView({ patients: all, initialFilter }) {
 
       <Column sm={4} md={8} lg={16}>
         <div className="at-stack-05">
-          <ContentSwitcher
-            size="lg"
-            selectedIndex={selectedIndex}
-            onChange={({ index }) => { setFilter(FILTERS[index].id); setPage(1); }}
-          >
-            {FILTERS.map((f) => (
-              <Switch key={f.id} name={f.id} text={`${f.label} (${clinicPatients.filter(f.test).length})`} />
-            ))}
-          </ContentSwitcher>
+          {/* The four tabs, with Filters beside them on the right */}
+          <div className="at-tabs-row">
+            <ContentSwitcher
+              size="lg"
+              selectedIndex={selectedIndex}
+              onChange={({ index }) => { setFilter(FILTERS[index].id); setPage(1); }}
+            >
+              {FILTERS.map((f) => (
+                <Switch key={f.id} name={f.id} text={`${f.label} (${shown.filter((p) => inTab(f.id, p)).length})`} />
+              ))}
+            </ContentSwitcher>
+            <div ref={filterRef}>
+              <Popover open={filtersOpen} isTabTip align="bottom-end">
+                <Button
+                  kind="tertiary"
+                  renderIcon={Filter}
+                  aria-expanded={filtersOpen}
+                  aria-controls="patient-filters"
+                  onClick={() => (filtersOpen ? setFiltersOpen(false) : openFilters())}
+                >
+                  {activeDates.length ? `Filters (${activeDates.length})` : "Filters"}
+                </Button>
+                <PopoverContent id="patient-filters" className="at-filter-flyout">
+                  <div className="at-filter-flyout-body">
+                    {tabFilters.map((f) => (
+                      <DatePicker
+                        key={f.id}
+                        datePickerType="range"
+                        dateFormat="d/m/Y"
+                        maxDate={TODAY}
+                        value={draft[f.id].map(toLocal)}
+                        onChange={(d) => setDraft((x) => ({ ...x, [f.id]: [d[0] ? toIso(d[0]) : null, d[1] ? toIso(d[1]) : null] }))}
+                      >
+                        <DatePickerInput id={`${f.id}-from`} labelText={`${f.label} from`} placeholder="dd/mm/yyyy" size="md" />
+                        <DatePickerInput id={`${f.id}-to`} labelText="To" placeholder="dd/mm/yyyy" size="md" />
+                      </DatePicker>
+                    ))}
+                  </div>
+                  <ButtonSet>
+                    <Button kind="secondary" onClick={() => applyFilters(NO_DATES)}>Reset</Button>
+                    <Button kind="primary" onClick={() => applyFilters(draft)}>Apply</Button>
+                  </ButtonSet>
+                </PopoverContent>
+              </Popover>
+            </div>
+          </div>
 
-          <DataTable rows={rows} headers={columns} isSortable size="lg">
+          <DataTable key={filter} rows={rows} headers={columns.map(({ key, header }) => ({ key, header }))} isSortable size="lg">
             {({ rows: tableRows, headers, getTableProps, getHeaderProps, getRowProps, getToolbarProps, getTableContainerProps }) => (
               <TableContainer {...getTableContainerProps()}>
                 <TableToolbar {...getToolbarProps()} aria-label="Patient list tools">
@@ -253,7 +257,7 @@ export default function PatientsView({ patients: all, initialFilter }) {
                       placeholder="Search anything: name, ID, doctor, a word from a note"
                       onChange={(e) => { setQuery(e?.target?.value ?? ""); setPage(1); }}
                     />
-                    {manyDoctors && (
+                    {doctorFilter && (
                       <div className="at-filter">
                       <Dropdown
                         id="doctor-filter"
@@ -263,46 +267,15 @@ export default function PatientsView({ patients: all, initialFilter }) {
                         hideLabel
                         label="Referred by"
                         items={[ALL_DOCTORS, ...doctors]}
-                        itemToString={(d) => (d === user.name ? `Me (${d})` : d ?? "")}
+                        itemToString={(d) => d ?? ""}
                         selectedItem={doctor}
                         onChange={({ selectedItem }) => pickDoctor(selectedItem)}
                       />
                       </div>
                     )}
-                    <Button
-                      kind="ghost"
-                      renderIcon={Filter}
-                      aria-expanded={filtersOpen}
-                      aria-controls="patient-filters"
-                      onClick={() => setFiltersOpen((o) => !o)}
-                    >
-                      {activeDates.length ? `Filters (${activeDates.length})` : "Filters"}
-                    </Button>
                     <Button kind="primary" renderIcon={Download} onClick={exportCsv}>Export list</Button>
                   </TableToolbarContent>
                 </TableToolbar>
-                {filtersOpen && (
-                  <Layer>
-                    <div id="patient-filters" className="at-filters-panel">
-                      {DATE_FILTERS.map((f) => (
-                        <DatePicker
-                          key={f.id}
-                          datePickerType="range"
-                          dateFormat="j M Y"
-                          maxDate={TODAY}
-                          value={dates[f.id].map(toLocal)}
-                          onChange={(d) => { if (d.length === 2) setDate(f.id, d.map(toIso)); }}
-                        >
-                          <DatePickerInput id={`${f.id}-from`} labelText={`${f.label} from`} placeholder="1 Nov 2026" size="md" />
-                          <DatePickerInput id={`${f.id}-to`} labelText="To" placeholder="30 Nov 2026" size="md" />
-                        </DatePicker>
-                      ))}
-                      <Button kind="ghost" size="md" disabled={!activeDates.length} onClick={() => { setDates(NO_DATES); setPage(1); }}>
-                        Clear filters
-                      </Button>
-                    </div>
-                  </Layer>
-                )}
                 {activeDates.length > 0 && (
                   <div className="at-filters-tags">
                     {activeDates.map((f) => (
@@ -311,22 +284,35 @@ export default function PatientsView({ patients: all, initialFilter }) {
                         type="gray"
                         text={`${f.label} ${formatShortDate(dates[f.id][0])} – ${formatShortDate(dates[f.id][1])}`}
                         title={`Clear ${f.label.toLowerCase()} dates`}
-                        onClose={() => setDate(f.id, [null, null])}
+                        onClose={() => clearDate(f.id)}
                       />
                     ))}
+                    <Link href="#" onClick={(e) => { e.preventDefault(); applyFilters(NO_DATES); }}>Clear filters</Link>
                   </div>
                 )}
                 <Table {...getTableProps()} className="at-fixed-cols">
                   <colgroup>
                     {headers.map((h) => (
-                      <col key={h.key} style={{ width: `${(manyDoctors ? WIDTHS_WITH_DOCTOR : WIDTHS)[h.key]}%` }} />
+                      <col key={h.key} style={{ width: `${colWidth(h.key)}%` }} />
                     ))}
                   </colgroup>
                   <TableHead>
                     <TableRow>
                       {headers.map((header) => {
-                        const { key, ...props } = getHeaderProps({ header });
-                        return <TableHeader key={key} {...props}>{header.header}</TableHeader>;
+                        const info = infoOf(header.key);
+                        const { key, ...props } = getHeaderProps({ header, isSortable: !info });
+                        return (
+                          <TableHeader key={key} {...props}>
+                            {info ? (
+                              <span className="at-th-info">
+                                {header.header}
+                                <IconButton kind="ghost" size="sm" align="bottom" label={info}>
+                                  <Information />
+                                </IconButton>
+                              </span>
+                            ) : header.header}
+                          </TableHeader>
+                        );
                       })}
                     </TableRow>
                   </TableHead>
@@ -363,7 +349,7 @@ export default function PatientsView({ patients: all, initialFilter }) {
           </DataTable>
 
           <p className="at-helper">
-            Usage goal: 4 hours or more of CPAP use on at least 70% of the last 30 nights, measured by the machine.
+            Usage goal: 4 hours or more of CPAP use on at least 70% of the last 30 nights (21 of 30), measured by the machine.
           </p>
         </div>
       </Column>

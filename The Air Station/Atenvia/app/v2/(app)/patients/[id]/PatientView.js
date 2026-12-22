@@ -20,9 +20,11 @@
 //   Notes      - Plain text, no tagging (Dr Shaun). Says who can read them (Dr Kugan). Opened from a
 //                "New note" alert, the page scrolls to that note and marks it.
 //   At a glance - One line under the name: diagnosis, time on CPAP, last 30 nights, what's next
-//                (Dr Kugan: the patient in one look before the detail).
+//                (Dr Kugan: the patient in one look before the detail), in one card with the journey.
+//   Type (22 Dec): section titles 20 bold, key numbers 20 regular, sub-headings 16 bold, text 16,
+//                labels 14 grey. Sections inside a panel are divided by a thin rule.
 //
-// Carbon only: Grid/Column, Breadcrumb, Tabs (contained), Layer, Tile, TextArea, FileUploaderButton,
+// Carbon only: Grid/Column, Breadcrumb, Tabs (line), Layer, Tile, TextArea, FileUploaderButton,
 // DismissibleTag, Button, Dropdown, DatePicker, ProgressIndicator, Link,
 // and Carbon Charts via components/Chart.js (redrawn only when their data changes).
 // The at-* classes come from app/carbon.scss (Carbon type and spacing tokens).
@@ -43,6 +45,7 @@ import {
   FileUploaderButton,
   Grid,
   Layer,
+  preview_Layout as Layout,
   Link,
   ProgressIndicator,
   ProgressStep,
@@ -120,19 +123,28 @@ export default function PatientView({ patient: p, initialTab, focusNote }) {
           </div>
         </div>
       </Column>
+      {/* Summary: the patient in one look, then where they are in the journey */}
       <Column sm={4} md={8} lg={16} className="at-section-sm">
-        <Glance p={p} />
-      </Column>
-      <Column sm={4} md={8} lg={16} className="at-section-sm">
-        <Journey p={p} />
+        <Tile>
+          <div className="at-summary">
+            <Glance p={p} />
+            <div className="at-summary-journey">
+              <Journey p={p} />
+            </div>
+          </div>
+        </Tile>
       </Column>
 
       {/* Left: the data the doctor reviews. Therapy first. */}
-      <Column sm={4} md={8} lg={10} className="at-section at-data-col">
+      <Column sm={4} md={8} lg={10} className="at-section-sm at-data-col">
+        <div className="at-data-panel">
         <Tabs selectedIndex={tab} onChange={({ selectedIndex }) => setTab(selectedIndex)}>
-          <TabList aria-label="Patient data" contained fullWidth>
-            {tabs.map((t) => <Tab key={t.id}>{t.label}</Tab>)}
-          </TabList>
+          {/* The tabs anchor the page: Carbon's large layout size (48px) and 16px labels */}
+          <Layout size="lg">
+            <TabList aria-label="Patient data" className="at-tabs-full at-tabs-lg">
+              {tabs.map((t) => <Tab key={t.id}>{t.label}</Tab>)}
+            </TabList>
+          </Layout>
           <TabPanels>
             {tabs.map((t) => (
               <TabPanel key={t.id}>
@@ -146,13 +158,14 @@ export default function PatientView({ patient: p, initialTab, focusNote }) {
             ))}
           </TabPanels>
         </Tabs>
+        </div>
         {tabs.length < TABS.length && (
           <p className="at-helper at-section-sm">{laterTabs(p)}</p>
         )}
       </Column>
 
       {/* Right: notes beside the data, exactly as tall as the data panel; history scrolls inside, note box at the bottom. */}
-      <Column sm={4} md={8} lg={6} className="at-section at-notes-col">
+      <Column sm={4} md={8} lg={6} className="at-section-sm at-notes-col">
         <Tile className="at-notes-panel">
           <Notes notes={notes} user={user} focusNote={focusNote} onAdd={(n) => setNotes((x) => [...x, n])} />
         </Tile>
@@ -218,7 +231,7 @@ function Notes({ notes, user, focusNote, onAdd }) {
 
   return (
     <div className="at-notes">
-      <h2 className="at-heading">Notes</h2>
+      <h2 className="at-section-title">Notes</h2>
 
       {/* Three zones: write (closed off by a divider), find, read. */}
       <Layer>
@@ -373,10 +386,10 @@ function Therapy({ p }) {
   );
 
   return (
-    <div className="at-stack-07">
+    <div className="at-panel-sections">
       {/* Device settings first, label beside value */}
-      <section className="at-stack-03">
-        <h2 className="at-heading">Device settings</h2>
+      <section className="at-stack-05">
+        <h2 className="at-section-title">Device settings</h2>
         <StructuredListWrapper isCondensed aria-label="Device settings">
           <StructuredListBody>
             {[
@@ -394,7 +407,11 @@ function Therapy({ p }) {
         </StructuredListWrapper>
       </section>
 
-      <div className="at-stack-05">
+      <section className="at-stack-06 at-after-list">
+        <div className="at-stack-02">
+          <h2 className="at-section-title">Usage and breathing</h2>
+          <p className="at-helper">{formatDate(range[0])} – {formatDate(range[1])} · {nights.length} night{nights.length === 1 ? "" : "s"}</p>
+        </div>
         <div className="at-inline">
           <div className="at-field">
             <Dropdown
@@ -429,13 +446,12 @@ function Therapy({ p }) {
               <DatePickerInput id="from" labelText="From" placeholder="1 Dec 2026" size="lg" />
               <DatePickerInput id="to" labelText="To" placeholder="31 Dec 2026" size="lg" />
             </DatePicker>
-          ) : (
-            <p className="at-body at-field-text">{formatDate(range[0])} – {formatDate(range[1])}</p>
-          )}
+          ) : null}
         </div>
 
         {/* Triage order: is it used, is it working, if not why (pressure, leak) */}
         <KeyValues
+          metric
           rows={[
             ["Nights with 4h or more", pct == null ? "—" : `${pct}%`, `${over4} of ${nights.length} nights, goal ${USAGE_GOAL.pct}%`],
             ["Average use", hrs(avg(nights, "hours"))],
@@ -445,11 +461,11 @@ function Therapy({ p }) {
             ["Mask leak (P95)", `${num(p95(used, "leak"))} L/min`, `Limit ${leakLimit} L/min`],
           ]}
         />
-      </div>
+      </section>
 
-      <section className="at-stack-05">
+      <section className="at-stack-06">
         <div className="at-row">
-          <h2 className="at-heading">Night by night</h2>
+          <h2 className="at-section-title">Night by night</h2>
           <ContentSwitcher size="md" selectedIndex={view} onChange={({ index }) => setView(index)} className="at-field">
             <Switch name="charts" text="Charts" />
             <Switch name="table" text="Table" />
@@ -523,18 +539,19 @@ function SleepTest({ p }) {
     axes: { bottom: { mapsTo: "date", scaleType: "time" }, left },
   });
   return (
-    <div className="at-stack-07">
+    <div className="at-panel-sections">
       <div className="at-stack-02">
         <div className="at-cluster">
-          <h3 className="at-heading">{s.severity} obstructive sleep apnoea</h3>
+          <h2 className="at-section-title">{s.severity} obstructive sleep apnoea</h2>
           <StatusLabel text={valid ? "Valid study" : "Check study validity"} />
         </div>
         <p className="at-helper">{s.type} · {formatDate(s.date)} · {s.start} to {s.end}</p>
       </div>
 
-      <section className="at-stack-03">
+      <section className="at-stack-05">
         <h3 className="at-heading">1. Is the study valid?</h3>
         <KeyValues
+          metric
           rows={[
             ["Study time", hrs(s.studyHrs), `${s.start} to ${s.end}`],
             ["Total sleep time", hrs(s.tst)],
@@ -544,9 +561,10 @@ function SleepTest({ p }) {
         />
       </section>
 
-      <section className="at-stack-03">
+      <section className="at-stack-05">
         <h3 className="at-heading">2. Breathing events</h3>
         <KeyValues
+          metric
           rows={[
             ["AHI", num(s.ahi), `events per hour · ${ahiSeverity(s.ahi)}`],
             ["RDI", num(s.rdi), "events per hour"],
@@ -557,9 +575,10 @@ function SleepTest({ p }) {
         />
       </section>
 
-      <section className="at-stack-03">
+      <section className="at-stack-05">
         <h3 className="at-heading">3. Oxygen, heart rate and sleep stages</h3>
         <KeyValues
+          metric
           rows={[
             ["Lowest oxygen level", `${s.spo2Lowest}%`, `mean ${s.spo2Mean}%`],
             ["Time below 90%", `${s.t90}%`, "of sleep time"],
@@ -593,29 +612,29 @@ function SleepTest({ p }) {
 function Profile({ p }) {
   const { caregiver, history } = profileOf(p);
   return (
-    <div className="at-stack-07">
-      <section className="at-stack-03">
-        <h2 className="at-heading">Contact</h2>
+    <div className="at-panel-sections">
+      <section className="at-stack-05">
+        <h2 className="at-section-title">Contact</h2>
         <KeyValues rows={[["Date of birth", formatDate(p.dob)], ["Phone", p.phone], ["Email", p.email]]} />
       </section>
-      <section className="at-stack-03">
-        <h2 className="at-heading">Caregiver</h2>
+      <section className="at-stack-05">
+        <h2 className="at-section-title">Caregiver</h2>
         {caregiver ? (
           <KeyValues rows={[["Name", caregiver.name], ["Relationship", caregiver.relation], ["Phone", caregiver.phone]]} />
         ) : (
           <p className="at-body">No caregiver on record.</p>
         )}
       </section>
-      <section className="at-stack-03">
-        <h2 className="at-heading">Medical history</h2>
+      <section className="at-stack-05">
+        <h2 className="at-section-title">Medical history</h2>
         <p className="at-body">{history}</p>
       </section>
-      <section className="at-stack-03">
-        <h2 className="at-heading">Referral</h2>
+      <section className="at-stack-05">
+        <h2 className="at-section-title">Referral</h2>
         <KeyValues rows={[["Referred by", p.referringDoctor], ["Referred on", formatDate(p.referredOn)]]} />
       </section>
-      <section className="at-stack-03">
-        <h2 className="at-heading">Equipment</h2>
+      <section className="at-stack-05">
+        <h2 className="at-section-title">Equipment</h2>
         {p.device ? (
           <KeyValues
             rows={[
@@ -670,17 +689,16 @@ function Glance({ p }) {
   const days = start ? Math.round((TODAY - new Date(start)) / 864e5) : null;
   const next = dueItems(p)[0]; // next step, mask change or service, earliest first
   return (
-    <Tile>
-      <KeyValues
-        rows={[
-          ["Diagnosis", p.diagnosis ? `${p.diagnosis.severity} sleep apnoea` : "Waiting for sleep test", p.diagnosis ? `AHI ${p.diagnosis.ahi} before CPAP` : null],
-          onCpap(p, days, start),
-          [p.status === "trial_ended" ? "During the trial" : "Last 30 nights", t ? `4h+ on ${t.compliancePct}%` : "—", t ? `average ${hrs(t.avgUsageHrs)}, goal 70% of nights` : null],
-          ["AHI on CPAP", t ? num(t.avgAhi) : "—", t ? `${ahiSeverity(t.avgAhi)} · goal under 5` : null],
-          ["Next", next ? next.label : "—", next ? `${isOverdue(next.date) ? "Overdue since" : "Due"} ${formatDate(next.date)}` : null],
-        ]}
-      />
-    </Tile>
+    <KeyValues
+      metric
+      rows={[
+        ["Diagnosis", p.diagnosis ? `${p.diagnosis.severity} sleep apnoea` : "Waiting for sleep test", p.diagnosis ? `AHI ${p.diagnosis.ahi} before CPAP` : null],
+        onCpap(p, days, start),
+        ["Nights with 4h or more", t ? `${t.compliancePct}%` : "—", t ? `${p.status === "trial_ended" ? "during the trial" : "last 30 nights"} · goal 70%` : null],
+        ["AHI on CPAP", t ? num(t.avgAhi) : "—", t ? `${ahiSeverity(t.avgAhi)} · goal under 5` : null],
+        ["Next", next ? next.label : "—", next ? `${isOverdue(next.date) ? "Overdue since" : "Due"} ${formatDate(next.date)}` : null],
+      ]}
+    />
   );
 }
 
@@ -731,13 +749,14 @@ function Journey({ p }) {
 
 /* ---------- Shared pieces ---------- */
 
-function KeyValues({ rows }) {
+// metric: key numbers (larger, in columns set apart by space); otherwise plain details.
+function KeyValues({ rows, metric = false }) {
   return (
-    <dl className="at-kv">
+    <dl className={metric ? "at-metrics" : "at-kv"}>
       {rows.map(([k, v, note]) => (
         <div key={k} className="at-stack-02">
           <dt className="at-helper">{k}</dt>
-          <dd className="at-body">{v}</dd>
+          <dd className={metric ? "at-metric-value" : "at-body"}>{v}</dd>
           {note && <dd className="at-helper">{note}</dd>}
         </div>
       ))}

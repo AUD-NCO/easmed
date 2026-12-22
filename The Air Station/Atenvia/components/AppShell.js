@@ -4,7 +4,8 @@
 // Alerts are worked out on the server (app/v2/(app)/layout.js) and passed in.
 // Alerts are for the clinic picked in the top bar. New = raised in the last 3 days and not yet read.
 // What's been read is kept in this browser until logging out, so every demo starts with the
-// alerts showing. "New note from The Air Station" alerts are for doctors only.
+// alerts showing. Alerts are for The Air Station team only: no notifications for doctors in
+// version 1 (22 Dec dashboard review).
 
 import { createContext, useContext, useEffect, useMemo, useState } from "react";
 import TopNav from "@/components/TopNav";
@@ -30,9 +31,8 @@ export default function AppShell({ alerts: allAlerts = [], children }) {
   }, []);
 
   const alerts = useMemo(() => {
-    if (!session.ready) return [];
-    const forMe = (a) => !a.forDoctors || !session.isInternal;
-    return allAlerts.filter((a) => inClinic(a.p, session.clinic) && forMe(a)).map((a) => ({
+    if (!session.ready || !session.isInternal) return [];
+    return allAlerts.filter((a) => inClinic(a.p, session.clinic)).map((a) => ({
       ...a,
       unread: (TODAY - new Date(a.at)) / 864e5 <= NEW_DAYS && !read.includes(a.id),
     }));

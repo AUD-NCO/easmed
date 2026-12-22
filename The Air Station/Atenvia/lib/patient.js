@@ -2,10 +2,10 @@
 // so "Needs attention" means exactly the same thing everywhere.
 import { TODAY } from "@/lib/format";
 
-export const isLongTerm = (p) => ["compliant", "non_compliant", "dropped_off"].includes(p.status);
 export const isBehind = (p) => p.status === "trial" && !!p.followUp;
 // Sleep test done (moderate or severe sleep apnoea), CPAP trial not started yet (Dia, 22 Dec review).
-export const isWaitingToStart = (p) => p.status === "awaiting_trial";
+// Not yet when the results are still to be gone through with the patient (stage "Sleep test completed").
+export const isWaitingToStart = (p) => p.status === "awaiting_trial" && p.stage !== "Sleep test completed";
 export const isOverdue = (d) => !!d && new Date(d) < TODAY;
 
 // Everything that has a date: the next journey step, mask change and machine service.

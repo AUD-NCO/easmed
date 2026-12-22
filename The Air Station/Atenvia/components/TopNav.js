@@ -70,7 +70,8 @@ export default function TopNav({ session }) {
             onChange={({ selectedItem }) => selectedItem && switchClinic(selectedItem.id)}
           />
         )}
-        <Popover open={alertsOpen} align="bottom-end" onRequestClose={() => setAlertsOpen(false)} dropShadow>
+        {/* Alerts: The Air Station team only (no notifications for doctors in version 1, 22 Dec review) */}
+        {isInternal && <Popover open={alertsOpen} align="bottom-end" onRequestClose={() => setAlertsOpen(false)} dropShadow>
           <HeaderGlobalAction
             aria-label={unread ? `Alerts, ${unread} new` : "Alerts"}
             isActive={alertsOpen}
@@ -82,7 +83,7 @@ export default function TopNav({ session }) {
           <PopoverContent className="at-light">
             <AlertsPanel onClose={() => setAlertsOpen(false)} />
           </PopoverContent>
-        </Popover>
+        </Popover>}
         <MenuButton label={user.name} kind="ghost" size="lg" menuAlignment="bottom-end">
           <MenuItem label={`${user.role} · ${user.email}`} disabled />
           <MenuItemDivider />

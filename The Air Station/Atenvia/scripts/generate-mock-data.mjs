@@ -304,7 +304,8 @@ if (COUNT > 15) {
     .map((p, i) => [p, i])
     .filter(([p, i]) => later(i) && p.status === "trial" && p.trialDay >= 20)
     .slice(0, 3);
-  const nextSteps = ["Oral appliance (MAD)", "No further treatment for now", "Oral appliance (MAD)"];
+  // The second one hasn't decided yet: "Pending decision" (Pam, 22 Dec dashboard review).
+  const nextSteps = ["Oral appliance (MAD)", "Deciding whether to buy a machine", "Oral appliance (MAD)"];
   returned.forEach(([p], k) => {
     const start = p.journey[3].date;
     const review = plusDays(start, 30);
@@ -328,6 +329,121 @@ if (COUNT > 15) {
     p.device = null;
   });
 
+  // Screening and sleep study patients for both clinics (22 Dec dashboard review): some long-term
+  // patients are restarted as recent referrals. Same names and doctors, everything else reset.
+  const restart = (p, i, k, { tested = false, booked = false, ahi = null } = {}) => {
+    const studyType = p.diagnosis.studyType;
+    const vendor = p.diagnosis.vendor;
+    p.referredOn = iso(daysAgo(tested ? 9 + k : 3 + ((k * 4) % 11)));
+    Object.assign(p, { trialDay: null, device: null, mask: null, therapy: null, nights: [], lastSync: null, followUp: null, maskChangeDue: null, serviceDue: null, reports: [] });
+    delete p.afterTrial;
+    p.journey = p.journey.map((s, n) => ({ ...s, date: n === 0 ? p.referredOn : null, done: n === 0 }));
+    p.journey[1] = { stage: `${studyType} (${vendor})`, date: null, done: false };
+    p.journey[8] = { stage: "On long-term therapy", date: null, done: false };
+    if (!tested) {
+      p.status = "awaiting_study";
+      p.diagnosis = null;
+      p.studyBooking = booked
+        ? { booked: true, date: iso(daysAgo(-(2 + (i % 6)))), type: studyType, vendor }
+        : { booked: false, note: "Calling patient to book", type: studyType };
+      return;
+    }
+    // Sleep test done 3 days ago, results not gone through with the patient yet.
+    const date = iso(daysAgo(3));
+    const a = ahi ?? p.diagnosis.ahi;
+    p.status = "awaiting_trial";
+    p.studyBooking = null;
+    p.diagnosis = { ...p.diagnosis, date, ahi: a, odi: r1(a * 0.82), lowestSpo2: Math.round(92 - a * 0.35), severity: a < 5 ? "Normal" : severity(a) };
+    p.trialBooking = { booked: false, note: "Results to go through with the patient" };
+    p.journey[1] = { ...p.journey[1], date, done: true };
+    p.reports = [{ id: `${p.id}-r1`, kind: "Sleep study", title: `${studyType} report`, source: vendor, date, format: "PDF" }];
+    p.resultsPending = true;
+  };
+  const pool = (clinic) => patients.map((p, i) => [p, i]).filter(([p, i]) => later(i) && p.status === "compliant" && p.clinicId === clinic);
+  const c1 = pool("c1");
+  const c2 = pool("c2");
+  [c1[0], c1[1], c2[0], c2[1], c2[2]].forEach(([p, i], k) => restart(p, i, k));
+  [c2[3], c2[4], c2[5]].forEach(([p, i], k) => restart(p, i, k, { booked: true }));
+  [c1[2], c1[3], c2[6], c2[7]].forEach(([p, i], k) => restart(p, i, k, { tested: true, ahi: [36.2, 3.4, 22.5, 4.1][k] }));
+
+  // Every stage, status, severity and trial day at both clinics, a few patients each (22 Dec
+  // review). Gaps are filled with copies of a patient already at that point, under a new name.
+  const EXTRA = [
+    ["Ng Siew Hoon", "F", 58], ["Teo Boon Kiat", "M", 61], ["Rahimah binte Osman", "F", 54], ["Gopal Ramasamy", "M", 66],
+    ["Chong Wai Mun", "M", 49], ["Lim Bee Choo", "F", 63], ["Iskandar bin Latif", "M", 52], ["Priya Raman", "F", 45],
+    ["Koh Teck Seng", "M", 57], ["Wee Ai Ling", "F", 50], ["Benjamin Foo", "M", 44], ["Sharifah binte Alwi", "F", 60],
+    ["Loh Chin Hock", "M", 68], ["Janet Quek", "F", 53], ["Ravindran Muthu", "M", 59], ["Seah Poh Lin", "F", 47],
+    ["Tay Kian Huat", "M", 62], ["Norhayati binte Samad", "F", 56], ["Edwin Kwek", "M", 41], ["Leong Mei Yee", "F", 64],
+    ["Harish Kumar", "M", 55], ["Heng Swee Lan", "F", 58], ["Mohamed Firdaus", "M", 48], ["Pang Lai Kuen", "F", 66],
+    ["Victor Chia", "M", 51], ["Chew Geok Hong", "F", 61], ["Ang Teck Soon", "M", 70], ["Lydia Soh", "F", 43],
+  ];
+  let extra = 0;
+  const copyOf = (src, clinicId) => {
+    const [name, sex, age] = EXTRA[extra];
+    const id = String(11003 + extra * 7);
+    const p = JSON.parse(JSON.stringify(src).replaceAll(src.id, id));
+    Object.assign(p, { id, name, sex, age, clinicId, email: `${name.split(" ")[0].toLowerCase()}.${id}@example.com`, referringDoctor: doctors[extra % 3] });
+    extra += 1;
+    patients.push(p);
+    return p;
+  };
+  // At least n patients at the clinic passing test, copying one from either clinic if short.
+  const atLeast = (clinic, test, n) => {
+    const have = patients.filter((p) => p.clinicId === clinic && test(p));
+    const src = have[0] ?? patients.find(test);
+    while (have.length < n) have.push(copyOf(src, clinic));
+    return have;
+  };
+  const setAhi = (p, a) => {
+    p.diagnosis = { ...p.diagnosis, ahi: a, odi: r1(a * 0.82), lowestSpo2: Math.round(92 - a * 0.35), severity: a < 5 ? "Normal" : severity(a) };
+  };
+  // A trial on day d: the last d nights, dates and check-ins to match.
+  const setTrialDay = (p, d) => {
+    const nights = [];
+    for (let n = d; n >= 1; n--) nights.push({ ...p.nights[(d - n) % p.nights.length], date: iso(daysAgo(n)) });
+    const used = nights.filter((x) => x.hours > 0);
+    const over4 = nights.filter((x) => x.hours >= 4).length;
+    const avg = (arr, k) => (arr.length ? r1(arr.reduce((t, x) => t + x[k], 0) / arr.length) : null);
+    p.nights = nights;
+    p.trialDay = d;
+    p.therapy = {
+      ...p.therapy, periodDays: d, daysUsed: used.length, daysOver4h: over4, compliancePct: Math.round((over4 / d) * 100),
+      avgUsageHrs: avg(nights, "hours"), avgAhi: avg(used, "ahi"), leak95: used.length ? r1(Math.max(...used.map((x) => x.leak)) * 0.9) : null,
+      lastNight: nights[nights.length - 1],
+    };
+    if (d < 5) p.followUp = null;
+    const start = iso(daysAgo(d));
+    const tested = plusDays(start, -6);
+    p.referredOn = plusDays(tested, -10);
+    p.diagnosis = { ...p.diagnosis, date: tested };
+    p.reports = p.reports.map((r) => (r.kind === "Sleep study" ? { ...r, date: tested } : r));
+    const offsets = [-16, -6, 0, 0, 3, 10, 17, 30];
+    p.journey = p.journey.map((s, n) => (n > 7 ? s : { ...s, date: plusDays(start, offsets[n]), done: n < 4 || (n < 7 && d >= offsets[n]) }));
+  };
+  const booked = (p) => p.trialBooking?.booked;
+  for (const clinic of ["c1", "c2"]) {
+    // Screening: both stages with each status.
+    atLeast(clinic, (p) => p.status === "awaiting_study" && !p.studyBooking.booked, 6).forEach((p, k) => {
+      const stage = k % 2 ? "Consult" : "Questionnaire";
+      const status = ["Pending", "Response", "Completed"][Math.floor(k / 2) % 3];
+      const consultOn = status === "Completed" ? plusDays(p.referredOn, 2) : iso(daysAgo(-(2 + k)));
+      p.screening = { stage, status, consultOn };
+    });
+    // Sleep study: booked, and completed with each severity.
+    atLeast(clinic, (p) => p.status === "awaiting_study" && p.studyBooking.booked, 4);
+    atLeast(clinic, (p) => p.resultsPending, 4).forEach((p, k) => setAhi(p, [3.4, 11.6, 22.5, 41.2][k % 4]));
+    // Therapy: every stage.
+    atLeast(clinic, (p) => p.status === "awaiting_trial" && !p.resultsPending && !booked(p), 2);
+    atLeast(clinic, (p) => p.status === "awaiting_trial" && !p.resultsPending && booked(p), 2);
+    atLeast(clinic, (p) => p.status === "trial_ended" && p.afterTrial.next.startsWith("Deciding"), 2);
+    atLeast(clinic, (p) => p.status === "trial_ended" && !p.afterTrial.next.startsWith("Deciding"), 2);
+    // Active trials on each follow-up: D+1, D+3, D+17 and D+24.
+    const trials = patients.filter((p) => p.clinicId === clinic && p.status === "trial");
+    [[1, 2, 2], [3, 16, 9], [17, 23, 19], [24, 30, 26]].forEach(([from, to, day]) => {
+      if (!trials.some((p) => p.trialDay >= from && p.trialDay <= to)) setTrialDay(copyOf(trials[0], clinic), day);
+    });
+  }
+
   // Everyone past the trial review bought their machine on the review day; the trial unit's
   // serial number stays as history. Patients on a trial have a trial unit.
   patients.forEach((p, i) => {
@@ -337,6 +453,21 @@ if (COUNT > 15) {
       p.afterTrial = { outcome: "bought", date: p.journey[7].date };
       p.device = { ...p.device, ownership: "Own machine", boughtOn: p.journey[7].date, trialSerial: `${p.device.brand === "ResMed" ? "2320" : "LT"}${p.id}${i % 10}` };
     }
+  });
+
+  // The patient's stage, as the CRM names it (22 Dec dashboard review). Screening → sleep study →
+  // therapy; see lib/pathway.js for the groups.
+  patients.forEach((p) => {
+    p.stage =
+      p.screening ? p.screening.stage
+      : p.status === "awaiting_study" ? "Sleep test booked"
+      : p.resultsPending ? "Sleep test completed"
+      : p.status === "awaiting_trial" ? (p.trialBooking.booked ? "Trial booked" : "Pre-therapy consultation")
+      : p.status === "trial" ? "Active therapy trial"
+      : p.status === "trial_ended" ? (p.afterTrial.next.startsWith("Deciding") ? "Pending decision" : "Therapy discontinuation")
+      : p.status === "dropped_off" ? "Therapy discontinuation"
+      : "Therapy adoption";
+    delete p.resultsPending;
   });
 }
 
@@ -392,7 +523,7 @@ function buildNotes(p, i) {
       dropped_off: "Trial review. Patient unsure about continuing. Agreed to try one more month before deciding.",
       trial_ended: p.afterTrial?.next?.startsWith("Oral")
         ? "Trial review. Patient doesn't want to continue with CPAP. Referred to a dentist for an oral appliance (MAD)."
-        : "Trial review. Patient doesn't want to continue with CPAP for now. Will review again at the next clinic visit.",
+        : "Trial review. Patient wants time to think before buying a machine. Trial unit to be returned meanwhile.",
     }[p.status];
     add(plus(start, 31), 17, "doctor", review);
   }
