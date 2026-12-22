@@ -4,10 +4,14 @@
 // Rates and trends (e.g. compliance %) belong to clinic or hospital level views, not here.
 //   1. Where are my patients?          → counts in journey order
 //   2. Who isn't using CPAP enough?    → not compliant, and why
-//   3. What's happening to the rest?   → waiting for a sleep test, on a CPAP trial
+//   3. What's happening to the rest?   → waiting to start CPAP (sleep test done, moderate or severe:
+//                                          who to start first, Dia, 22 Dec review), on a CPAP trial,
+//                                          waiting for a sleep test
 //   4. The Air Station team only: machines in use, and the doctors on the panel.
 // New alerts show as a banner on top that opens the alerts (Dr Riane: a banner must lead somewhere).
-// Layout: one column, most urgent first (below goal, on trial, waiting), each table its 5 most urgent
+// With nothing new, or the banner closed, a quiet line still leads to every alert, so they never vanish.
+// Layout: one column, most urgent first (below goal, waiting to start CPAP, on trial, waiting for a
+// sleep test), each table its 5 most urgent
 // patients with "See all" to the filtered Patients list. The Air Station team: machines and doctors
 // below, in the same single column and pattern.
 //
@@ -30,7 +34,7 @@ import {
   TableRow,
   ActionableNotification,
 } from "@carbon/react";
-import { ArrowRight, Calendar, CheckmarkOutline, Hourglass, WarningAlt } from "@carbon/icons-react";
+import { ArrowRight, Calendar, CheckmarkOutline, Hourglass, Notification, Stethoscope, WarningAlt } from "@carbon/icons-react";
 import { useAppSession } from "@/components/AppShell";
 import { TODAY, formatShortDate, num, timeAgo } from "@/lib/format";
 import { inClinic } from "@/lib/session";
@@ -57,17 +61,26 @@ export default function DashboardView({ patients: all }) {
   const trials = patients
     .filter((p) => p.status === "trial")
     .sort((a, b) => isBehind(b) - isBehind(a) || b.trialDay - a.trialDay);
+  // Severe first, then the highest AHI, then the longest since the sleep test.
+  const toStart = patients
+    .filter((p) => p.status === "awaiting_trial")
+    .sort((a, b) =>
+      (b.diagnosis.severity === "Severe") - (a.diagnosis.severity === "Severe") ||
+      a.trialBooking.booked - b.trialBooking.booked ||
+      b.diagnosis.ahi - a.diagnosis.ahi);
   const waiting = patients
     .filter((p) => p.status === "awaiting_study")
     .sort((a, b) => a.studyBooking.booked - b.studyBooking.booked || daysSince(b.referredOn) - daysSince(a.referredOn));
 
   const notBooked = waiting.filter((p) => !p.studyBooking.booked).length;
   const behind = trials.filter(isBehind).length;
+  const severeToStart = toStart.filter((p) => p.diagnosis.severity === "Severe").length;
   const lastSync = patients.map((p) => p.lastSync).filter(Boolean).sort().pop();
 
   // Journey order: sleep test → trial → long-term, then the ones who need a doctor's eye.
   const tiles = [
     { key: "awaiting_study", icon: Hourglass, label: "Waiting for sleep test", value: waiting.length, note: notBooked ? `${notBooked} not booked yet` : "All booked" },
+    { key: "awaiting_trial", icon: Stethoscope, label: "Waiting to start CPAP", value: toStart.length, note: toStart.length ? `${severeToStart} with severe sleep apnoea` : "No one waiting" },
     { key: "trial", icon: Calendar, label: "On CPAP trial", value: trials.length, note: behind ? `${behind} behind goal` : "All on track" },
     { key: "long_term", icon: CheckmarkOutline, label: "On long-term CPAP", value: longTerm.length, note: `${compliant.length} meeting the goal` },
     { key: "attention", icon: WarningAlt, label: "Below usage goal", value: notCompliant.length, note: "Under 4h on 70% of the last 30 nights" },
@@ -196,7 +209,7 @@ export default function DashboardView({ patients: all }) {
         </div>
       </Column>
 
-      {bannerOpen && unread > 0 && (
+      {bannerOpen && unread > 0 ? (
         <Column sm={4} md={8} lg={16}>
           <div className="at-banner">
             <ActionableNotification
@@ -211,12 +224,26 @@ export default function DashboardView({ patients: all }) {
             />
           </div>
         </Column>
+      ) : (
+        <Column sm={4} md={8} lg={16}>
+          <p className="at-cluster at-body at-banner">
+            <Notification size={16} aria-hidden="true" />
+            {unread > 0 ? `${unread} new alert${unread === 1 ? "" : "s"}` : "No new alerts"}
+            {alerts.length > 0 && (
+              <Link href="/v2/alerts" onClick={(e) => { e.preventDefault(); go("/v2/alerts"); }}>
+                See all {alerts.length} alerts
+              </Link>
+            )}
+          </p>
+        </Column>
       )}
 
-      {/* 1. Counts */}
+      {/* 1. Counts: five tiles in one row, in journey order */}
+      <Column sm={4} md={8} lg={16}>
+      <div className="at-tiles">
       {tiles.map((t) => (
-        <Column key={t.key} sm={4} md={4} lg={4}>
           <ClickableTile
+            key={t.key}
             href={`/v2/patients?status=${t.key}`}
             onClick={(e) => { e.preventDefault(); go(`/v2/patients?status=${t.key}`); }}
             renderIcon={ArrowRight}
@@ -228,8 +255,9 @@ export default function DashboardView({ patients: all }) {
               <p className="at-helper">{t.note}</p>
             </div>
           </ClickableTile>
-        </Column>
       ))}
+      </div>
+      </Column>
 
       {/* 2. One column, most urgent first: below the usage goal, on trial, waiting for a sleep test */}
       <Column sm={4} md={8} lg={16} className="at-section">
@@ -247,6 +275,24 @@ export default function DashboardView({ patients: all }) {
             num(p.therapy.avgAhi),
             p.followUp?.cause ?? "—",
             reasonOf(p)?.kind ?? "—",
+          ],
+        })}
+      </Column>
+
+      <Column sm={4} md={8} lg={16} className="at-section">
+        {table({
+          title: "Waiting to start CPAP",
+          description: "Sleep test done, moderate or severe sleep apnoea. Severe first",
+          headers: ["Patient", "Needs attention", "Sleep apnoea", "Sleep test", "Mask fitting"],
+          rows: toStart,
+          filter: "awaiting_trial",
+          empty: "No one is waiting to start CPAP.",
+          cells: (p) => [
+            name(p),
+            p.trialBooking.booked ? "—" : tag("CPAP trial not booked"),
+            `${p.diagnosis.severity}, AHI ${num(p.diagnosis.ahi)}`,
+            `${daysSince(p.diagnosis.date)} days ago`,
+            p.trialBooking.booked ? formatShortDate(p.trialBooking.date) : "Not booked",
           ],
         })}
       </Column>

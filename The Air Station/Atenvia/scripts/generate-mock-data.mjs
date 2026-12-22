@@ -261,6 +261,85 @@ const patients = people.slice(0, roster.length).map(([name, sex, age], i) => {
   };
 });
 
+// V2 only (patients after the first 15, so V1's file never changes). No randomness, so every
+// other value stays as it was. From the 22 Dec 2026 review:
+//   - "Waiting to start CPAP": sleep test done, moderate or severe sleep apnoea, CPAP trial not
+//     started yet, so a doctor can see who to start first (Dia).
+//   - After the trial review: bought the machine (the date counts as CPAP adoption), or returned
+//     the trial unit and went another way, e.g. an oral appliance (Andrew).
+//   - Each machine says whether it's a trial unit or the patient's own; a bought machine keeps
+//     the trial unit's serial number as history.
+if (COUNT > 15) {
+  const later = (i) => i >= 15;
+  const plusDays = (isoDate, n) => iso(new Date(new Date(`${isoDate}T00:00:00`).getTime() + n * 864e5));
+  // Five of the longer waits for a sleep test become "sleep test done, waiting to start CPAP".
+  const toStart = patients
+    .map((p, i) => [p, i])
+    .filter(([p, i]) => later(i) && p.status === "awaiting_study" && (TODAY - new Date(p.referredOn)) / 864e5 >= 10)
+    .slice(0, 5);
+  toStart.forEach(([p, i], k) => {
+    const studyType = p.studyBooking.type;
+    const vendor = p.studyBooking.vendor || (studyType === "Home sleep test" ? "Somfit" : "Hospital sleep lab");
+    const ahi = [52.4, 18.6, 34.1, 41.7, 27.3][k];
+    const studyDate = plusDays(p.referredOn, 4);
+    p.status = "awaiting_trial";
+    p.studyBooking = null;
+    p.diagnosis = {
+      studyType, vendor, date: studyDate,
+      ahi, odi: r1(ahi * 0.82), lowestSpo2: Math.round(90 - ahi * 0.35),
+      totalSleepHrs: r1(5.4 + (k % 3) * 0.6), severity: severity(ahi),
+    };
+    // Booked: mask fitting and trial start on the same day, a few days from now.
+    const booked = k === 1 || k === 4;
+    const fitting = booked ? iso(daysAgo(-(2 + k))) : null;
+    p.trialBooking = booked ? { booked: true, date: fitting } : { booked: false, note: "Calling patient to book the mask fitting" };
+    p.journey[1] = { stage: `${studyType} (${vendor})`, date: studyDate, done: true };
+    p.journey[2] = { ...p.journey[2], date: fitting };
+    p.journey[3] = { ...p.journey[3], date: fitting };
+    p.reports = [{ id: `${p.id}-r1`, kind: "Sleep study", title: `${studyType} report`, source: vendor, date: studyDate, format: "PDF" }];
+  });
+
+  // Three trials that ended without buying: the trial unit went back.
+  const returned = patients
+    .map((p, i) => [p, i])
+    .filter(([p, i]) => later(i) && p.status === "trial" && p.trialDay >= 20)
+    .slice(0, 3);
+  const nextSteps = ["Oral appliance (MAD)", "No further treatment for now", "Oral appliance (MAD)"];
+  returned.forEach(([p], k) => {
+    const start = p.journey[3].date;
+    const review = plusDays(start, 30);
+    // Move the trial back in time so the review has happened: same nights, earlier dates.
+    const shift = Math.round((new Date(`${review}T00:00:00`) - TODAY) / 864e5) + 3 + k * 6;
+    const back = (d) => (d ? plusDays(d, -shift) : d);
+    p.referredOn = back(p.referredOn);
+    p.journey = p.journey.map((s, n) => ({ ...s, date: back(s.date), done: n <= 7 }));
+    p.journey[8] = { stage: "Returned trial unit", date: p.journey[7].date, done: true };
+    p.diagnosis = { ...p.diagnosis, date: back(p.diagnosis.date) };
+    p.reports = p.reports.map((r) => ({ ...r, date: back(r.date) }));
+    p.nights = p.nights.map((n) => ({ ...n, date: back(n.date) }));
+    p.lastSync = p.nights.length ? `${p.nights[p.nights.length - 1].date}T06:00:00.000Z` : null;
+    p.status = "trial_ended";
+    p.trialDay = null;
+    p.followUp = null;
+    p.maskChangeDue = null;
+    p.serviceDue = null;
+    p.afterTrial = { outcome: "returned", date: p.journey[7].date, next: nextSteps[k] };
+    p.returnedUnit = { ...p.device, ownership: "Trial unit", returnedOn: p.journey[7].date };
+    p.device = null;
+  });
+
+  // Everyone past the trial review bought their machine on the review day; the trial unit's
+  // serial number stays as history. Patients on a trial have a trial unit.
+  patients.forEach((p, i) => {
+    if (!p.device) return;
+    if (p.status === "trial") p.device = { ...p.device, ownership: "Trial unit" };
+    else if (["compliant", "non_compliant", "dropped_off"].includes(p.status)) {
+      p.afterTrial = { outcome: "bought", date: p.journey[7].date };
+      p.device = { ...p.device, ownership: "Own machine", boughtOn: p.journey[7].date, trialSerial: `${p.device.brand === "ResMed" ? "2320" : "LT"}${p.id}${i % 10}` };
+    }
+  });
+}
+
 // Notes from earlier visits and calls, in step with each patient's journey. No randomness,
 // so adding them leaves every other value unchanged.
 const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -301,7 +380,7 @@ function buildNotes(p, i) {
     add(plus(d.date, 5), 17, "doctor", "Went through the sleep test with the patient. Agreed to start a 30-day CPAP trial.");
   }
   const start = j[3].date;
-  if (start) {
+  if (start && p.mask) {
     add(start, 11, "tas", `Mask fitted: ${p.mask.model}, ${p.mask.type.toLowerCase()}, size ${p.mask.size}. Showed how to use the ramp and clean the mask. Trial started.`);
     add(plus(start, 3), 16, "tas", "Day 3 call. Using it most nights, still getting used to the pressure.");
     add(plus(start, 10), 11, "tas", "Day 10 call. Reports dry mouth in the mornings. Advised to turn humidity up by one step. Will review again on day 17.");
@@ -311,8 +390,16 @@ function buildNotes(p, i) {
       compliant: "Trial review. Meeting the goal and feels more rested. Patient has decided to buy the machine.",
       non_compliant: "Trial review. Use is borderline. Continue with support from The Air Station and review again in a month.",
       dropped_off: "Trial review. Patient unsure about continuing. Agreed to try one more month before deciding.",
+      trial_ended: p.afterTrial?.next?.startsWith("Oral")
+        ? "Trial review. Patient doesn't want to continue with CPAP. Referred to a dentist for an oral appliance (MAD)."
+        : "Trial review. Patient doesn't want to continue with CPAP for now. Will review again at the next clinic visit.",
     }[p.status];
     add(plus(start, 31), 17, "doctor", review);
+  }
+  if (p.status === "trial_ended") add(plus(start, 32), 11, "tas", `Trial unit collected (serial ${p.returnedUnit.serial}).`);
+  if (p.status === "awaiting_trial") {
+    if (p.trialBooking.booked) add(plus(d.date, 6), 11, "tas", `Mask fitting and CPAP trial start booked for ${short(p.trialBooking.date)}.`);
+    else add(plus(d.date, 6), 11, "tas", "Called to book the mask fitting, no answer. Will try again tomorrow.");
   }
   if (p.status === "compliant") {
     add(plus(start, 90), 14, "tas", "3-month check. Using it every night, no complaints about the mask.");

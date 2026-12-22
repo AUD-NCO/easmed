@@ -8,7 +8,8 @@ import { DAY } from "@/lib/clinical";
 
 const SEVERITY_ORDER = { Critical: 0, Warning: 1, Information: 2 };
 
-export function alertsOf(patients) {
+// notes: also raise "New note from The Air Station" (V2 only; V1 stays as reviewed on 22 Dec).
+export function alertsOf(patients, { notes = false } = {}) {
   const out = [];
   for (const p of patients) {
     const t = p.therapy;
@@ -29,6 +30,15 @@ export function alertsOf(patients) {
     if (p.status === "trial" && p.followUp) {
       out.push({ id: `${p.id}-trial`, p, severity: "Warning", type: "Trial behind goal", detail: `Trial day ${p.trialDay} of 30. ${p.followUp.cause}.`, at });
     }
+    if (p.status === "awaiting_trial" && !p.trialBooking?.booked) {
+      out.push({ id: `${p.id}-start`, p, severity: p.diagnosis.severity === "Severe" ? "Warning" : "Information", type: "CPAP trial not booked", detail: `${p.diagnosis.severity} sleep apnoea, AHI ${p.diagnosis.ahi}. Sleep test ${Math.round((TODAY - new Date(p.diagnosis.date)) / DAY)} days ago.`, at: `${p.diagnosis.date}T02:00:00.000Z` });
+    }
+    // A note from The Air Station, so the doctor knows without opening every patient (Andrew, 22 Dec
+    // review). Opens the patient at that note. Doctor login only: see components/AppShell.js.
+    for (const n of notes ? p.notes || [] : []) {
+      if (n.org !== "The Air Station" || (TODAY - new Date(n.date)) / DAY > 7) continue;
+      out.push({ id: `${p.id}-note-${n.id}`, p, severity: "Information", type: "New note from The Air Station", detail: `${n.author}: ${n.body.length > 90 ? `${n.body.slice(0, 90).trimEnd()}…` : n.body}`, at: n.date, noteId: n.id, forDoctors: true });
+    }
     if (p.status === "awaiting_study" && !p.studyBooking?.booked) {
       out.push({ id: `${p.id}-study`, p, severity: "Information", type: "Sleep test not booked", detail: `Referred ${Math.round((TODAY - new Date(p.referredOn)) / DAY)} days ago.`, at: `${p.referredOn}T02:00:00.000Z` });
     }
@@ -36,4 +46,11 @@ export function alertsOf(patients) {
   return out.sort((a, b) => SEVERITY_ORDER[a.severity] - SEVERITY_ORDER[b.severity] || b.at.localeCompare(a.at));
 }
 
-
+// Where an alert opens: the patient, on the part of the page the alert is about.
+export function alertHref(a) {
+  const base = `/v2/patients/${a.p.id}`;
+  if (a.noteId) return `${base}?note=${encodeURIComponent(a.noteId)}`;
+  if (a.type === "Sleep test not booked") return `${base}?tab=profile`;
+  if (a.type === "CPAP trial not booked") return `${base}?tab=sleep`;
+  return `${base}?tab=therapy`;
+}

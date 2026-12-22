@@ -16,7 +16,10 @@
       "brand": "ResMed",
       "model": "AirSense 11 AutoSet",
       "cloud": "AirView",
-      "serial": "2321102310"
+      "serial": "2321102310",
+      "ownership": "Own machine",
+      "boughtOn": "2026-05-09",
+      "trialSerial": "2320102310"
     },
     "mask": {
       "type": "Full face",
@@ -1649,7 +1652,11 @@
         "date": "2026-12-04",
         "format": "PDF"
       }
-    ]
+    ],
+    "afterTrial": {
+      "outcome": "bought",
+      "date": "2026-05-09"
+    }
   },
   {
     "id": "10238",
@@ -1668,7 +1675,8 @@
       "brand": "Löwenstein",
       "model": "prisma SMART max",
       "cloud": "prisma CLOUD",
-      "serial": "LW102381"
+      "serial": "LW102381",
+      "ownership": "Trial unit"
     },
     "mask": {
       "type": "Nasal pillows",
@@ -1879,7 +1887,10 @@
       "brand": "ResMed",
       "model": "AirSense 11 AutoSet",
       "cloud": "AirView",
-      "serial": "2321102452"
+      "serial": "2321102452",
+      "ownership": "Own machine",
+      "boughtOn": "2026-03-04",
+      "trialSerial": "2320102452"
     },
     "mask": {
       "type": "Full face",
@@ -3919,7 +3930,11 @@
         "date": "2026-11-04",
         "format": "PDF"
       }
-    ]
+    ],
+    "afterTrial": {
+      "outcome": "bought",
+      "date": "2026-03-04"
+    }
   },
   {
     "id": "10252",
@@ -3938,7 +3953,8 @@
       "brand": "ResMed",
       "model": "AirSense 11 AutoSet",
       "cloud": "AirView",
-      "serial": "2321102523"
+      "serial": "2321102523",
+      "ownership": "Trial unit"
     },
     "mask": {
       "type": "Full face",
@@ -4156,7 +4172,10 @@
       "brand": "Löwenstein",
       "model": "prisma SMART max",
       "cloud": "prisma CLOUD",
-      "serial": "LW102594"
+      "serial": "LW102594",
+      "ownership": "Own machine",
+      "boughtOn": "2026-10-07",
+      "trialSerial": "LT102594"
     },
     "mask": {
       "type": "Nasal",
@@ -4883,7 +4902,11 @@
         "date": "2026-12-04",
         "format": "PDF"
       }
-    ]
+    ],
+    "afterTrial": {
+      "outcome": "bought",
+      "date": "2026-10-07"
+    }
   },
   {
     "id": "10266",
@@ -4902,7 +4925,10 @@
       "brand": "Löwenstein",
       "model": "prisma SMART max",
       "cloud": "prisma CLOUD",
-      "serial": "LW102665"
+      "serial": "LW102665",
+      "ownership": "Own machine",
+      "boughtOn": "2026-04-01",
+      "trialSerial": "LT102665"
     },
     "mask": {
       "type": "Full face",
@@ -6774,7 +6800,11 @@
         "date": "2026-11-04",
         "format": "PDF"
       }
-    ]
+    ],
+    "afterTrial": {
+      "outcome": "bought",
+      "date": "2026-04-01"
+    }
   },
   {
     "id": "10273",
@@ -6895,7 +6925,10 @@
       "brand": "ResMed",
       "model": "AirSense 10 AutoSet",
       "cloud": "AirView",
-      "serial": "2321102807"
+      "serial": "2321102807",
+      "ownership": "Own machine",
+      "boughtOn": "2026-10-04",
+      "trialSerial": "2320102807"
     },
     "mask": {
       "type": "Nasal",
@@ -7651,7 +7684,11 @@
         "date": "2026-11-04",
         "format": "PDF"
       }
-    ]
+    ],
+    "afterTrial": {
+      "outcome": "bought",
+      "date": "2026-10-04"
+    }
   },
   {
     "id": "10287",
@@ -7670,7 +7707,10 @@
       "brand": "ResMed",
       "model": "AirSense 11 AutoSet",
       "cloud": "AirView",
-      "serial": "2321102878"
+      "serial": "2321102878",
+      "ownership": "Own machine",
+      "boughtOn": "2026-04-03",
+      "trialSerial": "2320102878"
     },
     "mask": {
       "type": "Full face",
@@ -9530,7 +9570,11 @@
         "date": "2026-11-04",
         "format": "PDF"
       }
-    ]
+    ],
+    "afterTrial": {
+      "outcome": "bought",
+      "date": "2026-04-03"
+    }
   },
   {
     "id": "10294",
@@ -9549,7 +9593,10 @@
       "brand": "Löwenstein",
       "model": "prisma 20A",
       "cloud": "prisma CLOUD",
-      "serial": "LW102949"
+      "serial": "LW102949",
+      "ownership": "Own machine",
+      "boughtOn": "2026-06-06",
+      "trialSerial": "LT102949"
     },
     "mask": {
       "type": "Full face",
@@ -11014,7 +11061,11 @@
         "date": "2026-12-04",
         "format": "PDF"
       }
-    ]
+    ],
+    "afterTrial": {
+      "outcome": "bought",
+      "date": "2026-06-06"
+    }
   },
   {
     "id": "10301",
@@ -11033,7 +11084,8 @@
       "brand": "Löwenstein",
       "model": "prisma SMART max",
       "cloud": "prisma CLOUD",
-      "serial": "LW1030110"
+      "serial": "LW1030110",
+      "ownership": "Trial unit"
     },
     "mask": {
       "type": "Full face",
@@ -11366,7 +11418,10 @@
       "brand": "ResMed",
       "model": "AirSense 11 AutoSet",
       "cloud": "AirView",
-      "serial": "23211030811"
+      "serial": "23211030811",
+      "ownership": "Own machine",
+      "boughtOn": "2026-09-01",
+      "trialSerial": "2320103081"
     },
     "mask": {
       "type": "Nasal pillows",
@@ -12320,7 +12375,11 @@
         "date": "2026-11-04",
         "format": "PDF"
       }
-    ]
+    ],
+    "afterTrial": {
+      "outcome": "bought",
+      "date": "2026-09-01"
+    }
   },
   {
     "id": "10315",
@@ -12339,7 +12398,10 @@
       "brand": "ResMed",
       "model": "AirSense 10 AutoSet",
       "cloud": "AirView",
-      "serial": "23211031512"
+      "serial": "23211031512",
+      "ownership": "Own machine",
+      "boughtOn": "2026-08-23",
+      "trialSerial": "2320103152"
     },
     "mask": {
       "type": "Nasal",
@@ -13336,7 +13398,11 @@
         "date": "2026-12-04",
         "format": "PDF"
       }
-    ]
+    ],
+    "afterTrial": {
+      "outcome": "bought",
+      "date": "2026-08-23"
+    }
   },
   {
     "id": "10322",
@@ -13450,7 +13516,10 @@
       "brand": "Löwenstein",
       "model": "prisma SMART max",
       "cloud": "prisma CLOUD",
-      "serial": "LW1032914"
+      "serial": "LW1032914",
+      "ownership": "Own machine",
+      "boughtOn": "2026-05-01",
+      "trialSerial": "LT103294"
     },
     "mask": {
       "type": "Nasal pillows",
@@ -15142,7 +15211,11 @@
         "date": "2026-11-04",
         "format": "PDF"
       }
-    ]
+    ],
+    "afterTrial": {
+      "outcome": "bought",
+      "date": "2026-05-01"
+    }
   },
   {
     "id": "10336",
@@ -15161,7 +15234,10 @@
       "brand": "Löwenstein",
       "model": "prisma SMART max",
       "cloud": "prisma CLOUD",
-      "serial": "LW1033615"
+      "serial": "LW1033615",
+      "ownership": "Own machine",
+      "boughtOn": "2026-11-07",
+      "trialSerial": "LT103365"
     },
     "mask": {
       "type": "Full face",
@@ -15705,7 +15781,11 @@
         "date": "2026-11-04",
         "format": "PDF"
       }
-    ]
+    ],
+    "afterTrial": {
+      "outcome": "bought",
+      "date": "2026-11-07"
+    }
   },
   {
     "id": "10343",
@@ -15724,7 +15804,10 @@
       "brand": "ResMed",
       "model": "AirSense 11 AutoSet",
       "cloud": "AirView",
-      "serial": "23211034316"
+      "serial": "23211034316",
+      "ownership": "Own machine",
+      "boughtOn": "2026-08-27",
+      "trialSerial": "2320103436"
     },
     "mask": {
       "type": "Nasal pillows",
@@ -16697,7 +16780,11 @@
         "date": "2026-12-04",
         "format": "PDF"
       }
-    ]
+    ],
+    "afterTrial": {
+      "outcome": "bought",
+      "date": "2026-08-27"
+    }
   },
   {
     "id": "10350",
@@ -16710,11 +16797,20 @@
     "clinicId": "c2",
     "referringDoctor": "Dr. Farah Hassan",
     "referredOn": "2026-11-23",
-    "status": "awaiting_study",
+    "status": "awaiting_trial",
     "trialDay": null,
     "device": null,
     "mask": null,
-    "diagnosis": null,
+    "diagnosis": {
+      "studyType": "In-lab polysomnography",
+      "vendor": "Hospital sleep lab",
+      "date": "2026-11-26",
+      "ahi": 52.4,
+      "odi": 43,
+      "lowestSpo2": 72,
+      "totalSleepHrs": 5.4,
+      "severity": "Severe"
+    },
     "therapy": null,
     "nights": [],
     "lastSync": null,
@@ -16726,8 +16822,8 @@
       },
       {
         "stage": "In-lab polysomnography (Hospital sleep lab)",
-        "date": null,
-        "done": false
+        "date": "2026-11-26",
+        "done": true
       },
       {
         "stage": "Mask fitting",
@@ -16766,12 +16862,7 @@
       }
     ],
     "followUp": null,
-    "studyBooking": {
-      "booked": true,
-      "date": "2026-12-12",
-      "type": "In-lab polysomnography",
-      "vendor": "Hospital sleep lab"
-    },
+    "studyBooking": null,
     "maskChangeDue": null,
     "serviceDue": null,
     "notes": [
@@ -16789,10 +16880,56 @@
         "org": "The Air Station",
         "role": "Clinical support",
         "date": "2026-11-24T07:00:00.000Z",
-        "body": "Called the patient. In-lab polysomnography booked for 12 Dec."
+        "body": "Called the patient. In-lab polysomnography booked for 26 Nov."
+      },
+      {
+        "id": "10350-n3",
+        "author": "Dr. Kevin Ng",
+        "org": "Sleep specialist",
+        "role": "Sleep specialist",
+        "date": "2026-11-27T02:00:00.000Z",
+        "body": "Scored the in-lab polysomnography. AHI 52.4, ODI 43, lowest oxygen 72%. Severe obstructive sleep apnoea. Recommend a CPAP trial on auto pressure, 5–15 cmH2O."
+      },
+      {
+        "id": "10350-n4",
+        "author": "Rachel Koh",
+        "org": "The Air Station",
+        "role": "Clinical support",
+        "date": "2026-11-28T04:00:00.000Z",
+        "body": "Sleep test done: severe obstructive sleep apnoea, AHI 52.4. Report attached.",
+        "attachment": "In-lab polysomnography report.pdf"
+      },
+      {
+        "id": "10350-n5",
+        "author": "Dr. Farah Hassan",
+        "org": "Clinic",
+        "role": "Doctor",
+        "date": "2026-11-30T09:00:00.000Z",
+        "body": "Went through the sleep test with the patient. Agreed to start a 30-day CPAP trial."
+      },
+      {
+        "id": "10350-n6",
+        "author": "Rachel Koh",
+        "org": "The Air Station",
+        "role": "Clinical support",
+        "date": "2026-12-01T03:00:00.000Z",
+        "body": "Called to book the mask fitting, no answer. Will try again tomorrow."
       }
     ],
-    "reports": []
+    "reports": [
+      {
+        "id": "10350-r1",
+        "kind": "Sleep study",
+        "title": "In-lab polysomnography report",
+        "source": "Hospital sleep lab",
+        "date": "2026-11-26",
+        "format": "PDF"
+      }
+    ],
+    "trialBooking": {
+      "booked": false,
+      "note": "Calling patient to book the mask fitting"
+    }
   },
   {
     "id": "10357",
@@ -16811,7 +16948,10 @@
       "brand": "Löwenstein",
       "model": "prisma 20A",
       "cloud": "prisma CLOUD",
-      "serial": "LW1035718"
+      "serial": "LW1035718",
+      "ownership": "Own machine",
+      "boughtOn": "2026-06-01",
+      "trialSerial": "LT103578"
     },
     "mask": {
       "type": "Full face",
@@ -18306,7 +18446,11 @@
         "date": "2026-12-04",
         "format": "PDF"
       }
-    ]
+    ],
+    "afterTrial": {
+      "outcome": "bought",
+      "date": "2026-06-01"
+    }
   },
   {
     "id": "10364",
@@ -18325,7 +18469,10 @@
       "brand": "ResMed",
       "model": "AirSense 11 AutoSet",
       "cloud": "AirView",
-      "serial": "23211036419"
+      "serial": "23211036419",
+      "ownership": "Own machine",
+      "boughtOn": "2026-05-03",
+      "trialSerial": "2320103649"
     },
     "mask": {
       "type": "Nasal pillows",
@@ -20005,7 +20152,11 @@
         "date": "2026-11-04",
         "format": "PDF"
       }
-    ]
+    ],
+    "afterTrial": {
+      "outcome": "bought",
+      "date": "2026-05-03"
+    }
   },
   {
     "id": "10371",
@@ -20112,15 +20263,10 @@
     "email": "ng.10378@example.com",
     "clinicId": "c1",
     "referringDoctor": "Dr. Alicia Tan",
-    "referredOn": "2026-10-22",
-    "status": "trial",
-    "trialDay": 22,
-    "device": {
-      "brand": "ResMed",
-      "model": "AirSense 11 AutoSet",
-      "cloud": "AirView",
-      "serial": "23211037821"
-    },
+    "referredOn": "2026-10-12",
+    "status": "trial_ended",
+    "trialDay": null,
+    "device": null,
     "mask": {
       "type": "Nasal",
       "model": "AirFit N30i",
@@ -20129,7 +20275,7 @@
     "diagnosis": {
       "studyType": "In-lab polysomnography",
       "vendor": "Hospital sleep lab",
-      "date": "2026-11-04",
+      "date": "2026-10-25",
       "ahi": 23.8,
       "odi": 19,
       "lowestSpo2": 78,
@@ -20155,197 +20301,197 @@
     },
     "nights": [
       {
-        "date": "2026-11-13",
+        "date": "2026-11-03",
         "hours": 5.7,
         "ahi": 2.4,
         "leak": 8.7
       },
       {
-        "date": "2026-11-14",
+        "date": "2026-11-04",
         "hours": 4.9,
         "ahi": 4.5,
         "leak": 9.2
       },
       {
-        "date": "2026-11-15",
+        "date": "2026-11-05",
         "hours": 6.9,
         "ahi": 3,
         "leak": 17.3
       },
       {
-        "date": "2026-11-16",
+        "date": "2026-11-06",
         "hours": 6.8,
         "ahi": 2.1,
         "leak": 5.3
       },
       {
-        "date": "2026-11-17",
+        "date": "2026-11-07",
         "hours": 4.8,
         "ahi": 4.5,
         "leak": 14
       },
       {
-        "date": "2026-11-18",
+        "date": "2026-11-08",
         "hours": 4.2,
         "ahi": 4.2,
         "leak": 13.1
       },
       {
-        "date": "2026-11-19",
+        "date": "2026-11-09",
         "hours": 6,
         "ahi": 3.4,
         "leak": 14.6
       },
       {
-        "date": "2026-11-20",
+        "date": "2026-11-10",
         "hours": 4.2,
         "ahi": 1.9,
         "leak": 7.8
       },
       {
-        "date": "2026-11-21",
+        "date": "2026-11-11",
         "hours": 5.2,
         "ahi": 4.4,
         "leak": 10.8
       },
       {
-        "date": "2026-11-22",
+        "date": "2026-11-12",
         "hours": 0.5,
         "ahi": 1.6,
         "leak": 6.4
       },
       {
-        "date": "2026-11-23",
+        "date": "2026-11-13",
         "hours": 4.2,
         "ahi": 1.1,
         "leak": 8.9
       },
       {
-        "date": "2026-11-24",
+        "date": "2026-11-14",
         "hours": 0.5,
         "ahi": 3.4,
         "leak": 15.3
       },
       {
-        "date": "2026-11-25",
+        "date": "2026-11-15",
         "hours": 5.4,
         "ahi": 1.9,
         "leak": 5
       },
       {
-        "date": "2026-11-26",
+        "date": "2026-11-16",
         "hours": 4.3,
         "ahi": 2.9,
         "leak": 6.1
       },
       {
-        "date": "2026-11-27",
+        "date": "2026-11-17",
         "hours": 2,
         "ahi": 2.9,
         "leak": 7.4
       },
       {
-        "date": "2026-11-28",
+        "date": "2026-11-18",
         "hours": 5.4,
         "ahi": 4.7,
         "leak": 9.5
       },
       {
-        "date": "2026-11-29",
+        "date": "2026-11-19",
         "hours": 4.4,
         "ahi": 2.9,
         "leak": 14.8
       },
       {
-        "date": "2026-11-30",
+        "date": "2026-11-20",
         "hours": 6.7,
         "ahi": 2.7,
         "leak": 5.1
       },
       {
-        "date": "2026-12-01",
+        "date": "2026-11-21",
         "hours": 6.9,
         "ahi": 4.5,
         "leak": 15.5
       },
       {
-        "date": "2026-12-02",
+        "date": "2026-11-22",
         "hours": 4.6,
         "ahi": 1.6,
         "leak": 5.9
       },
       {
-        "date": "2026-12-03",
+        "date": "2026-11-23",
         "hours": 4.3,
         "ahi": 1.3,
         "leak": 12.9
       },
       {
-        "date": "2026-12-04",
+        "date": "2026-11-24",
         "hours": 6.8,
         "ahi": 4.9,
         "leak": 4.4
       }
     ],
-    "lastSync": "2026-12-05T22:00:00.000Z",
+    "lastSync": "2026-11-24T06:00:00.000Z",
     "journey": [
       {
         "stage": "Referred to The Air Station",
-        "date": "2026-10-22",
+        "date": "2026-10-12",
         "done": true
       },
       {
         "stage": "In-lab polysomnography (Hospital sleep lab)",
-        "date": "2026-11-04",
+        "date": "2026-10-25",
         "done": true
       },
       {
         "stage": "Mask fitting",
-        "date": "2026-11-13",
+        "date": "2026-11-03",
         "done": true
       },
       {
         "stage": "CPAP trial started",
-        "date": "2026-11-13",
+        "date": "2026-11-03",
         "done": true
       },
       {
         "stage": "Day 3 check-in",
-        "date": "2026-11-16",
+        "date": "2026-11-06",
         "done": true
       },
       {
         "stage": "Day 10 check-in",
-        "date": "2026-11-23",
+        "date": "2026-11-13",
         "done": true
       },
       {
         "stage": "Day 17 check-in",
-        "date": "2026-11-30",
+        "date": "2026-11-20",
         "done": true
       },
       {
         "stage": "Trial review",
-        "date": "2026-12-13",
-        "done": false
+        "date": "2026-12-03",
+        "done": true
       },
       {
-        "stage": "On long-term therapy",
-        "date": null,
-        "done": false
+        "stage": "Returned trial unit",
+        "date": "2026-12-03",
+        "done": true
       }
     ],
     "followUp": null,
     "studyBooking": null,
-    "maskChangeDue": "2027-05-14",
-    "serviceDue": "2027-11-13",
+    "maskChangeDue": null,
+    "serviceDue": null,
     "notes": [
       {
         "id": "10378-n1",
         "author": "Dr. Alicia Tan",
         "org": "Clinic",
         "role": "Doctor",
-        "date": "2026-10-22T02:00:00.000Z",
+        "date": "2026-10-12T02:00:00.000Z",
         "body": "Referred for suspected sleep apnoea. Loud snoring and daytime sleepiness, Epworth score 15. BP 144/88 in clinic."
       },
       {
@@ -20353,15 +20499,15 @@
         "author": "Rachel Koh",
         "org": "The Air Station",
         "role": "Clinical support",
-        "date": "2026-10-23T07:00:00.000Z",
-        "body": "Called the patient. In-lab polysomnography booked for 4 Nov."
+        "date": "2026-10-13T07:00:00.000Z",
+        "body": "Called the patient. In-lab polysomnography booked for 25 Oct."
       },
       {
         "id": "10378-n3",
         "author": "Dr. Kevin Ng",
         "org": "Sleep specialist",
         "role": "Sleep specialist",
-        "date": "2026-11-05T02:00:00.000Z",
+        "date": "2026-10-26T02:00:00.000Z",
         "body": "Scored the in-lab polysomnography. AHI 23.8, ODI 19, lowest oxygen 78%. Moderate obstructive sleep apnoea. Recommend a CPAP trial on auto pressure, 5–15 cmH2O."
       },
       {
@@ -20369,7 +20515,7 @@
         "author": "Rachel Koh",
         "org": "The Air Station",
         "role": "Clinical support",
-        "date": "2026-11-06T04:00:00.000Z",
+        "date": "2026-10-27T04:00:00.000Z",
         "body": "Sleep test done: moderate obstructive sleep apnoea, AHI 23.8. Report attached.",
         "attachment": "In-lab polysomnography report.pdf"
       },
@@ -20378,7 +20524,7 @@
         "author": "Dr. Alicia Tan",
         "org": "Clinic",
         "role": "Doctor",
-        "date": "2026-11-08T09:00:00.000Z",
+        "date": "2026-10-29T09:00:00.000Z",
         "body": "Went through the sleep test with the patient. Agreed to start a 30-day CPAP trial."
       },
       {
@@ -20386,7 +20532,7 @@
         "author": "Rachel Koh",
         "org": "The Air Station",
         "role": "Clinical support",
-        "date": "2026-11-13T03:00:00.000Z",
+        "date": "2026-11-03T03:00:00.000Z",
         "body": "Mask fitted: AirFit N30i, nasal, size S. Showed how to use the ramp and clean the mask. Trial started."
       },
       {
@@ -20394,7 +20540,7 @@
         "author": "Rachel Koh",
         "org": "The Air Station",
         "role": "Clinical support",
-        "date": "2026-11-15T08:00:00.000Z",
+        "date": "2026-11-05T08:00:00.000Z",
         "body": "Day 3 call. Using it most nights, still getting used to the pressure."
       },
       {
@@ -20402,8 +20548,24 @@
         "author": "Rachel Koh",
         "org": "The Air Station",
         "role": "Clinical support",
-        "date": "2026-11-22T03:00:00.000Z",
+        "date": "2026-11-12T03:00:00.000Z",
         "body": "Day 10 call. Reports dry mouth in the mornings. Advised to turn humidity up by one step. Will review again on day 17."
+      },
+      {
+        "id": "10378-n9",
+        "author": "Dr. Alicia Tan",
+        "org": "Clinic",
+        "role": "Doctor",
+        "date": "2026-12-03T09:00:00.000Z",
+        "body": "Trial review. Patient doesn't want to continue with CPAP. Referred to a dentist for an oral appliance (MAD)."
+      },
+      {
+        "id": "10378-n10",
+        "author": "Rachel Koh",
+        "org": "The Air Station",
+        "role": "Clinical support",
+        "date": "2026-12-04T03:00:00.000Z",
+        "body": "Trial unit collected (serial 23211037821)."
       }
     ],
     "reports": [
@@ -20412,10 +20574,23 @@
         "kind": "Sleep study",
         "title": "In-lab polysomnography report",
         "source": "Hospital sleep lab",
-        "date": "2026-11-04",
+        "date": "2026-10-25",
         "format": "PDF"
       }
-    ]
+    ],
+    "afterTrial": {
+      "outcome": "returned",
+      "date": "2026-12-03",
+      "next": "Oral appliance (MAD)"
+    },
+    "returnedUnit": {
+      "brand": "ResMed",
+      "model": "AirSense 11 AutoSet",
+      "cloud": "AirView",
+      "serial": "23211037821",
+      "ownership": "Trial unit",
+      "returnedOn": "2026-12-03"
+    }
   },
   {
     "id": "10385",
@@ -20434,7 +20609,10 @@
       "brand": "ResMed",
       "model": "AirSense 11 AutoSet",
       "cloud": "AirView",
-      "serial": "23211038522"
+      "serial": "23211038522",
+      "ownership": "Own machine",
+      "boughtOn": "2026-11-06",
+      "trialSerial": "2320103852"
     },
     "mask": {
       "type": "Nasal",
@@ -20981,7 +21159,11 @@
         "date": "2026-12-04",
         "format": "PDF"
       }
-    ]
+    ],
+    "afterTrial": {
+      "outcome": "bought",
+      "date": "2026-11-06"
+    }
   },
   {
     "id": "10392",
@@ -21197,7 +21379,10 @@
       "brand": "ResMed",
       "model": "AirSense 10 AutoSet",
       "cloud": "AirView",
-      "serial": "23211040625"
+      "serial": "23211040625",
+      "ownership": "Own machine",
+      "boughtOn": "2026-05-17",
+      "trialSerial": "2320104065"
     },
     "mask": {
       "type": "Nasal pillows",
@@ -22793,7 +22978,11 @@
         "date": "2026-11-04",
         "format": "PDF"
       }
-    ]
+    ],
+    "afterTrial": {
+      "outcome": "bought",
+      "date": "2026-05-17"
+    }
   },
   {
     "id": "10413",
@@ -22812,7 +23001,10 @@
       "brand": "Löwenstein",
       "model": "prisma SMART max",
       "cloud": "prisma CLOUD",
-      "serial": "LW1041326"
+      "serial": "LW1041326",
+      "ownership": "Own machine",
+      "boughtOn": "2026-11-09",
+      "trialSerial": "LT104136"
     },
     "mask": {
       "type": "Nasal",
@@ -23344,7 +23536,11 @@
         "date": "2026-11-04",
         "format": "PDF"
       }
-    ]
+    ],
+    "afterTrial": {
+      "outcome": "bought",
+      "date": "2026-11-09"
+    }
   },
   {
     "id": "10420",
@@ -23363,7 +23559,10 @@
       "brand": "Löwenstein",
       "model": "prisma 20A",
       "cloud": "prisma CLOUD",
-      "serial": "LW1042027"
+      "serial": "LW1042027",
+      "ownership": "Own machine",
+      "boughtOn": "2026-07-08",
+      "trialSerial": "LT104207"
     },
     "mask": {
       "type": "Nasal pillows",
@@ -24647,7 +24846,11 @@
         "date": "2026-11-04",
         "format": "PDF"
       }
-    ]
+    ],
+    "afterTrial": {
+      "outcome": "bought",
+      "date": "2026-07-08"
+    }
   },
   {
     "id": "10427",
@@ -24666,7 +24869,10 @@
       "brand": "Löwenstein",
       "model": "prisma SMART max",
       "cloud": "prisma CLOUD",
-      "serial": "LW1042728"
+      "serial": "LW1042728",
+      "ownership": "Own machine",
+      "boughtOn": "2026-06-26",
+      "trialSerial": "LT104278"
     },
     "mask": {
       "type": "Nasal",
@@ -26022,7 +26228,11 @@
         "date": "2026-11-04",
         "format": "PDF"
       }
-    ]
+    ],
+    "afterTrial": {
+      "outcome": "bought",
+      "date": "2026-06-26"
+    }
   },
   {
     "id": "10434",
@@ -26034,15 +26244,10 @@
     "email": "ho.10434@example.com",
     "clinicId": "c1",
     "referringDoctor": "Dr. Farah Hassan",
-    "referredOn": "2026-10-23",
-    "status": "trial",
-    "trialDay": 24,
-    "device": {
-      "brand": "ResMed",
-      "model": "AirSense 11 AutoSet",
-      "cloud": "AirView",
-      "serial": "23211043429"
-    },
+    "referredOn": "2026-10-09",
+    "status": "trial_ended",
+    "trialDay": null,
+    "device": null,
     "mask": {
       "type": "Nasal",
       "model": "AirFit N30i",
@@ -26051,7 +26256,7 @@
     "diagnosis": {
       "studyType": "Home sleep test",
       "vendor": "Itamar WatchPAT",
-      "date": "2026-11-02",
+      "date": "2026-10-19",
       "ahi": 23.8,
       "odi": 17.3,
       "lowestSpo2": 80,
@@ -26077,209 +26282,209 @@
     },
     "nights": [
       {
-        "date": "2026-11-11",
+        "date": "2026-10-28",
         "hours": 5,
         "ahi": 1.7,
         "leak": 9.1
       },
       {
-        "date": "2026-11-12",
+        "date": "2026-10-29",
         "hours": 6.4,
         "ahi": 2.6,
         "leak": 15.5
       },
       {
-        "date": "2026-11-13",
+        "date": "2026-10-30",
         "hours": 6.9,
         "ahi": 1.8,
         "leak": 11.9
       },
       {
-        "date": "2026-11-14",
+        "date": "2026-10-31",
         "hours": 1.9,
         "ahi": 1.4,
         "leak": 11.4
       },
       {
-        "date": "2026-11-15",
+        "date": "2026-11-01",
         "hours": 5.3,
         "ahi": 3.7,
         "leak": 17.3
       },
       {
-        "date": "2026-11-16",
+        "date": "2026-11-02",
         "hours": 5.3,
         "ahi": 3.8,
         "leak": 9
       },
       {
-        "date": "2026-11-17",
+        "date": "2026-11-03",
         "hours": 6,
         "ahi": 3.5,
         "leak": 12.5
       },
       {
-        "date": "2026-11-18",
+        "date": "2026-11-04",
         "hours": 4.8,
         "ahi": 2.9,
         "leak": 11.1
       },
       {
-        "date": "2026-11-19",
+        "date": "2026-11-05",
         "hours": 5.6,
         "ahi": 3.8,
         "leak": 10.6
       },
       {
-        "date": "2026-11-20",
+        "date": "2026-11-06",
         "hours": 4.9,
         "ahi": 4.7,
         "leak": 8.1
       },
       {
-        "date": "2026-11-21",
+        "date": "2026-11-07",
         "hours": 3.4,
         "ahi": 2.9,
         "leak": 5.3
       },
       {
-        "date": "2026-11-22",
+        "date": "2026-11-08",
         "hours": 6.3,
         "ahi": 1.5,
         "leak": 7.8
       },
       {
-        "date": "2026-11-23",
+        "date": "2026-11-09",
         "hours": 6.9,
         "ahi": 1.2,
         "leak": 14
       },
       {
-        "date": "2026-11-24",
+        "date": "2026-11-10",
         "hours": 1,
         "ahi": 3.2,
         "leak": 14
       },
       {
-        "date": "2026-11-25",
+        "date": "2026-11-11",
         "hours": 5.9,
         "ahi": 2,
         "leak": 13.4
       },
       {
-        "date": "2026-11-26",
+        "date": "2026-11-12",
         "hours": 6.7,
         "ahi": 5,
         "leak": 4.3
       },
       {
-        "date": "2026-11-27",
+        "date": "2026-11-13",
         "hours": 5.9,
         "ahi": 1.1,
         "leak": 17.7
       },
       {
-        "date": "2026-11-28",
+        "date": "2026-11-14",
         "hours": 6.3,
         "ahi": 2.2,
         "leak": 9.3
       },
       {
-        "date": "2026-11-29",
+        "date": "2026-11-15",
         "hours": 0.4,
         "ahi": 2.1,
         "leak": 15.8
       },
       {
-        "date": "2026-11-30",
+        "date": "2026-11-16",
         "hours": 4.5,
         "ahi": 1.7,
         "leak": 15.6
       },
       {
-        "date": "2026-12-01",
+        "date": "2026-11-17",
         "hours": 0.5,
         "ahi": 5,
         "leak": 8
       },
       {
-        "date": "2026-12-02",
+        "date": "2026-11-18",
         "hours": 5.2,
         "ahi": 4.1,
         "leak": 6.8
       },
       {
-        "date": "2026-12-03",
+        "date": "2026-11-19",
         "hours": 5.2,
         "ahi": 4.6,
         "leak": 10.9
       },
       {
-        "date": "2026-12-04",
+        "date": "2026-11-20",
         "hours": 4.6,
         "ahi": 2,
         "leak": 15.1
       }
     ],
-    "lastSync": "2026-12-05T19:00:00.000Z",
+    "lastSync": "2026-11-20T06:00:00.000Z",
     "journey": [
       {
         "stage": "Referred to The Air Station",
-        "date": "2026-10-23",
+        "date": "2026-10-09",
         "done": true
       },
       {
         "stage": "Home sleep test (Itamar WatchPAT)",
-        "date": "2026-11-02",
+        "date": "2026-10-19",
         "done": true
       },
       {
         "stage": "Mask fitting",
-        "date": "2026-11-11",
+        "date": "2026-10-28",
         "done": true
       },
       {
         "stage": "CPAP trial started",
-        "date": "2026-11-11",
+        "date": "2026-10-28",
         "done": true
       },
       {
         "stage": "Day 3 check-in",
-        "date": "2026-11-14",
+        "date": "2026-10-31",
         "done": true
       },
       {
         "stage": "Day 10 check-in",
-        "date": "2026-11-21",
+        "date": "2026-11-07",
         "done": true
       },
       {
         "stage": "Day 17 check-in",
-        "date": "2026-11-28",
+        "date": "2026-11-14",
         "done": true
       },
       {
         "stage": "Trial review",
-        "date": "2026-12-11",
-        "done": false
+        "date": "2026-11-27",
+        "done": true
       },
       {
-        "stage": "On long-term therapy",
-        "date": null,
-        "done": false
+        "stage": "Returned trial unit",
+        "date": "2026-11-27",
+        "done": true
       }
     ],
     "followUp": null,
     "studyBooking": null,
-    "maskChangeDue": "2027-05-12",
-    "serviceDue": "2027-11-11",
+    "maskChangeDue": null,
+    "serviceDue": null,
     "notes": [
       {
         "id": "10434-n1",
         "author": "Dr. Farah Hassan",
         "org": "Clinic",
         "role": "Doctor",
-        "date": "2026-10-23T02:00:00.000Z",
+        "date": "2026-10-09T02:00:00.000Z",
         "body": "Referred for suspected sleep apnoea. Loud snoring and daytime sleepiness, Epworth score 15. BP 144/94 in clinic."
       },
       {
@@ -26287,15 +26492,15 @@
         "author": "Rachel Koh",
         "org": "The Air Station",
         "role": "Clinical support",
-        "date": "2026-10-24T07:00:00.000Z",
-        "body": "Called the patient. Home sleep test booked for 2 Nov."
+        "date": "2026-10-10T07:00:00.000Z",
+        "body": "Called the patient. Home sleep test booked for 19 Oct."
       },
       {
         "id": "10434-n3",
         "author": "Dr. Kevin Ng",
         "org": "Sleep specialist",
         "role": "Sleep specialist",
-        "date": "2026-11-03T02:00:00.000Z",
+        "date": "2026-10-20T02:00:00.000Z",
         "body": "Scored the home sleep test. AHI 23.8, ODI 17.3, lowest oxygen 80%. Moderate obstructive sleep apnoea. Recommend a CPAP trial on auto pressure, 5–15 cmH2O."
       },
       {
@@ -26303,7 +26508,7 @@
         "author": "Rachel Koh",
         "org": "The Air Station",
         "role": "Clinical support",
-        "date": "2026-11-04T04:00:00.000Z",
+        "date": "2026-10-21T04:00:00.000Z",
         "body": "Sleep test done: moderate obstructive sleep apnoea, AHI 23.8. Report attached.",
         "attachment": "Home sleep test report.pdf"
       },
@@ -26312,7 +26517,7 @@
         "author": "Dr. Farah Hassan",
         "org": "Clinic",
         "role": "Doctor",
-        "date": "2026-11-06T09:00:00.000Z",
+        "date": "2026-10-23T09:00:00.000Z",
         "body": "Went through the sleep test with the patient. Agreed to start a 30-day CPAP trial."
       },
       {
@@ -26320,7 +26525,7 @@
         "author": "Rachel Koh",
         "org": "The Air Station",
         "role": "Clinical support",
-        "date": "2026-11-11T03:00:00.000Z",
+        "date": "2026-10-28T03:00:00.000Z",
         "body": "Mask fitted: AirFit N30i, nasal, size S. Showed how to use the ramp and clean the mask. Trial started."
       },
       {
@@ -26328,7 +26533,7 @@
         "author": "Rachel Koh",
         "org": "The Air Station",
         "role": "Clinical support",
-        "date": "2026-11-13T08:00:00.000Z",
+        "date": "2026-10-30T08:00:00.000Z",
         "body": "Day 3 call. Using it most nights, still getting used to the pressure."
       },
       {
@@ -26336,8 +26541,24 @@
         "author": "Rachel Koh",
         "org": "The Air Station",
         "role": "Clinical support",
-        "date": "2026-11-20T03:00:00.000Z",
+        "date": "2026-11-06T03:00:00.000Z",
         "body": "Day 10 call. Reports dry mouth in the mornings. Advised to turn humidity up by one step. Will review again on day 17."
+      },
+      {
+        "id": "10434-n9",
+        "author": "Dr. Farah Hassan",
+        "org": "Clinic",
+        "role": "Doctor",
+        "date": "2026-11-27T09:00:00.000Z",
+        "body": "Trial review. Patient doesn't want to continue with CPAP for now. Will review again at the next clinic visit."
+      },
+      {
+        "id": "10434-n10",
+        "author": "Rachel Koh",
+        "org": "The Air Station",
+        "role": "Clinical support",
+        "date": "2026-11-28T03:00:00.000Z",
+        "body": "Trial unit collected (serial 23211043429)."
       }
     ],
     "reports": [
@@ -26346,10 +26567,23 @@
         "kind": "Sleep study",
         "title": "Home sleep test report",
         "source": "Itamar WatchPAT",
-        "date": "2026-11-02",
+        "date": "2026-10-19",
         "format": "PDF"
       }
-    ]
+    ],
+    "afterTrial": {
+      "outcome": "returned",
+      "date": "2026-11-27",
+      "next": "No further treatment for now"
+    },
+    "returnedUnit": {
+      "brand": "ResMed",
+      "model": "AirSense 11 AutoSet",
+      "cloud": "AirView",
+      "serial": "23211043429",
+      "ownership": "Trial unit",
+      "returnedOn": "2026-11-27"
+    }
   },
   {
     "id": "10441",
@@ -26368,7 +26602,8 @@
       "brand": "ResMed",
       "model": "AirSense 10 AutoSet",
       "cloud": "AirView",
-      "serial": "23211044130"
+      "serial": "23211044130",
+      "ownership": "Trial unit"
     },
     "mask": {
       "type": "Nasal pillows",
@@ -26617,7 +26852,10 @@
       "brand": "ResMed",
       "model": "AirSense 11 AutoSet",
       "cloud": "AirView",
-      "serial": "23211044831"
+      "serial": "23211044831",
+      "ownership": "Own machine",
+      "boughtOn": "2026-07-06",
+      "trialSerial": "2320104481"
     },
     "mask": {
       "type": "Full face",
@@ -27902,7 +28140,11 @@
         "date": "2026-12-04",
         "format": "PDF"
       }
-    ]
+    ],
+    "afterTrial": {
+      "outcome": "bought",
+      "date": "2026-07-06"
+    }
   },
   {
     "id": "10455",
@@ -27921,7 +28163,10 @@
       "brand": "Löwenstein",
       "model": "prisma SMART max",
       "cloud": "prisma CLOUD",
-      "serial": "LW1045532"
+      "serial": "LW1045532",
+      "ownership": "Own machine",
+      "boughtOn": "2026-09-24",
+      "trialSerial": "LT104552"
     },
     "mask": {
       "type": "Full face",
@@ -28737,7 +28982,11 @@
         "date": "2026-11-04",
         "format": "PDF"
       }
-    ]
+    ],
+    "afterTrial": {
+      "outcome": "bought",
+      "date": "2026-09-24"
+    }
   },
   {
     "id": "10462",
@@ -28756,7 +29005,10 @@
       "brand": "ResMed",
       "model": "AirSense 11 AutoSet",
       "cloud": "AirView",
-      "serial": "23211046233"
+      "serial": "23211046233",
+      "ownership": "Own machine",
+      "boughtOn": "2026-03-25",
+      "trialSerial": "2320104623"
     },
     "mask": {
       "type": "Nasal pillows",
@@ -30670,7 +30922,11 @@
         "date": "2026-11-04",
         "format": "PDF"
       }
-    ]
+    ],
+    "afterTrial": {
+      "outcome": "bought",
+      "date": "2026-03-25"
+    }
   },
   {
     "id": "10469",
@@ -30689,7 +30945,8 @@
       "brand": "Löwenstein",
       "model": "prisma 20A",
       "cloud": "prisma CLOUD",
-      "serial": "LW1046934"
+      "serial": "LW1046934",
+      "ownership": "Trial unit"
     },
     "mask": {
       "type": "Full face",
@@ -30981,7 +31238,10 @@
       "brand": "ResMed",
       "model": "AirSense 10 AutoSet",
       "cloud": "AirView",
-      "serial": "23211047635"
+      "serial": "23211047635",
+      "ownership": "Own machine",
+      "boughtOn": "2026-03-27",
+      "trialSerial": "2320104765"
     },
     "mask": {
       "type": "Nasal pillows",
@@ -32883,7 +33143,11 @@
         "date": "2026-11-04",
         "format": "PDF"
       }
-    ]
+    ],
+    "afterTrial": {
+      "outcome": "bought",
+      "date": "2026-03-27"
+    }
   },
   {
     "id": "10483",
@@ -32902,7 +33166,10 @@
       "brand": "Löwenstein",
       "model": "prisma SMART max",
       "cloud": "prisma CLOUD",
-      "serial": "LW1048336"
+      "serial": "LW1048336",
+      "ownership": "Own machine",
+      "boughtOn": "2026-03-23",
+      "trialSerial": "LT104836"
     },
     "mask": {
       "type": "Nasal",
@@ -34828,7 +35095,11 @@
         "date": "2026-11-04",
         "format": "PDF"
       }
-    ]
+    ],
+    "afterTrial": {
+      "outcome": "bought",
+      "date": "2026-03-23"
+    }
   },
   {
     "id": "10490",
@@ -34840,15 +35111,10 @@
     "email": "gurdeep.10490@example.com",
     "clinicId": "c1",
     "referringDoctor": "Dr. Marcus Lee",
-    "referredOn": "2026-10-22",
-    "status": "trial",
-    "trialDay": 25,
-    "device": {
-      "brand": "Löwenstein",
-      "model": "prisma 20A",
-      "cloud": "prisma CLOUD",
-      "serial": "LW1049037"
-    },
+    "referredOn": "2026-10-03",
+    "status": "trial_ended",
+    "trialDay": null,
+    "device": null,
     "mask": {
       "type": "Nasal pillows",
       "model": "AirFit P10",
@@ -34857,7 +35123,7 @@
     "diagnosis": {
       "studyType": "In-lab polysomnography",
       "vendor": "Hospital sleep lab",
-      "date": "2026-11-01",
+      "date": "2026-10-13",
       "ahi": 42.1,
       "odi": 33.4,
       "lowestSpo2": 71,
@@ -34883,215 +35149,215 @@
     },
     "nights": [
       {
-        "date": "2026-11-10",
+        "date": "2026-10-22",
         "hours": 6.9,
         "ahi": 1.4,
         "leak": 14.3
       },
       {
-        "date": "2026-11-11",
+        "date": "2026-10-23",
         "hours": 4.1,
         "ahi": 3.4,
         "leak": 9
       },
       {
-        "date": "2026-11-12",
+        "date": "2026-10-24",
         "hours": 4.8,
         "ahi": 4.9,
         "leak": 4.6
       },
       {
-        "date": "2026-11-13",
+        "date": "2026-10-25",
         "hours": 4.7,
         "ahi": 2.8,
         "leak": 7.7
       },
       {
-        "date": "2026-11-14",
+        "date": "2026-10-26",
         "hours": 2.4,
         "ahi": 1.3,
         "leak": 16.4
       },
       {
-        "date": "2026-11-15",
+        "date": "2026-10-27",
         "hours": 3.3,
         "ahi": 1.5,
         "leak": 5.7
       },
       {
-        "date": "2026-11-16",
+        "date": "2026-10-28",
         "hours": 4.1,
         "ahi": 3.5,
         "leak": 12.3
       },
       {
-        "date": "2026-11-17",
+        "date": "2026-10-29",
         "hours": 4.8,
         "ahi": 1.4,
         "leak": 15.8
       },
       {
-        "date": "2026-11-18",
+        "date": "2026-10-30",
         "hours": 5.5,
         "ahi": 2.2,
         "leak": 14
       },
       {
-        "date": "2026-11-19",
+        "date": "2026-10-31",
         "hours": 2.8,
         "ahi": 2,
         "leak": 12.5
       },
       {
-        "date": "2026-11-20",
+        "date": "2026-11-01",
         "hours": 5.5,
         "ahi": 4.2,
         "leak": 5.1
       },
       {
-        "date": "2026-11-21",
+        "date": "2026-11-02",
         "hours": 5.4,
         "ahi": 2.5,
         "leak": 14.4
       },
       {
-        "date": "2026-11-22",
+        "date": "2026-11-03",
         "hours": 6,
         "ahi": 4.1,
         "leak": 10.5
       },
       {
-        "date": "2026-11-23",
+        "date": "2026-11-04",
         "hours": 5.5,
         "ahi": 1,
         "leak": 8.4
       },
       {
-        "date": "2026-11-24",
+        "date": "2026-11-05",
         "hours": 4.4,
         "ahi": 1.4,
         "leak": 7.4
       },
       {
-        "date": "2026-11-25",
+        "date": "2026-11-06",
         "hours": 4.9,
         "ahi": 1.7,
         "leak": 13.3
       },
       {
-        "date": "2026-11-26",
+        "date": "2026-11-07",
         "hours": 6,
         "ahi": 3.4,
         "leak": 14.7
       },
       {
-        "date": "2026-11-27",
+        "date": "2026-11-08",
         "hours": 6.8,
         "ahi": 3.5,
         "leak": 6.6
       },
       {
-        "date": "2026-11-28",
+        "date": "2026-11-09",
         "hours": 5,
         "ahi": 3.2,
         "leak": 9.7
       },
       {
-        "date": "2026-11-29",
+        "date": "2026-11-10",
         "hours": 5.2,
         "ahi": 2.6,
         "leak": 15.6
       },
       {
-        "date": "2026-11-30",
+        "date": "2026-11-11",
         "hours": 3.4,
         "ahi": 2.8,
         "leak": 8.5
       },
       {
-        "date": "2026-12-01",
+        "date": "2026-11-12",
         "hours": 4.3,
         "ahi": 1.9,
         "leak": 17.5
       },
       {
-        "date": "2026-12-02",
+        "date": "2026-11-13",
         "hours": 5.5,
         "ahi": 2.5,
         "leak": 12.1
       },
       {
-        "date": "2026-12-03",
+        "date": "2026-11-14",
         "hours": 5.9,
         "ahi": 2.6,
         "leak": 5.2
       },
       {
-        "date": "2026-12-04",
+        "date": "2026-11-15",
         "hours": 1.9,
         "ahi": 4,
         "leak": 6.2
       }
     ],
-    "lastSync": "2026-12-05T22:00:00.000Z",
+    "lastSync": "2026-11-15T06:00:00.000Z",
     "journey": [
       {
         "stage": "Referred to The Air Station",
-        "date": "2026-10-22",
+        "date": "2026-10-03",
         "done": true
       },
       {
         "stage": "In-lab polysomnography (Hospital sleep lab)",
-        "date": "2026-11-01",
+        "date": "2026-10-13",
         "done": true
       },
       {
         "stage": "Mask fitting",
-        "date": "2026-11-10",
+        "date": "2026-10-22",
         "done": true
       },
       {
         "stage": "CPAP trial started",
-        "date": "2026-11-10",
+        "date": "2026-10-22",
         "done": true
       },
       {
         "stage": "Day 3 check-in",
-        "date": "2026-11-13",
+        "date": "2026-10-25",
         "done": true
       },
       {
         "stage": "Day 10 check-in",
-        "date": "2026-11-20",
+        "date": "2026-11-01",
         "done": true
       },
       {
         "stage": "Day 17 check-in",
-        "date": "2026-11-27",
+        "date": "2026-11-08",
         "done": true
       },
       {
         "stage": "Trial review",
-        "date": "2026-12-10",
-        "done": false
+        "date": "2026-11-21",
+        "done": true
       },
       {
-        "stage": "On long-term therapy",
-        "date": null,
-        "done": false
+        "stage": "Returned trial unit",
+        "date": "2026-11-21",
+        "done": true
       }
     ],
     "followUp": null,
     "studyBooking": null,
-    "maskChangeDue": "2027-05-11",
-    "serviceDue": "2027-11-10",
+    "maskChangeDue": null,
+    "serviceDue": null,
     "notes": [
       {
         "id": "10490-n1",
         "author": "Dr. Marcus Lee",
         "org": "Clinic",
         "role": "Doctor",
-        "date": "2026-10-22T02:00:00.000Z",
+        "date": "2026-10-03T02:00:00.000Z",
         "body": "Referred for suspected sleep apnoea. Loud snoring and daytime sleepiness, Epworth score 15. BP 144/91 in clinic."
       },
       {
@@ -35099,15 +35365,15 @@
         "author": "Rachel Koh",
         "org": "The Air Station",
         "role": "Clinical support",
-        "date": "2026-10-23T07:00:00.000Z",
-        "body": "Called the patient. In-lab polysomnography booked for 1 Nov."
+        "date": "2026-10-04T07:00:00.000Z",
+        "body": "Called the patient. In-lab polysomnography booked for 13 Oct."
       },
       {
         "id": "10490-n3",
         "author": "Dr. Kevin Ng",
         "org": "Sleep specialist",
         "role": "Sleep specialist",
-        "date": "2026-11-02T02:00:00.000Z",
+        "date": "2026-10-14T02:00:00.000Z",
         "body": "Scored the in-lab polysomnography. AHI 42.1, ODI 33.4, lowest oxygen 71%. Severe obstructive sleep apnoea. Recommend a CPAP trial on auto pressure, 5–15 cmH2O."
       },
       {
@@ -35115,7 +35381,7 @@
         "author": "Rachel Koh",
         "org": "The Air Station",
         "role": "Clinical support",
-        "date": "2026-11-03T04:00:00.000Z",
+        "date": "2026-10-15T04:00:00.000Z",
         "body": "Sleep test done: severe obstructive sleep apnoea, AHI 42.1. Report attached.",
         "attachment": "In-lab polysomnography report.pdf"
       },
@@ -35124,7 +35390,7 @@
         "author": "Dr. Marcus Lee",
         "org": "Clinic",
         "role": "Doctor",
-        "date": "2026-11-05T09:00:00.000Z",
+        "date": "2026-10-17T09:00:00.000Z",
         "body": "Went through the sleep test with the patient. Agreed to start a 30-day CPAP trial."
       },
       {
@@ -35132,7 +35398,7 @@
         "author": "Rachel Koh",
         "org": "The Air Station",
         "role": "Clinical support",
-        "date": "2026-11-10T03:00:00.000Z",
+        "date": "2026-10-22T03:00:00.000Z",
         "body": "Mask fitted: AirFit P10, nasal pillows, size L. Showed how to use the ramp and clean the mask. Trial started."
       },
       {
@@ -35140,7 +35406,7 @@
         "author": "Rachel Koh",
         "org": "The Air Station",
         "role": "Clinical support",
-        "date": "2026-11-12T08:00:00.000Z",
+        "date": "2026-10-24T08:00:00.000Z",
         "body": "Day 3 call. Using it most nights, still getting used to the pressure."
       },
       {
@@ -35148,8 +35414,24 @@
         "author": "Rachel Koh",
         "org": "The Air Station",
         "role": "Clinical support",
-        "date": "2026-11-19T03:00:00.000Z",
+        "date": "2026-10-31T03:00:00.000Z",
         "body": "Day 10 call. Reports dry mouth in the mornings. Advised to turn humidity up by one step. Will review again on day 17."
+      },
+      {
+        "id": "10490-n9",
+        "author": "Dr. Marcus Lee",
+        "org": "Clinic",
+        "role": "Doctor",
+        "date": "2026-11-21T09:00:00.000Z",
+        "body": "Trial review. Patient doesn't want to continue with CPAP. Referred to a dentist for an oral appliance (MAD)."
+      },
+      {
+        "id": "10490-n10",
+        "author": "Rachel Koh",
+        "org": "The Air Station",
+        "role": "Clinical support",
+        "date": "2026-11-22T03:00:00.000Z",
+        "body": "Trial unit collected (serial LW1049037)."
       }
     ],
     "reports": [
@@ -35158,10 +35440,23 @@
         "kind": "Sleep study",
         "title": "In-lab polysomnography report",
         "source": "Hospital sleep lab",
-        "date": "2026-11-01",
+        "date": "2026-10-13",
         "format": "PDF"
       }
-    ]
+    ],
+    "afterTrial": {
+      "outcome": "returned",
+      "date": "2026-11-21",
+      "next": "Oral appliance (MAD)"
+    },
+    "returnedUnit": {
+      "brand": "Löwenstein",
+      "model": "prisma 20A",
+      "cloud": "prisma CLOUD",
+      "serial": "LW1049037",
+      "ownership": "Trial unit",
+      "returnedOn": "2026-11-21"
+    }
   },
   {
     "id": "10497",
@@ -35180,7 +35475,10 @@
       "brand": "Löwenstein",
       "model": "prisma 20A",
       "cloud": "prisma CLOUD",
-      "serial": "LW1049738"
+      "serial": "LW1049738",
+      "ownership": "Own machine",
+      "boughtOn": "2026-09-02",
+      "trialSerial": "LT104978"
     },
     "mask": {
       "type": "Nasal pillows",
@@ -36128,7 +36426,11 @@
         "date": "2026-11-04",
         "format": "PDF"
       }
-    ]
+    ],
+    "afterTrial": {
+      "outcome": "bought",
+      "date": "2026-09-02"
+    }
   },
   {
     "id": "10504",
@@ -36147,7 +36449,10 @@
       "brand": "Löwenstein",
       "model": "prisma SMART max",
       "cloud": "prisma CLOUD",
-      "serial": "LW1050439"
+      "serial": "LW1050439",
+      "ownership": "Own machine",
+      "boughtOn": "2026-07-30",
+      "trialSerial": "LT105049"
     },
     "mask": {
       "type": "Nasal",
@@ -37299,7 +37604,11 @@
         "date": "2026-11-04",
         "format": "PDF"
       }
-    ]
+    ],
+    "afterTrial": {
+      "outcome": "bought",
+      "date": "2026-07-30"
+    }
   },
   {
     "id": "10511",
@@ -37318,7 +37627,10 @@
       "brand": "ResMed",
       "model": "AirSense 10 AutoSet",
       "cloud": "AirView",
-      "serial": "23211051140"
+      "serial": "23211051140",
+      "ownership": "Own machine",
+      "boughtOn": "2026-03-10",
+      "trialSerial": "2320105110"
     },
     "mask": {
       "type": "Full face",
@@ -39322,7 +39634,11 @@
         "date": "2026-11-04",
         "format": "PDF"
       }
-    ]
+    ],
+    "afterTrial": {
+      "outcome": "bought",
+      "date": "2026-03-10"
+    }
   },
   {
     "id": "10518",
@@ -39341,7 +39657,10 @@
       "brand": "ResMed",
       "model": "AirSense 11 AutoSet",
       "cloud": "AirView",
-      "serial": "23211051841"
+      "serial": "23211051841",
+      "ownership": "Own machine",
+      "boughtOn": "2026-04-17",
+      "trialSerial": "2320105181"
     },
     "mask": {
       "type": "Nasal pillows",
@@ -41117,7 +41436,11 @@
         "date": "2026-11-04",
         "format": "PDF"
       }
-    ]
+    ],
+    "afterTrial": {
+      "outcome": "bought",
+      "date": "2026-04-17"
+    }
   },
   {
     "id": "10525",
@@ -41136,7 +41459,10 @@
       "brand": "Löwenstein",
       "model": "prisma 20A",
       "cloud": "prisma CLOUD",
-      "serial": "LW1052542"
+      "serial": "LW1052542",
+      "ownership": "Own machine",
+      "boughtOn": "2026-11-02",
+      "trialSerial": "LT105252"
     },
     "mask": {
       "type": "Full face",
@@ -41710,7 +42036,11 @@
         "date": "2026-11-04",
         "format": "PDF"
       }
-    ]
+    ],
+    "afterTrial": {
+      "outcome": "bought",
+      "date": "2026-11-02"
+    }
   },
   {
     "id": "10532",
@@ -41729,7 +42059,10 @@
       "brand": "ResMed",
       "model": "AirSense 11 AutoSet",
       "cloud": "AirView",
-      "serial": "23211053243"
+      "serial": "23211053243",
+      "ownership": "Own machine",
+      "boughtOn": "2026-07-19",
+      "trialSerial": "2320105323"
     },
     "mask": {
       "type": "Full face",
@@ -42936,7 +43269,11 @@
         "date": "2026-12-04",
         "format": "PDF"
       }
-    ]
+    ],
+    "afterTrial": {
+      "outcome": "bought",
+      "date": "2026-07-19"
+    }
   },
   {
     "id": "10539",
@@ -42955,7 +43292,10 @@
       "brand": "Löwenstein",
       "model": "prisma 20A",
       "cloud": "prisma CLOUD",
-      "serial": "LW1053944"
+      "serial": "LW1053944",
+      "ownership": "Own machine",
+      "boughtOn": "2026-06-13",
+      "trialSerial": "LT105394"
     },
     "mask": {
       "type": "Nasal pillows",
@@ -44378,7 +44718,11 @@
         "date": "2026-12-04",
         "format": "PDF"
       }
-    ]
+    ],
+    "afterTrial": {
+      "outcome": "bought",
+      "date": "2026-06-13"
+    }
   },
   {
     "id": "10546",
@@ -44397,7 +44741,10 @@
       "brand": "ResMed",
       "model": "AirSense 10 AutoSet",
       "cloud": "AirView",
-      "serial": "23211054645"
+      "serial": "23211054645",
+      "ownership": "Own machine",
+      "boughtOn": "2026-07-27",
+      "trialSerial": "2320105465"
     },
     "mask": {
       "type": "Full face",
@@ -45567,7 +45914,11 @@
         "date": "2026-11-04",
         "format": "PDF"
       }
-    ]
+    ],
+    "afterTrial": {
+      "outcome": "bought",
+      "date": "2026-07-27"
+    }
   },
   {
     "id": "10553",
@@ -45586,7 +45937,10 @@
       "brand": "ResMed",
       "model": "AirSense 11 AutoSet",
       "cloud": "AirView",
-      "serial": "23211055346"
+      "serial": "23211055346",
+      "ownership": "Own machine",
+      "boughtOn": "2026-07-06",
+      "trialSerial": "2320105536"
     },
     "mask": {
       "type": "Full face",
@@ -46882,7 +47236,11 @@
         "date": "2026-11-04",
         "format": "PDF"
       }
-    ]
+    ],
+    "afterTrial": {
+      "outcome": "bought",
+      "date": "2026-07-06"
+    }
   },
   {
     "id": "10560",
@@ -46901,7 +47259,10 @@
       "brand": "Löwenstein",
       "model": "prisma SMART max",
       "cloud": "prisma CLOUD",
-      "serial": "LW1056047"
+      "serial": "LW1056047",
+      "ownership": "Own machine",
+      "boughtOn": "2026-06-16",
+      "trialSerial": "LT105607"
     },
     "mask": {
       "type": "Full face",
@@ -48317,7 +48678,11 @@
         "date": "2026-11-04",
         "format": "PDF"
       }
-    ]
+    ],
+    "afterTrial": {
+      "outcome": "bought",
+      "date": "2026-06-16"
+    }
   },
   {
     "id": "10567",
@@ -48336,7 +48701,8 @@
       "brand": "ResMed",
       "model": "AirSense 11 AutoSet",
       "cloud": "AirView",
-      "serial": "23211056748"
+      "serial": "23211056748",
+      "ownership": "Trial unit"
     },
     "mask": {
       "type": "Nasal pillows",
@@ -48529,7 +48895,8 @@
       "brand": "ResMed",
       "model": "AirSense 10 AutoSet",
       "cloud": "AirView",
-      "serial": "23211057449"
+      "serial": "23211057449",
+      "ownership": "Trial unit"
     },
     "mask": {
       "type": "Full face",
@@ -48808,7 +49175,10 @@
       "brand": "ResMed",
       "model": "AirSense 10 AutoSet",
       "cloud": "AirView",
-      "serial": "23211058150"
+      "serial": "23211058150",
+      "ownership": "Own machine",
+      "boughtOn": "2026-07-23",
+      "trialSerial": "2320105810"
     },
     "mask": {
       "type": "Nasal",
@@ -49991,7 +50361,11 @@
         "date": "2026-12-04",
         "format": "PDF"
       }
-    ]
+    ],
+    "afterTrial": {
+      "outcome": "bought",
+      "date": "2026-07-23"
+    }
   },
   {
     "id": "10588",
@@ -50010,7 +50384,10 @@
       "brand": "Löwenstein",
       "model": "prisma 20A",
       "cloud": "prisma CLOUD",
-      "serial": "LW1058851"
+      "serial": "LW1058851",
+      "ownership": "Own machine",
+      "boughtOn": "2026-03-12",
+      "trialSerial": "LT105881"
     },
     "mask": {
       "type": "Nasal",
@@ -52002,7 +52379,11 @@
         "date": "2026-11-04",
         "format": "PDF"
       }
-    ]
+    ],
+    "afterTrial": {
+      "outcome": "bought",
+      "date": "2026-03-12"
+    }
   },
   {
     "id": "10595",
@@ -52021,7 +52402,10 @@
       "brand": "Löwenstein",
       "model": "prisma SMART max",
       "cloud": "prisma CLOUD",
-      "serial": "LW1059552"
+      "serial": "LW1059552",
+      "ownership": "Own machine",
+      "boughtOn": "2026-05-22",
+      "trialSerial": "LT105952"
     },
     "mask": {
       "type": "Nasal pillows",
@@ -53587,7 +53971,11 @@
         "date": "2026-11-04",
         "format": "PDF"
       }
-    ]
+    ],
+    "afterTrial": {
+      "outcome": "bought",
+      "date": "2026-05-22"
+    }
   },
   {
     "id": "10602",
@@ -53606,7 +53994,10 @@
       "brand": "Löwenstein",
       "model": "prisma 20A",
       "cloud": "prisma CLOUD",
-      "serial": "LW1060253"
+      "serial": "LW1060253",
+      "ownership": "Own machine",
+      "boughtOn": "2026-02-17",
+      "trialSerial": "LT106023"
     },
     "mask": {
       "type": "Nasal pillows",
@@ -55736,7 +56127,11 @@
         "date": "2026-11-04",
         "format": "PDF"
       }
-    ]
+    ],
+    "afterTrial": {
+      "outcome": "bought",
+      "date": "2026-02-17"
+    }
   },
   {
     "id": "10609",
@@ -55843,11 +56238,20 @@
     "clinicId": "c1",
     "referringDoctor": "Dr. Marcus Lee",
     "referredOn": "2026-11-23",
-    "status": "awaiting_study",
+    "status": "awaiting_trial",
     "trialDay": null,
     "device": null,
     "mask": null,
-    "diagnosis": null,
+    "diagnosis": {
+      "studyType": "In-lab polysomnography",
+      "vendor": "Hospital sleep lab",
+      "date": "2026-11-26",
+      "ahi": 18.6,
+      "odi": 15.3,
+      "lowestSpo2": 83,
+      "totalSleepHrs": 6,
+      "severity": "Moderate"
+    },
     "therapy": null,
     "nights": [],
     "lastSync": null,
@@ -55859,17 +56263,17 @@
       },
       {
         "stage": "In-lab polysomnography (Hospital sleep lab)",
-        "date": null,
-        "done": false
+        "date": "2026-11-26",
+        "done": true
       },
       {
         "stage": "Mask fitting",
-        "date": null,
+        "date": "2026-12-08",
         "done": false
       },
       {
         "stage": "CPAP trial started",
-        "date": null,
+        "date": "2026-12-08",
         "done": false
       },
       {
@@ -55899,12 +56303,7 @@
       }
     ],
     "followUp": null,
-    "studyBooking": {
-      "booked": true,
-      "date": "2026-12-08",
-      "type": "In-lab polysomnography",
-      "vendor": "Hospital sleep lab"
-    },
+    "studyBooking": null,
     "maskChangeDue": null,
     "serviceDue": null,
     "notes": [
@@ -55922,10 +56321,56 @@
         "org": "The Air Station",
         "role": "Clinical support",
         "date": "2026-11-24T07:00:00.000Z",
-        "body": "Called the patient. In-lab polysomnography booked for 8 Dec."
+        "body": "Called the patient. In-lab polysomnography booked for 26 Nov."
+      },
+      {
+        "id": "10616-n3",
+        "author": "Dr. Kevin Ng",
+        "org": "Sleep specialist",
+        "role": "Sleep specialist",
+        "date": "2026-11-27T02:00:00.000Z",
+        "body": "Scored the in-lab polysomnography. AHI 18.6, ODI 15.3, lowest oxygen 83%. Moderate obstructive sleep apnoea. Recommend a CPAP trial on auto pressure, 5–15 cmH2O."
+      },
+      {
+        "id": "10616-n4",
+        "author": "Rachel Koh",
+        "org": "The Air Station",
+        "role": "Clinical support",
+        "date": "2026-11-28T04:00:00.000Z",
+        "body": "Sleep test done: moderate obstructive sleep apnoea, AHI 18.6. Report attached.",
+        "attachment": "In-lab polysomnography report.pdf"
+      },
+      {
+        "id": "10616-n5",
+        "author": "Dr. Marcus Lee",
+        "org": "Clinic",
+        "role": "Doctor",
+        "date": "2026-11-30T09:00:00.000Z",
+        "body": "Went through the sleep test with the patient. Agreed to start a 30-day CPAP trial."
+      },
+      {
+        "id": "10616-n6",
+        "author": "Rachel Koh",
+        "org": "The Air Station",
+        "role": "Clinical support",
+        "date": "2026-12-01T03:00:00.000Z",
+        "body": "Mask fitting and CPAP trial start booked for 8 Dec."
       }
     ],
-    "reports": []
+    "reports": [
+      {
+        "id": "10616-r1",
+        "kind": "Sleep study",
+        "title": "In-lab polysomnography report",
+        "source": "Hospital sleep lab",
+        "date": "2026-11-26",
+        "format": "PDF"
+      }
+    ],
+    "trialBooking": {
+      "booked": true,
+      "date": "2026-12-08"
+    }
   },
   {
     "id": "10623",
@@ -55944,7 +56389,10 @@
       "brand": "ResMed",
       "model": "AirSense 10 AutoSet",
       "cloud": "AirView",
-      "serial": "23211062356"
+      "serial": "23211062356",
+      "ownership": "Own machine",
+      "boughtOn": "2026-10-25",
+      "trialSerial": "2320106236"
     },
     "mask": {
       "type": "Full face",
@@ -56566,7 +57014,11 @@
         "date": "2026-11-04",
         "format": "PDF"
       }
-    ]
+    ],
+    "afterTrial": {
+      "outcome": "bought",
+      "date": "2026-10-25"
+    }
   },
   {
     "id": "10630",
@@ -56585,7 +57037,8 @@
       "brand": "ResMed",
       "model": "AirSense 11 AutoSet",
       "cloud": "AirView",
-      "serial": "23211063057"
+      "serial": "23211063057",
+      "ownership": "Trial unit"
     },
     "mask": {
       "type": "Nasal pillows",
@@ -56885,7 +57338,10 @@
       "brand": "Löwenstein",
       "model": "prisma 20A",
       "cloud": "prisma CLOUD",
-      "serial": "LW1064459"
+      "serial": "LW1064459",
+      "ownership": "Own machine",
+      "boughtOn": "2026-09-28",
+      "trialSerial": "LT106449"
     },
     "mask": {
       "type": "Nasal pillows",
@@ -57666,7 +58122,11 @@
         "date": "2026-12-04",
         "format": "PDF"
       }
-    ]
+    ],
+    "afterTrial": {
+      "outcome": "bought",
+      "date": "2026-09-28"
+    }
   },
   {
     "id": "10651",
@@ -57685,7 +58145,10 @@
       "brand": "Löwenstein",
       "model": "prisma 20A",
       "cloud": "prisma CLOUD",
-      "serial": "LW1065160"
+      "serial": "LW1065160",
+      "ownership": "Own machine",
+      "boughtOn": "2026-03-03",
+      "trialSerial": "LT106510"
     },
     "mask": {
       "type": "Nasal",
@@ -59731,7 +60194,11 @@
         "date": "2026-11-04",
         "format": "PDF"
       }
-    ]
+    ],
+    "afterTrial": {
+      "outcome": "bought",
+      "date": "2026-03-03"
+    }
   },
   {
     "id": "10658",
@@ -59750,7 +60217,8 @@
       "brand": "Löwenstein",
       "model": "prisma SMART max",
       "cloud": "prisma CLOUD",
-      "serial": "LW1065861"
+      "serial": "LW1065861",
+      "ownership": "Trial unit"
     },
     "mask": {
       "type": "Full face",
@@ -59987,7 +60455,10 @@
       "brand": "ResMed",
       "model": "AirSense 10 AutoSet",
       "cloud": "AirView",
-      "serial": "23211066562"
+      "serial": "23211066562",
+      "ownership": "Own machine",
+      "boughtOn": "2026-05-12",
+      "trialSerial": "2320106652"
     },
     "mask": {
       "type": "Full face",
@@ -61602,7 +62073,11 @@
         "date": "2026-12-04",
         "format": "PDF"
       }
-    ]
+    ],
+    "afterTrial": {
+      "outcome": "bought",
+      "date": "2026-05-12"
+    }
   },
   {
     "id": "10672",
@@ -61621,7 +62096,10 @@
       "brand": "Löwenstein",
       "model": "prisma SMART max",
       "cloud": "prisma CLOUD",
-      "serial": "LW1067263"
+      "serial": "LW1067263",
+      "ownership": "Own machine",
+      "boughtOn": "2026-07-16",
+      "trialSerial": "LT106723"
     },
     "mask": {
       "type": "Full face",
@@ -62857,7 +63335,11 @@
         "date": "2026-11-04",
         "format": "PDF"
       }
-    ]
+    ],
+    "afterTrial": {
+      "outcome": "bought",
+      "date": "2026-07-16"
+    }
   },
   {
     "id": "10679",
@@ -62876,7 +63358,10 @@
       "brand": "Löwenstein",
       "model": "prisma 20A",
       "cloud": "prisma CLOUD",
-      "serial": "LW1067964"
+      "serial": "LW1067964",
+      "ownership": "Own machine",
+      "boughtOn": "2026-03-23",
+      "trialSerial": "LT106794"
     },
     "mask": {
       "type": "Nasal pillows",
@@ -64802,7 +65287,11 @@
         "date": "2026-11-04",
         "format": "PDF"
       }
-    ]
+    ],
+    "afterTrial": {
+      "outcome": "bought",
+      "date": "2026-03-23"
+    }
   },
   {
     "id": "10686",
@@ -64821,7 +65310,10 @@
       "brand": "Löwenstein",
       "model": "prisma SMART max",
       "cloud": "prisma CLOUD",
-      "serial": "LW1068665"
+      "serial": "LW1068665",
+      "ownership": "Own machine",
+      "boughtOn": "2026-07-25",
+      "trialSerial": "LT106865"
     },
     "mask": {
       "type": "Full face",
@@ -66003,7 +66495,11 @@
         "date": "2026-11-04",
         "format": "PDF"
       }
-    ]
+    ],
+    "afterTrial": {
+      "outcome": "bought",
+      "date": "2026-07-25"
+    }
   },
   {
     "id": "10693",
@@ -66016,11 +66512,20 @@
     "clinicId": "c2",
     "referringDoctor": "Dr. Alicia Tan",
     "referredOn": "2026-11-25",
-    "status": "awaiting_study",
+    "status": "awaiting_trial",
     "trialDay": null,
     "device": null,
     "mask": null,
-    "diagnosis": null,
+    "diagnosis": {
+      "studyType": "In-lab polysomnography",
+      "vendor": "Hospital sleep lab",
+      "date": "2026-11-28",
+      "ahi": 34.1,
+      "odi": 28,
+      "lowestSpo2": 78,
+      "totalSleepHrs": 6.6,
+      "severity": "Severe"
+    },
     "therapy": null,
     "nights": [],
     "lastSync": null,
@@ -66032,8 +66537,8 @@
       },
       {
         "stage": "In-lab polysomnography (Hospital sleep lab)",
-        "date": null,
-        "done": false
+        "date": "2026-11-28",
+        "done": true
       },
       {
         "stage": "Mask fitting",
@@ -66072,11 +66577,7 @@
       }
     ],
     "followUp": null,
-    "studyBooking": {
-      "booked": false,
-      "note": "Calling patient to book",
-      "type": "In-lab polysomnography"
-    },
+    "studyBooking": null,
     "maskChangeDue": null,
     "serviceDue": null,
     "notes": [
@@ -66094,18 +66595,56 @@
         "org": "The Air Station",
         "role": "Clinical support",
         "date": "2026-11-26T07:00:00.000Z",
-        "body": "Called twice, no answer. Will try again on Monday."
+        "body": "Called the patient. In-lab polysomnography booked for 28 Nov."
       },
       {
         "id": "10693-n3",
+        "author": "Dr. Kevin Ng",
+        "org": "Sleep specialist",
+        "role": "Sleep specialist",
+        "date": "2026-11-29T02:00:00.000Z",
+        "body": "Scored the in-lab polysomnography. AHI 34.1, ODI 28, lowest oxygen 78%. Severe obstructive sleep apnoea. Recommend a CPAP trial on auto pressure, 5–15 cmH2O."
+      },
+      {
+        "id": "10693-n4",
+        "author": "Daniel Sim",
+        "org": "The Air Station",
+        "role": "Clinical support",
+        "date": "2026-11-30T04:00:00.000Z",
+        "body": "Sleep test done: severe obstructive sleep apnoea, AHI 34.1. Report attached.",
+        "attachment": "In-lab polysomnography report.pdf"
+      },
+      {
+        "id": "10693-n5",
+        "author": "Dr. Alicia Tan",
+        "org": "Clinic",
+        "role": "Doctor",
+        "date": "2026-12-02T09:00:00.000Z",
+        "body": "Went through the sleep test with the patient. Agreed to start a 30-day CPAP trial."
+      },
+      {
+        "id": "10693-n6",
         "author": "Daniel Sim",
         "org": "The Air Station",
         "role": "Clinical support",
         "date": "2026-12-03T03:00:00.000Z",
-        "body": "Third call unanswered. Sent an SMS with a link to book the sleep test."
+        "body": "Called to book the mask fitting, no answer. Will try again tomorrow."
       }
     ],
-    "reports": []
+    "reports": [
+      {
+        "id": "10693-r1",
+        "kind": "Sleep study",
+        "title": "In-lab polysomnography report",
+        "source": "Hospital sleep lab",
+        "date": "2026-11-28",
+        "format": "PDF"
+      }
+    ],
+    "trialBooking": {
+      "booked": false,
+      "note": "Calling patient to book the mask fitting"
+    }
   },
   {
     "id": "10700",
@@ -66124,7 +66663,10 @@
       "brand": "ResMed",
       "model": "AirSense 11 AutoSet",
       "cloud": "AirView",
-      "serial": "23211070067"
+      "serial": "23211070067",
+      "ownership": "Own machine",
+      "boughtOn": "2026-05-10",
+      "trialSerial": "2320107007"
     },
     "mask": {
       "type": "Full face",
@@ -67751,7 +68293,11 @@
         "date": "2026-12-04",
         "format": "PDF"
       }
-    ]
+    ],
+    "afterTrial": {
+      "outcome": "bought",
+      "date": "2026-05-10"
+    }
   },
   {
     "id": "10707",
@@ -67770,7 +68316,10 @@
       "brand": "Löwenstein",
       "model": "prisma SMART max",
       "cloud": "prisma CLOUD",
-      "serial": "LW1070768"
+      "serial": "LW1070768",
+      "ownership": "Own machine",
+      "boughtOn": "2026-06-15",
+      "trialSerial": "LT107078"
     },
     "mask": {
       "type": "Full face",
@@ -69181,7 +69730,11 @@
         "date": "2026-12-04",
         "format": "PDF"
       }
-    ]
+    ],
+    "afterTrial": {
+      "outcome": "bought",
+      "date": "2026-06-15"
+    }
   },
   {
     "id": "10714",
@@ -69200,7 +69753,10 @@
       "brand": "ResMed",
       "model": "AirSense 10 AutoSet",
       "cloud": "AirView",
-      "serial": "23211071469"
+      "serial": "23211071469",
+      "ownership": "Own machine",
+      "boughtOn": "2026-05-26",
+      "trialSerial": "2320107149"
     },
     "mask": {
       "type": "Full face",
@@ -70731,7 +71287,11 @@
         "date": "2026-12-04",
         "format": "PDF"
       }
-    ]
+    ],
+    "afterTrial": {
+      "outcome": "bought",
+      "date": "2026-05-26"
+    }
   },
   {
     "id": "10721",
@@ -70750,7 +71310,8 @@
       "brand": "ResMed",
       "model": "AirSense 11 AutoSet",
       "cloud": "AirView",
-      "serial": "23211072170"
+      "serial": "23211072170",
+      "ownership": "Trial unit"
     },
     "mask": {
       "type": "Nasal pillows",
@@ -70993,7 +71554,10 @@
       "brand": "Löwenstein",
       "model": "prisma 20A",
       "cloud": "prisma CLOUD",
-      "serial": "LW1072871"
+      "serial": "LW1072871",
+      "ownership": "Own machine",
+      "boughtOn": "2026-04-11",
+      "trialSerial": "LT107281"
     },
     "mask": {
       "type": "Full face",
@@ -72805,7 +73369,11 @@
         "date": "2026-11-04",
         "format": "PDF"
       }
-    ]
+    ],
+    "afterTrial": {
+      "outcome": "bought",
+      "date": "2026-04-11"
+    }
   },
   {
     "id": "10735",
@@ -72824,7 +73392,10 @@
       "brand": "Löwenstein",
       "model": "prisma 20A",
       "cloud": "prisma CLOUD",
-      "serial": "LW1073572"
+      "serial": "LW1073572",
+      "ownership": "Own machine",
+      "boughtOn": "2026-04-04",
+      "trialSerial": "LT107352"
     },
     "mask": {
       "type": "Nasal pillows",
@@ -74678,7 +75249,11 @@
         "date": "2026-11-04",
         "format": "PDF"
       }
-    ]
+    ],
+    "afterTrial": {
+      "outcome": "bought",
+      "date": "2026-04-04"
+    }
   },
   {
     "id": "10742",
@@ -74792,7 +75367,10 @@
       "brand": "Löwenstein",
       "model": "prisma 20A",
       "cloud": "prisma CLOUD",
-      "serial": "LW1074974"
+      "serial": "LW1074974",
+      "ownership": "Own machine",
+      "boughtOn": "2026-07-19",
+      "trialSerial": "LT107494"
     },
     "mask": {
       "type": "Nasal",
@@ -76010,7 +76588,11 @@
         "date": "2026-11-04",
         "format": "PDF"
       }
-    ]
+    ],
+    "afterTrial": {
+      "outcome": "bought",
+      "date": "2026-07-19"
+    }
   },
   {
     "id": "10756",
@@ -76029,7 +76611,10 @@
       "brand": "Löwenstein",
       "model": "prisma 20A",
       "cloud": "prisma CLOUD",
-      "serial": "LW1075675"
+      "serial": "LW1075675",
+      "ownership": "Own machine",
+      "boughtOn": "2026-02-21",
+      "trialSerial": "LT107565"
     },
     "mask": {
       "type": "Full face",
@@ -78135,7 +78720,11 @@
         "date": "2026-11-04",
         "format": "PDF"
       }
-    ]
+    ],
+    "afterTrial": {
+      "outcome": "bought",
+      "date": "2026-02-21"
+    }
   },
   {
     "id": "10763",
@@ -78154,7 +78743,10 @@
       "brand": "ResMed",
       "model": "AirSense 11 AutoSet",
       "cloud": "AirView",
-      "serial": "23211076376"
+      "serial": "23211076376",
+      "ownership": "Own machine",
+      "boughtOn": "2026-03-05",
+      "trialSerial": "2320107636"
     },
     "mask": {
       "type": "Nasal",
@@ -80188,7 +80780,11 @@
         "date": "2026-11-04",
         "format": "PDF"
       }
-    ]
+    ],
+    "afterTrial": {
+      "outcome": "bought",
+      "date": "2026-03-05"
+    }
   },
   {
     "id": "10770",
@@ -80207,7 +80803,10 @@
       "brand": "ResMed",
       "model": "AirSense 11 AutoSet",
       "cloud": "AirView",
-      "serial": "23211077077"
+      "serial": "23211077077",
+      "ownership": "Own machine",
+      "boughtOn": "2026-07-01",
+      "trialSerial": "2320107707"
     },
     "mask": {
       "type": "Full face",
@@ -81522,7 +82121,11 @@
         "date": "2026-12-04",
         "format": "PDF"
       }
-    ]
+    ],
+    "afterTrial": {
+      "outcome": "bought",
+      "date": "2026-07-01"
+    }
   },
   {
     "id": "10777",
@@ -81535,11 +82138,20 @@
     "clinicId": "c1",
     "referringDoctor": "Dr. Alicia Tan",
     "referredOn": "2026-11-22",
-    "status": "awaiting_study",
+    "status": "awaiting_trial",
     "trialDay": null,
     "device": null,
     "mask": null,
-    "diagnosis": null,
+    "diagnosis": {
+      "studyType": "In-lab polysomnography",
+      "vendor": "Hospital sleep lab",
+      "date": "2026-11-25",
+      "ahi": 41.7,
+      "odi": 34.2,
+      "lowestSpo2": 75,
+      "totalSleepHrs": 5.4,
+      "severity": "Severe"
+    },
     "therapy": null,
     "nights": [],
     "lastSync": null,
@@ -81551,8 +82163,8 @@
       },
       {
         "stage": "In-lab polysomnography (Hospital sleep lab)",
-        "date": null,
-        "done": false
+        "date": "2026-11-25",
+        "done": true
       },
       {
         "stage": "Mask fitting",
@@ -81591,11 +82203,7 @@
       }
     ],
     "followUp": null,
-    "studyBooking": {
-      "booked": false,
-      "note": "Calling patient to book",
-      "type": "In-lab polysomnography"
-    },
+    "studyBooking": null,
     "maskChangeDue": null,
     "serviceDue": null,
     "notes": [
@@ -81613,18 +82221,56 @@
         "org": "The Air Station",
         "role": "Clinical support",
         "date": "2026-11-23T07:00:00.000Z",
-        "body": "Called twice, no answer. Will try again on Monday."
+        "body": "Called the patient. In-lab polysomnography booked for 25 Nov."
       },
       {
         "id": "10777-n3",
+        "author": "Dr. Kevin Ng",
+        "org": "Sleep specialist",
+        "role": "Sleep specialist",
+        "date": "2026-11-26T02:00:00.000Z",
+        "body": "Scored the in-lab polysomnography. AHI 41.7, ODI 34.2, lowest oxygen 75%. Severe obstructive sleep apnoea. Recommend a CPAP trial on auto pressure, 5–15 cmH2O."
+      },
+      {
+        "id": "10777-n4",
+        "author": "Daniel Sim",
+        "org": "The Air Station",
+        "role": "Clinical support",
+        "date": "2026-11-27T04:00:00.000Z",
+        "body": "Sleep test done: severe obstructive sleep apnoea, AHI 41.7. Report attached.",
+        "attachment": "In-lab polysomnography report.pdf"
+      },
+      {
+        "id": "10777-n5",
+        "author": "Dr. Alicia Tan",
+        "org": "Clinic",
+        "role": "Doctor",
+        "date": "2026-11-29T09:00:00.000Z",
+        "body": "Went through the sleep test with the patient. Agreed to start a 30-day CPAP trial."
+      },
+      {
+        "id": "10777-n6",
         "author": "Daniel Sim",
         "org": "The Air Station",
         "role": "Clinical support",
         "date": "2026-11-30T03:00:00.000Z",
-        "body": "Third call unanswered. Sent an SMS with a link to book the sleep test."
+        "body": "Called to book the mask fitting, no answer. Will try again tomorrow."
       }
     ],
-    "reports": []
+    "reports": [
+      {
+        "id": "10777-r1",
+        "kind": "Sleep study",
+        "title": "In-lab polysomnography report",
+        "source": "Hospital sleep lab",
+        "date": "2026-11-25",
+        "format": "PDF"
+      }
+    ],
+    "trialBooking": {
+      "booked": false,
+      "note": "Calling patient to book the mask fitting"
+    }
   },
   {
     "id": "10784",
@@ -81643,7 +82289,10 @@
       "brand": "Löwenstein",
       "model": "prisma SMART max",
       "cloud": "prisma CLOUD",
-      "serial": "LW1078479"
+      "serial": "LW1078479",
+      "ownership": "Own machine",
+      "boughtOn": "2026-02-16",
+      "trialSerial": "LT107849"
     },
     "mask": {
       "type": "Nasal pillows",
@@ -83768,7 +84417,11 @@
         "date": "2026-12-04",
         "format": "PDF"
       }
-    ]
+    ],
+    "afterTrial": {
+      "outcome": "bought",
+      "date": "2026-02-16"
+    }
   },
   {
     "id": "10791",
@@ -83787,7 +84440,10 @@
       "brand": "ResMed",
       "model": "AirSense 10 AutoSet",
       "cloud": "AirView",
-      "serial": "23211079180"
+      "serial": "23211079180",
+      "ownership": "Own machine",
+      "boughtOn": "2026-06-06",
+      "trialSerial": "2320107910"
     },
     "mask": {
       "type": "Nasal pillows",
@@ -85263,7 +85919,11 @@
         "date": "2026-11-04",
         "format": "PDF"
       }
-    ]
+    ],
+    "afterTrial": {
+      "outcome": "bought",
+      "date": "2026-06-06"
+    }
   },
   {
     "id": "10798",
@@ -85282,7 +85942,10 @@
       "brand": "Löwenstein",
       "model": "prisma SMART max",
       "cloud": "prisma CLOUD",
-      "serial": "LW1079881"
+      "serial": "LW1079881",
+      "ownership": "Own machine",
+      "boughtOn": "2026-08-17",
+      "trialSerial": "LT107981"
     },
     "mask": {
       "type": "Full face",
@@ -86326,7 +86989,11 @@
         "date": "2026-11-04",
         "format": "PDF"
       }
-    ]
+    ],
+    "afterTrial": {
+      "outcome": "bought",
+      "date": "2026-08-17"
+    }
   },
   {
     "id": "10805",
@@ -86345,7 +87012,10 @@
       "brand": "Löwenstein",
       "model": "prisma SMART max",
       "cloud": "prisma CLOUD",
-      "serial": "LW1080582"
+      "serial": "LW1080582",
+      "ownership": "Own machine",
+      "boughtOn": "2026-11-11",
+      "trialSerial": "LT108052"
     },
     "mask": {
       "type": "Full face",
@@ -86862,7 +87532,11 @@
         "date": "2026-12-04",
         "format": "PDF"
       }
-    ]
+    ],
+    "afterTrial": {
+      "outcome": "bought",
+      "date": "2026-11-11"
+    }
   },
   {
     "id": "10812",
@@ -86881,7 +87555,10 @@
       "brand": "Löwenstein",
       "model": "prisma 20A",
       "cloud": "prisma CLOUD",
-      "serial": "LW1081283"
+      "serial": "LW1081283",
+      "ownership": "Own machine",
+      "boughtOn": "2026-07-10",
+      "trialSerial": "LT108123"
     },
     "mask": {
       "type": "Nasal pillows",
@@ -88153,7 +88830,11 @@
         "date": "2026-11-04",
         "format": "PDF"
       }
-    ]
+    ],
+    "afterTrial": {
+      "outcome": "bought",
+      "date": "2026-07-10"
+    }
   },
   {
     "id": "10819",
@@ -88172,7 +88853,10 @@
       "brand": "Löwenstein",
       "model": "prisma 20A",
       "cloud": "prisma CLOUD",
-      "serial": "LW1081984"
+      "serial": "LW1081984",
+      "ownership": "Own machine",
+      "boughtOn": "2026-03-10",
+      "trialSerial": "LT108194"
     },
     "mask": {
       "type": "Full face",
@@ -90165,7 +90849,11 @@
         "date": "2026-12-04",
         "format": "PDF"
       }
-    ]
+    ],
+    "afterTrial": {
+      "outcome": "bought",
+      "date": "2026-03-10"
+    }
   },
   {
     "id": "10826",
@@ -90184,7 +90872,8 @@
       "brand": "ResMed",
       "model": "AirSense 10 AutoSet",
       "cloud": "AirView",
-      "serial": "23211082685"
+      "serial": "23211082685",
+      "ownership": "Trial unit"
     },
     "mask": {
       "type": "Nasal pillows",
@@ -90420,7 +91109,10 @@
       "brand": "ResMed",
       "model": "AirSense 11 AutoSet",
       "cloud": "AirView",
-      "serial": "23211083386"
+      "serial": "23211083386",
+      "ownership": "Own machine",
+      "boughtOn": "2026-06-23",
+      "trialSerial": "2320108336"
     },
     "mask": {
       "type": "Nasal pillows",
@@ -91794,7 +92486,11 @@
         "date": "2026-11-04",
         "format": "PDF"
       }
-    ]
+    ],
+    "afterTrial": {
+      "outcome": "bought",
+      "date": "2026-06-23"
+    }
   },
   {
     "id": "10840",
@@ -91813,7 +92509,10 @@
       "brand": "Löwenstein",
       "model": "prisma 20A",
       "cloud": "prisma CLOUD",
-      "serial": "LW1084087"
+      "serial": "LW1084087",
+      "ownership": "Own machine",
+      "boughtOn": "2026-08-28",
+      "trialSerial": "LT108407"
     },
     "mask": {
       "type": "Full face",
@@ -92791,7 +93490,11 @@
         "date": "2026-11-04",
         "format": "PDF"
       }
-    ]
+    ],
+    "afterTrial": {
+      "outcome": "bought",
+      "date": "2026-08-28"
+    }
   },
   {
     "id": "10847",
@@ -92810,7 +93513,10 @@
       "brand": "ResMed",
       "model": "AirSense 10 AutoSet",
       "cloud": "AirView",
-      "serial": "23211084788"
+      "serial": "23211084788",
+      "ownership": "Own machine",
+      "boughtOn": "2026-06-27",
+      "trialSerial": "2320108478"
     },
     "mask": {
       "type": "Nasal",
@@ -94149,7 +94855,11 @@
         "date": "2026-12-04",
         "format": "PDF"
       }
-    ]
+    ],
+    "afterTrial": {
+      "outcome": "bought",
+      "date": "2026-06-27"
+    }
   },
   {
     "id": "10854",
@@ -94162,11 +94872,20 @@
     "clinicId": "c2",
     "referringDoctor": "Dr. Farah Hassan",
     "referredOn": "2026-11-24",
-    "status": "awaiting_study",
+    "status": "awaiting_trial",
     "trialDay": null,
     "device": null,
     "mask": null,
-    "diagnosis": null,
+    "diagnosis": {
+      "studyType": "Home sleep test",
+      "vendor": "Somfit",
+      "date": "2026-11-27",
+      "ahi": 27.3,
+      "odi": 22.4,
+      "lowestSpo2": 80,
+      "totalSleepHrs": 6,
+      "severity": "Moderate"
+    },
     "therapy": null,
     "nights": [],
     "lastSync": null,
@@ -94178,17 +94897,17 @@
       },
       {
         "stage": "Home sleep test (Somfit)",
-        "date": null,
-        "done": false
+        "date": "2026-11-27",
+        "done": true
       },
       {
         "stage": "Mask fitting",
-        "date": null,
+        "date": "2026-12-11",
         "done": false
       },
       {
         "stage": "CPAP trial started",
-        "date": null,
+        "date": "2026-12-11",
         "done": false
       },
       {
@@ -94218,12 +94937,7 @@
       }
     ],
     "followUp": null,
-    "studyBooking": {
-      "booked": true,
-      "date": "2026-12-12",
-      "type": "Home sleep test",
-      "vendor": "Somfit"
-    },
+    "studyBooking": null,
     "maskChangeDue": null,
     "serviceDue": null,
     "notes": [
@@ -94241,10 +94955,56 @@
         "org": "The Air Station",
         "role": "Clinical support",
         "date": "2026-11-25T07:00:00.000Z",
-        "body": "Called the patient. Home sleep test booked for 12 Dec."
+        "body": "Called the patient. Home sleep test booked for 27 Nov."
+      },
+      {
+        "id": "10854-n3",
+        "author": "Dr. Kevin Ng",
+        "org": "Sleep specialist",
+        "role": "Sleep specialist",
+        "date": "2026-11-28T02:00:00.000Z",
+        "body": "Scored the home sleep test. AHI 27.3, ODI 22.4, lowest oxygen 80%. Moderate obstructive sleep apnoea. Recommend a CPAP trial on auto pressure, 5–15 cmH2O."
+      },
+      {
+        "id": "10854-n4",
+        "author": "Rachel Koh",
+        "org": "The Air Station",
+        "role": "Clinical support",
+        "date": "2026-11-29T04:00:00.000Z",
+        "body": "Sleep test done: moderate obstructive sleep apnoea, AHI 27.3. Report attached.",
+        "attachment": "Home sleep test report.pdf"
+      },
+      {
+        "id": "10854-n5",
+        "author": "Dr. Farah Hassan",
+        "org": "Clinic",
+        "role": "Doctor",
+        "date": "2026-12-01T09:00:00.000Z",
+        "body": "Went through the sleep test with the patient. Agreed to start a 30-day CPAP trial."
+      },
+      {
+        "id": "10854-n6",
+        "author": "Rachel Koh",
+        "org": "The Air Station",
+        "role": "Clinical support",
+        "date": "2026-12-02T03:00:00.000Z",
+        "body": "Mask fitting and CPAP trial start booked for 11 Dec."
       }
     ],
-    "reports": []
+    "reports": [
+      {
+        "id": "10854-r1",
+        "kind": "Sleep study",
+        "title": "Home sleep test report",
+        "source": "Somfit",
+        "date": "2026-11-27",
+        "format": "PDF"
+      }
+    ],
+    "trialBooking": {
+      "booked": true,
+      "date": "2026-12-11"
+    }
   },
   {
     "id": "10861",
@@ -94263,7 +95023,10 @@
       "brand": "Löwenstein",
       "model": "prisma SMART max",
       "cloud": "prisma CLOUD",
-      "serial": "LW1086190"
+      "serial": "LW1086190",
+      "ownership": "Own machine",
+      "boughtOn": "2026-05-03",
+      "trialSerial": "LT108610"
     },
     "mask": {
       "type": "Full face",
@@ -95943,7 +96706,11 @@
         "date": "2026-11-04",
         "format": "PDF"
       }
-    ]
+    ],
+    "afterTrial": {
+      "outcome": "bought",
+      "date": "2026-05-03"
+    }
   },
   {
     "id": "10868",
@@ -95962,7 +96729,10 @@
       "brand": "Löwenstein",
       "model": "prisma 20A",
       "cloud": "prisma CLOUD",
-      "serial": "LW1086891"
+      "serial": "LW1086891",
+      "ownership": "Own machine",
+      "boughtOn": "2026-10-12",
+      "trialSerial": "LT108681"
     },
     "mask": {
       "type": "Full face",
@@ -96659,7 +97429,11 @@
         "date": "2026-12-04",
         "format": "PDF"
       }
-    ]
+    ],
+    "afterTrial": {
+      "outcome": "bought",
+      "date": "2026-10-12"
+    }
   },
   {
     "id": "10875",
@@ -96678,7 +97452,10 @@
       "brand": "Löwenstein",
       "model": "prisma SMART max",
       "cloud": "prisma CLOUD",
-      "serial": "LW1087592"
+      "serial": "LW1087592",
+      "ownership": "Own machine",
+      "boughtOn": "2026-10-15",
+      "trialSerial": "LT108752"
     },
     "mask": {
       "type": "Full face",
@@ -97360,7 +98137,11 @@
         "date": "2026-11-04",
         "format": "PDF"
       }
-    ]
+    ],
+    "afterTrial": {
+      "outcome": "bought",
+      "date": "2026-10-15"
+    }
   },
   {
     "id": "10882",
@@ -97379,7 +98160,10 @@
       "brand": "Löwenstein",
       "model": "prisma 20A",
       "cloud": "prisma CLOUD",
-      "serial": "LW1088293"
+      "serial": "LW1088293",
+      "ownership": "Own machine",
+      "boughtOn": "2026-09-11",
+      "trialSerial": "LT108823"
     },
     "mask": {
       "type": "Full face",
@@ -98262,7 +99046,11 @@
         "date": "2026-12-04",
         "format": "PDF"
       }
-    ]
+    ],
+    "afterTrial": {
+      "outcome": "bought",
+      "date": "2026-09-11"
+    }
   },
   {
     "id": "10889",
@@ -98281,7 +99069,8 @@
       "brand": "ResMed",
       "model": "AirSense 10 AutoSet",
       "cloud": "AirView",
-      "serial": "23211088994"
+      "serial": "23211088994",
+      "ownership": "Trial unit"
     },
     "mask": {
       "type": "Full face",
@@ -98613,7 +99402,10 @@
       "brand": "ResMed",
       "model": "AirSense 10 AutoSet",
       "cloud": "AirView",
-      "serial": "23211090396"
+      "serial": "23211090396",
+      "ownership": "Own machine",
+      "boughtOn": "2026-04-25",
+      "trialSerial": "2320109036"
     },
     "mask": {
       "type": "Full face",
@@ -100341,7 +101133,11 @@
         "date": "2026-11-04",
         "format": "PDF"
       }
-    ]
+    ],
+    "afterTrial": {
+      "outcome": "bought",
+      "date": "2026-04-25"
+    }
   },
   {
     "id": "10910",
@@ -100360,7 +101156,10 @@
       "brand": "ResMed",
       "model": "AirSense 10 AutoSet",
       "cloud": "AirView",
-      "serial": "23211091097"
+      "serial": "23211091097",
+      "ownership": "Own machine",
+      "boughtOn": "2026-09-13",
+      "trialSerial": "2320109107"
     },
     "mask": {
       "type": "Full face",
@@ -101242,7 +102041,11 @@
         "date": "2026-11-04",
         "format": "PDF"
       }
-    ]
+    ],
+    "afterTrial": {
+      "outcome": "bought",
+      "date": "2026-09-13"
+    }
   },
   {
     "id": "10917",
@@ -101261,7 +102064,8 @@
       "brand": "ResMed",
       "model": "AirSense 11 AutoSet",
       "cloud": "AirView",
-      "serial": "23211091798"
+      "serial": "23211091798",
+      "ownership": "Trial unit"
     },
     "mask": {
       "type": "Nasal pillows",
@@ -101522,7 +102326,10 @@
       "brand": "ResMed",
       "model": "AirSense 11 AutoSet",
       "cloud": "AirView",
-      "serial": "23211092499"
+      "serial": "23211092499",
+      "ownership": "Own machine",
+      "boughtOn": "2026-07-18",
+      "trialSerial": "2320109249"
     },
     "mask": {
       "type": "Full face",
@@ -102746,6 +103553,10 @@
         "date": "2026-11-04",
         "format": "PDF"
       }
-    ]
+    ],
+    "afterTrial": {
+      "outcome": "bought",
+      "date": "2026-07-18"
+    }
   }
 ]

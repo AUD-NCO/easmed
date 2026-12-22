@@ -2,8 +2,10 @@
 
 // Patient page, built for a doctor reviewing therapy and writing a note in one sitting.
 //   Header: who the patient is, whether they need attention, Share (behaviour to be decided).
-//   Journey: the five steps across the page.
-//   Left (tabs): Therapy first, then Sleep test, Reports, Profile.
+//   Journey: the steps across the page, through what happened after the trial review: bought the
+//            machine (the CPAP adoption date), or returned the trial unit and what's next (22 Dec review).
+//   Left (tabs): Therapy first, then Sleep test, Reports, Profile. Only the tabs that have something
+//            in them: a patient waiting for a sleep test has no CPAP data to show yet (Pam, 22 Dec review).
 //   Right: notes beside the data: the note box at the top, then the history newest first, with search and
 //          a filter by who wrote them. The panel stays in view while the data scrolls.
 //
@@ -15,7 +17,8 @@
 //   Sleep test - Read in order: is the study valid, breathing events, then oxygen, heart rate and stages
 //                (Dr Shaun), with central and REM AHI, hypoxic burden, hypnogram and heart rate
 //                (Dr Riane, Dr Kugan).
-//   Notes      - Plain text, no tagging (Dr Shaun). Says who can read them (Dr Kugan).
+//   Notes      - Plain text, no tagging (Dr Shaun). Says who can read them (Dr Kugan). Opened from a
+//                "New note" alert, the page scrolls to that note and marks it.
 //   At a glance - One line under the name: diagnosis, time on CPAP, last 30 nights, what's next
 //                (Dr Kugan: the patient in one look before the detail).
 //
@@ -24,7 +27,7 @@
 // and Carbon Charts via components/Chart.js (redrawn only when their data changes).
 // The at-* classes come from app/carbon.scss (Carbon type and spacing tokens).
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Chart from "@/components/Chart";
 import NextLink from "next/link";
 import {
@@ -75,13 +78,19 @@ import { BRAND, LINE_GOAL, LINE_SET } from "@/lib/status";
 import StatusLabel from "@/components/StatusLabel";
 
 
-const TABS = ["therapy", "sleep", "reports", "profile"];
+const TABS = [
+  { id: "therapy", label: "Therapy", has: (p) => !!p.therapy },
+  { id: "sleep", label: "Sleep test", has: (p) => !!p.diagnosis },
+  { id: "reports", label: "Reports", has: (p) => p.reports.length > 0 },
+  { id: "profile", label: "Profile", has: () => true },
+];
 const DAY = 864e5;
 const addDays = (iso, n) => new Date(new Date(iso).getTime() + n * DAY).toISOString().slice(0, 10);
 
-export default function PatientView({ patient: p, initialTab }) {
+export default function PatientView({ patient: p, initialTab, focusNote }) {
   const { user } = useAppSession();
-  const [tab, setTab] = useState(Math.max(0, TABS.indexOf(initialTab)));
+  const tabs = TABS.filter((t) => t.has(p));
+  const [tab, setTab] = useState(Math.max(0, tabs.findIndex((t) => t.id === initialTab)));
   const [notes, setNotes] = useState(p.notes);
   const flag = flagOf(p);
   const reports = [...p.reports].sort((a, b) => b.date.localeCompare(a.date));
@@ -122,28 +131,41 @@ export default function PatientView({ patient: p, initialTab }) {
       <Column sm={4} md={8} lg={10} className="at-section at-data-col">
         <Tabs selectedIndex={tab} onChange={({ selectedIndex }) => setTab(selectedIndex)}>
           <TabList aria-label="Patient data" contained fullWidth>
-            <Tab>Therapy</Tab>
-            <Tab>Sleep test</Tab>
-            <Tab>Reports</Tab>
-            <Tab>Profile</Tab>
+            {tabs.map((t) => <Tab key={t.id}>{t.label}</Tab>)}
           </TabList>
           <TabPanels>
-            <TabPanel><Layer><Therapy p={p} /></Layer></TabPanel>
-            <TabPanel><Layer><SleepTest p={p} /></Layer></TabPanel>
-            <TabPanel><Layer><ReportList reports={reports} /></Layer></TabPanel>
-            <TabPanel><Layer><Profile p={p} /></Layer></TabPanel>
+            {tabs.map((t) => (
+              <TabPanel key={t.id}>
+                <Layer>
+                  {t.id === "therapy" && <Therapy p={p} />}
+                  {t.id === "sleep" && <SleepTest p={p} />}
+                  {t.id === "reports" && <ReportList reports={reports} />}
+                  {t.id === "profile" && <Profile p={p} />}
+                </Layer>
+              </TabPanel>
+            ))}
           </TabPanels>
         </Tabs>
+        {tabs.length < TABS.length && (
+          <p className="at-helper at-section-sm">{laterTabs(p)}</p>
+        )}
       </Column>
 
       {/* Right: notes beside the data, exactly as tall as the data panel; history scrolls inside, note box at the bottom. */}
       <Column sm={4} md={8} lg={6} className="at-section at-notes-col">
         <Tile className="at-notes-panel">
-          <Notes notes={notes} user={user} onAdd={(n) => setNotes((x) => [...x, n])} />
+          <Notes notes={notes} user={user} focusNote={focusNote} onAdd={(n) => setNotes((x) => [...x, n])} />
         </Tile>
       </Column>
     </Grid>
   );
+}
+
+// Says which tabs will appear, and when, so a missing tab doesn't read as missing data.
+function laterTabs(p) {
+  if (p.status === "awaiting_study") return "Sleep test, Therapy and Reports appear here once the sleep test is done.";
+  if (p.status === "awaiting_trial") return "Therapy appears here once the CPAP trial starts.";
+  return "Reports appear here once there are any.";
 }
 
 /* ---------- Notes: note box first, then the history, newest first ---------- */
@@ -157,7 +179,7 @@ const NOTE_GROUPS = [
 ];
 const whoLine = (n) => (n.org === "Clinic" ? n.role : n.org);
 
-function Notes({ notes, user, onAdd }) {
+function Notes({ notes, user, focusNote, onAdd }) {
   const [text, setText] = useState("");
   const [file, setFile] = useState(null);
   const [group, setGroup] = useState(NOTE_GROUPS[0]);
@@ -179,6 +201,12 @@ function Notes({ notes, user, onAdd }) {
     setFile(null);
     setGroup(NOTE_GROUPS[0]);
   }
+
+  // Opened from a "New note" alert: bring that note into view.
+  useEffect(() => {
+    if (!focusNote) return;
+    document.getElementById(`note-${focusNote}`)?.scrollIntoView({ block: "center" });
+  }, [focusNote]);
 
   // Newest first, right under the note box.
   const sorted = [...notes].sort((a, b) => b.date.localeCompare(a.date));
@@ -249,7 +277,7 @@ function Notes({ notes, user, onAdd }) {
           // Posted notes read as a log, not as fields: no fill, author first, a divider between notes.
           <ol className="at-note-list" aria-label="Notes, newest first">
             {shown.map((n) => (
-              <li key={n.id} className="at-note">
+              <li key={n.id} id={`note-${n.id}`} className={n.id === focusNote ? "at-note at-note--focus" : "at-note"}>
                 <p className="at-note-meta">
                   <span className="at-note-author">{n.author}</span>
                   <span className="at-helper">{whoLine(n)} · {formatDate(n.date)}</span>
@@ -324,7 +352,7 @@ function Therapy({ p }) {
     return v.length ? v[Math.min(v.length - 1, Math.floor(v.length * 0.95))] : null;
   };
   const { min, max } = pressureRange(p);
-  const d = p.device;
+  const d = p.device ?? p.returnedUnit; // trial ended: the unit that was returned
   const leakLimit = d.brand === "ResMed" ? 24 : 40;
 
   const bar = (title, group, key, left) => (
@@ -352,7 +380,7 @@ function Therapy({ p }) {
         <StructuredListWrapper isCondensed aria-label="Device settings">
           <StructuredListBody>
             {[
-              ["CPAP machine", `${d.brand} ${d.model}`, "Mode", d.brand === "ResMed" ? "AutoSet (APAP)" : "autoCPAP (APAP)"],
+              ["CPAP machine", `${d.brand} ${d.model}${p.returnedUnit ? `, trial unit returned ${formatShortDate(p.returnedUnit.returnedOn)}` : ""}`, "Mode", d.brand === "ResMed" ? "AutoSet (APAP)" : "autoCPAP (APAP)"],
               ["Mask", `${p.mask.model}, ${p.mask.type.toLowerCase()}, size ${p.mask.size}`, "Pressure range (set)", `${min}–${max} cmH2O`],
             ].map(([a, av, b, bv]) => (
               <StructuredListRow key={a}>
@@ -592,11 +620,22 @@ function Profile({ p }) {
           <KeyValues
             rows={[
               ["CPAP machine", `${p.device.brand} ${p.device.model}`],
+              ownershipRow(p.device),
               ["Serial number", p.device.serial],
+              ...(p.device.trialSerial ? [["Trial unit serial number", p.device.trialSerial, "returned when the machine was bought"]] : []),
               ["Mask", `${p.mask.model}, ${p.mask.type.toLowerCase()}, size ${p.mask.size}`],
               ["Pressure range", p.therapy?.pressureRange ?? "—"],
               ["Next mask change", p.maskChangeDue ? formatDate(p.maskChangeDue) : "—"],
               ["Next machine service", p.serviceDue ? formatDate(p.serviceDue) : "—"],
+            ]}
+          />
+        ) : p.returnedUnit ? (
+          <KeyValues
+            rows={[
+              ["CPAP machine", "None", "trial unit returned"],
+              ["Trial unit", `${p.returnedUnit.brand} ${p.returnedUnit.model}`, `returned ${formatDate(p.returnedUnit.returnedOn)}`],
+              ["Trial unit serial number", p.returnedUnit.serial],
+              ["Mask", `${p.mask.model}, ${p.mask.type.toLowerCase()}, size ${p.mask.size}`],
             ]}
           />
         ) : (
@@ -607,7 +646,23 @@ function Profile({ p }) {
   );
 }
 
+// Trial unit (The Air Station's, on loan) or the patient's own machine (Andrew, 22 Dec review).
+const ownershipRow = (d) =>
+  d.ownership === "Own machine"
+    ? ["Machine is", "The patient's own", d.boughtOn ? `bought ${formatDate(d.boughtOn)}` : null]
+    : ["Machine is", "A trial unit", "on loan from The Air Station"];
+
 /* ---------- At a glance ---------- */
+
+function onCpap(p, days, start) {
+  if (p.status === "awaiting_trial") {
+    const b = p.trialBooking;
+    return ["On CPAP", "Not started", b.booked ? `mask fitting ${formatDate(b.date)}` : "mask fitting not booked yet"];
+  }
+  if (p.status === "trial_ended") return ["On CPAP", "No", `trial unit returned ${formatDate(p.afterTrial.date)}`];
+  if (days == null || !p.journey[3].done) return ["On CPAP", "Not started", null];
+  return ["On CPAP", p.status === "trial" ? `Trial, day ${p.trialDay} of 30` : `${days} days`, start ? `since ${formatDate(start)}` : null];
+}
 
 function Glance({ p }) {
   const t = p.therapy;
@@ -619,8 +674,8 @@ function Glance({ p }) {
       <KeyValues
         rows={[
           ["Diagnosis", p.diagnosis ? `${p.diagnosis.severity} sleep apnoea` : "Waiting for sleep test", p.diagnosis ? `AHI ${p.diagnosis.ahi} before CPAP` : null],
-          ["On CPAP", days == null ? "Not started" : p.status === "trial" ? `Trial, day ${p.trialDay} of 30` : `${days} days`, start ? `since ${formatDate(start)}` : null],
-          ["Last 30 nights", t ? `4h+ on ${t.compliancePct}%` : "—", t ? `average ${hrs(t.avgUsageHrs)}, goal 70% of nights` : null],
+          onCpap(p, days, start),
+          [p.status === "trial_ended" ? "During the trial" : "Last 30 nights", t ? `4h+ on ${t.compliancePct}%` : "—", t ? `average ${hrs(t.avgUsageHrs)}, goal 70% of nights` : null],
           ["AHI on CPAP", t ? num(t.avgAhi) : "—", t ? `${ahiSeverity(t.avgAhi)} · goal under 5` : null],
           ["Next", next ? next.label : "—", next ? `${isOverdue(next.date) ? "Overdue since" : "Due"} ${formatDate(next.date)}` : null],
         ]}
@@ -629,7 +684,7 @@ function Glance({ p }) {
   );
 }
 
-/* ---------- Journey: the five steps ---------- */
+/* ---------- Journey: referral to long-term CPAP, or to the trial unit going back ---------- */
 
 // Journey dates: day and month only, with the year when it isn't this year.
 const stepDate = (iso) => (new Date(iso).getFullYear() === TODAY.getFullYear() ? formatShortDate(iso) : formatDate(iso));
@@ -644,13 +699,25 @@ function Journey({ p }) {
       note: j[1].done ? stepDate(j[1].date) : b?.booked ? `Booked for ${stepDate(b.date)}` : "Not booked yet",
       done: j[1].done,
     },
-    { label: "CPAP trial", note: j[3].date ? stepDate(j[3].date) : "", done: j[3].done },
+    {
+      label: "CPAP trial",
+      note: j[3].done ? stepDate(j[3].date)
+        : p.status === "awaiting_trial" ? (p.trialBooking.booked ? `Mask fitting ${stepDate(p.trialBooking.date)}` : "Not booked yet")
+        : "",
+      done: j[3].done,
+    },
     {
       label: "Trial review",
       note: j[7].date ? `${j[7].done ? "" : "Due "}${stepDate(j[7].date)}` : "",
       done: j[7].done,
     },
-    { label: p.status === "dropped_off" ? "Stopped using CPAP" : "Long-term CPAP", note: "", done: j[8].done },
+    // After the review: bought the machine (CPAP adoption), or returned the trial unit.
+    ...(p.afterTrial?.outcome === "returned"
+      ? [{ label: "Returned trial unit", note: `${stepDate(p.afterTrial.date)} · Next: ${p.afterTrial.next}`, done: true }]
+      : [
+          ...(p.afterTrial?.outcome === "bought" ? [{ label: "Bought CPAP", note: stepDate(p.afterTrial.date), done: true }] : []),
+          { label: p.status === "dropped_off" ? "Stopped using CPAP" : "Long-term CPAP", note: "", done: j[8].done },
+        ]),
   ];
   const current = steps.findIndex((s) => !s.done);
   return (

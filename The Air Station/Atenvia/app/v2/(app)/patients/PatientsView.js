@@ -5,8 +5,13 @@
 // content switcher and pagination share one height (48 px) and one text size, one short value per cell, every row one line.
 // A grey tag always means the same thing: this patient needs attention.
 //
+// More filters (22 Dec review: Pam and the team look patients up by when they were referred or
+// started CPAP): a "Filters" button opens two date ranges under the toolbar, like an advanced search,
+// and each filter in use shows as a tag that clears it. Where the doctor saw the patient is the
+// clinic switch in the top bar.
+//
 // Carbon only: Grid/Column, ContentSwitcher, DataTable (sorting, toolbar, search), Dropdown (inline),
-// Pagination, Link, Button. The at-* classes come from app/carbon.scss (Carbon tokens).
+// DatePicker (range), DismissibleTag, Layer, Pagination, Link, Button. The at-* classes come from app/carbon.scss (Carbon tokens).
 
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -15,6 +20,10 @@ import {
   Column,
   ContentSwitcher,
   DataTable,
+  DatePicker,
+  DatePickerInput,
+  DismissibleTag,
+  Layer,
   Grid,
   Dropdown,
   Link,
@@ -31,7 +40,7 @@ import {
   TableToolbarContent,
   TableToolbarSearch,
 } from "@carbon/react";
-import { Download } from "@carbon/icons-react";
+import { Download, Filter } from "@carbon/icons-react";
 import { useAppSession } from "@/components/AppShell";
 import { TODAY, formatDate, formatShortDate } from "@/lib/format";
 import { dueItems, flagOf, isLongTerm, isOverdue } from "@/lib/patient";
@@ -49,6 +58,7 @@ const DOCTOR_KEY = "atenvia.referredBy";
 const FILTERS = [
   { id: "all", label: "All", test: () => true },
   { id: "awaiting_study", label: "Waiting for sleep test", test: (p) => p.status === "awaiting_study" },
+  { id: "awaiting_trial", label: "Waiting to start CPAP", test: (p) => p.status === "awaiting_trial" },
   { id: "trial", label: "On CPAP trial", test: (p) => p.status === "trial" },
   { id: "long_term", label: "On long-term CPAP", test: isLongTerm },
   { id: "attention", label: "Below usage goal", test: (p) => p.status === "non_compliant" || p.status === "dropped_off" },
@@ -68,13 +78,29 @@ const WIDTHS_WITH_DOCTOR = { name: 20, flag: 20, stage: 12, nights: 12, next: 20
 
 function stageOf(p) {
   if (p.status === "awaiting_study") return { order: 0, label: "Sleep test" };
-  if (p.status === "trial") return { order: 1, label: `Trial, day ${p.trialDay}` };
-  return { order: 2, label: "Long-term" };
+  if (p.status === "awaiting_trial") return { order: 1, label: "Starting CPAP" };
+  if (p.status === "trial") return { order: 2, label: `Trial, day ${p.trialDay}` };
+  if (p.status === "trial_ended") return { order: 4, label: "Trial ended" };
+  return { order: 3, label: "Long-term" };
 }
 
 // The earliest dated item, as one line.
+// Dates are calendar days ("2026-11-30"), read and written in local time so they never shift a day.
+const toLocal = (iso) => (iso ? new Date(`${iso}T00:00:00`) : null);
+const toIso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+const startedOn = (p) => (p.journey[3].done ? p.journey[3].date : null);
+const inRange = (d, [from, to]) => !!d && (!from || d >= from) && (!to || d <= to);
+// The date filters: what each one reads from a patient, and how its tag reads.
+const DATE_FILTERS = [
+  { id: "referred", label: "Referred", of: (p) => p.referredOn },
+  { id: "started", label: "Started CPAP", of: startedOn },
+];
+const NO_DATES = { referred: [null, null], started: [null, null] };
+
 function nextOf(p) {
   if (p.status === "awaiting_study" && !p.studyBooking.booked) return { date: "", text: "Book sleep test" };
+  if (p.status === "awaiting_trial" && !p.trialBooking.booked) return { date: "", text: "Book mask fitting" };
+  if (p.status === "trial_ended") return { date: "", text: p.afterTrial.next };
   const d = dueItems(p)[0];
   if (!d) return null;
   return { date: d.date, text: isOverdue(d.date) ? `${d.label}, overdue` : `${d.label}, ${new Date(d.date).getFullYear() === TODAY.getFullYear() ? formatShortDate(d.date) : formatDate(d.date)}` };
@@ -88,6 +114,10 @@ export default function PatientsView({ patients: all, initialFilter }) {
   const [doctor, setDoctor] = useState(ALL_DOCTORS);
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(25);
+  const [filtersOpen, setFiltersOpen] = useState(false);
+  const [dates, setDates] = useState(NO_DATES);
+  const setDate = (id, range) => { setDates((d) => ({ ...d, [id]: range })); setPage(1); };
+  const activeDates = DATE_FILTERS.filter((f) => dates[f.id][0] || dates[f.id][1]);
 
   const clinicPatients = useMemo(() => all.filter((p) => inClinic(p, clinic)), [all, clinic]);
   // Looked up from every patient, not just this clinic's: when the clinic changes, Carbon's DataTable
@@ -123,10 +153,11 @@ export default function PatientsView({ patients: all, initialFilter }) {
       .filter(f.test)
       .filter((p) => doctor === ALL_DOCTORS || p.referringDoctor === doctor)
       .filter((p) => !matches || matches[p.id])
+      .filter((p) => activeDates.every((f) => inRange(f.of(p), dates[f.id])))
       .sort((a, b) =>
         (matches ? matches[b.id].score - matches[a.id].score : 0) ||
         !!flagOf(b) - !!flagOf(a) || stageOf(a).order - stageOf(b).order || a.name.localeCompare(b.name));
-  }, [clinicPatients, filter, matches, doctor]);
+  }, [clinicPatients, filter, matches, doctor, dates]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // DataTable sorts on these plain values; cells are drawn from the patient record.
   const rows = visible.map((p) => ({
@@ -238,9 +269,53 @@ export default function PatientsView({ patients: all, initialFilter }) {
                       />
                       </div>
                     )}
+                    <Button
+                      kind="ghost"
+                      renderIcon={Filter}
+                      aria-expanded={filtersOpen}
+                      aria-controls="patient-filters"
+                      onClick={() => setFiltersOpen((o) => !o)}
+                    >
+                      {activeDates.length ? `Filters (${activeDates.length})` : "Filters"}
+                    </Button>
                     <Button kind="primary" renderIcon={Download} onClick={exportCsv}>Export list</Button>
                   </TableToolbarContent>
                 </TableToolbar>
+                {filtersOpen && (
+                  <Layer>
+                    <div id="patient-filters" className="at-filters-panel">
+                      {DATE_FILTERS.map((f) => (
+                        <DatePicker
+                          key={f.id}
+                          datePickerType="range"
+                          dateFormat="j M Y"
+                          maxDate={TODAY}
+                          value={dates[f.id].map(toLocal)}
+                          onChange={(d) => { if (d.length === 2) setDate(f.id, d.map(toIso)); }}
+                        >
+                          <DatePickerInput id={`${f.id}-from`} labelText={`${f.label} from`} placeholder="1 Nov 2026" size="md" />
+                          <DatePickerInput id={`${f.id}-to`} labelText="To" placeholder="30 Nov 2026" size="md" />
+                        </DatePicker>
+                      ))}
+                      <Button kind="ghost" size="md" disabled={!activeDates.length} onClick={() => { setDates(NO_DATES); setPage(1); }}>
+                        Clear filters
+                      </Button>
+                    </div>
+                  </Layer>
+                )}
+                {activeDates.length > 0 && (
+                  <div className="at-filters-tags">
+                    {activeDates.map((f) => (
+                      <DismissibleTag
+                        key={f.id}
+                        type="gray"
+                        text={`${f.label} ${formatShortDate(dates[f.id][0])} – ${formatShortDate(dates[f.id][1])}`}
+                        title={`Clear ${f.label.toLowerCase()} dates`}
+                        onClose={() => setDate(f.id, [null, null])}
+                      />
+                    ))}
+                  </div>
+                )}
                 <Table {...getTableProps()} className="at-fixed-cols">
                   <colgroup>
                     {headers.map((h) => (

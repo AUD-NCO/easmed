@@ -10,6 +10,7 @@ import { Button, Dropdown, Link, OverflowMenu, OverflowMenuItem, Search } from "
 import { ArrowRight, Close } from "@carbon/icons-react";
 import { useAppSession } from "@/components/AppShell";
 import { timeAgo } from "@/lib/format";
+import { alertHref } from "@/lib/alerts";
 import StatusLabel from "@/components/StatusLabel";
 
 const FILTERS = ["All alerts", "Critical", "Warning", "Information"];
@@ -51,13 +52,13 @@ export default function AlertsPanel({ onClose }) {
             <div className="at-row">
               <p className="at-heading">{a.unread ? `● ${a.type}` : a.type}</p>
               <OverflowMenu size="sm" flipped align="left" iconDescription="Actions" aria-label={`Actions for ${a.type}, ${a.p.name}`}>
-                <OverflowMenuItem itemText="Open patient" onClick={() => open(`/v2/patients/${a.p.id}`, a.id)} />
+                <OverflowMenuItem itemText="Open patient" onClick={() => open(alertHref(a), a.id)} />
                 <OverflowMenuItem itemText="Mark as read" onClick={() => markRead([a.id])} />
               </OverflowMenu>
             </div>
             <p className="at-body">{a.detail}</p>
             <p className="at-helper">
-              <Link href={`/v2/patients/${a.p.id}`} size="sm" onClick={(e) => { e.preventDefault(); open(`/v2/patients/${a.p.id}`, a.id); }}>
+              <Link href={alertHref(a)} size="sm" onClick={(e) => { e.preventDefault(); open(alertHref(a), a.id); }}>
                 {a.p.name}
               </Link>{" "}
               · ID {a.p.id}

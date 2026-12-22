@@ -46,6 +46,8 @@ const PAGES = [
   ["v2", "/v2/patients/10245", DOCTOR, "V2 patient long-term"],
   ["v2", "/v2/patients/10273", DOCTOR, "V2 patient waiting"],
   ["v2", "/v2/patients/10294", DOCTOR, "V2 patient stopped"],
+  ["v2", "/v2/patients/10616", DOCTOR, "V2 patient waiting to start CPAP"],
+  ["v2", "/v2/patients/10378", DOCTOR, "V2 patient trial ended"],
   ["v2", "/v2/alerts", DOCTOR, "V2 doctor alerts"],
   ["v2", "/v2/settings", DOCTOR, "V2 doctor settings"],
   ["v2", "/v2/dashboard", INTERNAL, "V2 internal dashboard"],

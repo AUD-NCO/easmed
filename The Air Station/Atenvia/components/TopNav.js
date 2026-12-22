@@ -22,6 +22,7 @@ import {
 } from "@carbon/react";
 import { Notification, NotificationNew } from "@carbon/icons-react";
 import AlertsPanel from "@/components/AlertsPanel";
+import { clearAlertsRead } from "@/components/AppShell";
 import { signOut } from "@/lib/session";
 
 // Doctors and Machines are for The Air Station team only: the doctors on the panel and what
@@ -86,7 +87,7 @@ export default function TopNav({ session }) {
           <MenuItem label={`${user.role} · ${user.email}`} disabled />
           <MenuItemDivider />
           <MenuItem label="Settings" onClick={() => router.push("/v2/settings")} />
-          <MenuItem label="Log out" onClick={() => { signOut(); router.push("/v2"); }} />
+          <MenuItem label="Log out" onClick={() => { signOut(); clearAlertsRead(); router.push("/v2"); }} />
         </MenuButton>
       </HeaderGlobalBar>
     </Header>

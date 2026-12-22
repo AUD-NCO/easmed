@@ -26,6 +26,7 @@ import {
 } from "@carbon/react";
 import { useAppSession } from "@/components/AppShell";
 import { timeAgo } from "@/lib/format";
+import { alertHref } from "@/lib/alerts";
 import StatusLabel from "@/components/StatusLabel";
 
 const FILTERS = ["All alerts", "Critical", "Warning", "Information"];
@@ -35,7 +36,7 @@ export default function AlertsPage() {
   const { alerts, markRead, clinic } = useAppSession();
   const [filter, setFilter] = useState(FILTERS[0]);
   const shown = alerts.filter((a) => filter === FILTERS[0] || a.severity === filter);
-  const open = (a) => { markRead([a.id]); router.push(`/v2/patients/${a.p.id}?tab=${a.type === "Sleep test not booked" ? "profile" : "therapy"}`); };
+  const open = (a) => { markRead([a.id]); router.push(alertHref(a)); };
 
   return (
     <Grid>
@@ -72,7 +73,7 @@ export default function AlertsPage() {
                 <TableRow key={a.id} className="at-row-link" onClick={() => open(a)}>
                   <TableCell><StatusLabel text={a.severity} /></TableCell>
                   <TableCell>
-                    <Link href={`/v2/patients/${a.p.id}`} onClick={(e) => { e.preventDefault(); e.stopPropagation(); open(a); }}>{a.p.name}</Link>
+                    <Link href={alertHref(a)} onClick={(e) => { e.preventDefault(); e.stopPropagation(); open(a); }}>{a.p.name}</Link>
                   </TableCell>
                   <TableCell>{a.unread ? `${a.type} (new)` : a.type}</TableCell>
                   <TableCell>{a.detail}</TableCell>
