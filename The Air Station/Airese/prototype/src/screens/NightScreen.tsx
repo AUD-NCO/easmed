@@ -376,7 +376,7 @@ export { RECORD_NOTES };
 // The (i) on Breath gaps: what they are, and why Snoraire listens for them. Short, calm, not a diagnosis.
 const PAUSES_INFO = {
   title: 'What’s a breath gap?',
-  body: 'Your breathing stops for 10 seconds or more while you sleep, then starts again, often with a gasp or snort. You won’t notice it yourself, so it’s easy to miss.\n\nSnoraire listens for these all night, which most sleep apps don’t. If they happen often, it’s worth talking to our sleep care team.',
+  body: 'A breath gap is 10 seconds or more without a breath while you sleep. Breathing then starts again, often with a gasp or snort. You won’t notice a breath gap yourself, so it’s easy to miss.\n\nSnoraire listens for breath gaps all night, which most sleep apps don’t. If they happen often, it’s worth talking to our sleep care team.',
 };
 
 const mark = (marks: Benchmark[], k: Benchmark['key']) => marks.find((b) => b.key === k)!;
