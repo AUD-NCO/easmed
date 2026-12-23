@@ -2,7 +2,7 @@
   "calm": [
     { "headline": "A steadier night", "body": "Your breathing stayed even." },
     { "headline": "A quiet night", "body": "Light snoring, steady breathing." },
-    { "headline": "Easy breathing", "body": "Only a few breathing pauses." },
+    { "headline": "Easy breathing", "body": "Only a few breath gaps." },
     { "headline": "A settled night", "body": "Snoring stayed light all night." },
     { "headline": "Mostly quiet", "body": "Some light snoring, nothing more." }
   ],
@@ -14,11 +14,11 @@
     { "headline": "A restless-sounding night", "body": "Something small may help tonight." }
   ],
   "urgent": [
-    { "headline": "Your breathing paused often", "body": "Worth talking to a sleep team." },
-    { "headline": "Many breathing pauses", "body": "Hear one, then decide what’s next." },
-    { "headline": "Breathing paused a lot", "body": "This is worth getting checked." },
+    { "headline": "Your breathing had many gaps", "body": "Worth talking to a sleep team." },
+    { "headline": "Many breath gaps", "body": "Hear one, then decide what’s next." },
+    { "headline": "Breath gaps came often", "body": "This is worth getting checked." },
     { "headline": "Uneven breathing", "body": "A sleep team can look at this." },
-    { "headline": "Frequent breathing pauses", "body": "Have a listen, then get it checked." }
+    { "headline": "Frequent breath gaps", "body": "Have a listen, then get it checked." }
   ],
   "recordNotes": [
     "Record a few nights to see a pattern.",

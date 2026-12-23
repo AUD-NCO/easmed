@@ -9,7 +9,7 @@ const DB_MIN = 30;
 const DB_MAX = 90;
 const GRID = [40, 60, 80];
 const H = 200; // the chart's height
-const LANE = 18; // breathing pauses above the plot
+const LANE = 18; // breath gaps above the plot
 
 // The fill: one spiky shape with a vertical gradient through the `loudness` ramp. Each colour is pinned
 // to its level's typical decibels (as in nightDetails), so the quiet floor stays cyan and only very loud
@@ -22,7 +22,7 @@ const TOP_DB = LEVELS[LEVELS.length - 1].db;
  * The whole night's snoring: the sound level, every 20 seconds, as one filled shape. Faint guide lines
  * at 40, 60 and 80 dB, unlabelled.
  *   fill      the `loudness` ramp, cyan → yellow → orange → red, pinned to decibels (see LEVELS)
- *   lane      breathing pauses above the plot, as Iris pills, so colour is never the only cue
+ *   lane      breath gaps above the plot, as Iris pills, so colour is never the only cue
  *   moments   the ones you can hear, as rings on the axis; the chosen one filled, with a line up from it
  * A tap anywhere picks the nearest moment (`onSelect`).
  * Grows in once on arrival (slow ease-out); Reduce Motion: drawn at once.
@@ -70,7 +70,7 @@ export function SnoringChart({ d, moments, selected, onSelect }: { d: NightDetai
         onLayout={(e: LayoutChangeEvent) => setWidth(e.nativeEvent.layout.width)}
         accessible
         accessibilityHint="Tap near a ring to hear that moment"
-        accessibilityLabel={`Snoring through the night, ${clockAt(d, 0)} to ${clockAt(d, total)}. ${d.breathingEvents.length} breathing pauses.`}
+        accessibilityLabel={`Snoring through the night, ${clockAt(d, 0)} to ${clockAt(d, total)}. ${d.breathingEvents.length} breath gaps.`}
       >
         {width > 0 && (
           <>
@@ -120,7 +120,7 @@ export function SnoringChart({ d, moments, selected, onSelect }: { d: NightDetai
               </Svg>
             </Animated.View>
 
-            {/* Baseline, breathing pauses and moments (static) */}
+            {/* Baseline, breath gaps and moments (static) */}
             <Svg width={width} height={H + 8} style={styles.overlay} pointerEvents="none">
               <Line x1={0} x2={width} y1={H - 0.5} y2={H - 0.5} stroke={alpha(colors.mist, 0.35)} strokeWidth={1} />
               {d.breathingEvents.map((at, i) => (
@@ -146,7 +146,7 @@ export function SnoringChart({ d, moments, selected, onSelect }: { d: NightDetai
 
       {/* Legend: shape and colour together */}
       <View style={styles.legend}>
-        <Key swatch={<View style={styles.keyPill} />} label="Breathing pause" />
+        <Key swatch={<View style={styles.keyPill} />} label="Breath gap" />
         <Key swatch={<View style={styles.keyMoment} />} label="Moment to hear" />
       </View>
       <View style={styles.legend}>

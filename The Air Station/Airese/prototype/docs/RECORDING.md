@@ -13,7 +13,7 @@ How long a night's recording runs, and why. Decided Oct 2026, after mixed feedba
 ## Why not ask for a stop time at bedtime
 
 - **Bedtime is the worst moment for a decision.** People don't know when they'll wake, and "8 hours from now" is wrong for anyone who goes to bed late.
-- **A stop time set too early loses data.** The end of the night is often where snoring and breathing pauses cluster. Stopping too late costs nothing, because the analysis trims the awake time.
+- **A stop time set too early loses data.** The end of the night is often where snoring and breath gaps cluster. Stopping too late costs nothing, because the analysis trims the awake time.
 - **The morning stop is the way in.** Waking, tapping stop and seeing your night straight away is the moment the product is built around.
 
 ## Why there's no scheduled start

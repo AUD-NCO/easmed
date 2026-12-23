@@ -23,7 +23,7 @@ type Tier = 'ordinary' | 'moderate' | 'severe';
 const TIERS: Tier[] = ['ordinary', 'moderate', 'severe'];
 
 /**
- * The night's tier: the higher of its Snore Score band and its breathing pauses band (low, moderate,
+ * The night's tier: the higher of its Snore Score band and its breath gaps band (low, moderate,
  * high → ordinary, moderate, severe). No adding up: two moderates are still moderate.
  * The bands are the zones below (Snore Score 0–35, 36–70, 71–100; pauses under 5, 5–14.9, 15+ an hour):
  * provisional, to be confirmed by Engineering and tuned with real data.

@@ -8,7 +8,7 @@ import { ScoreRing } from '@ds/components/ScoreRing';
 import { VerdictActions, type Mood, type VerdictAction } from '@ds/components/VerdictActions';
 import { alpha, colors, dataInk, loudnessRamp, motion, radius, space, type, useReducedMotion } from '@ds/theme';
 
-/** The top of a report: Snore Score and Breathing pauses side by side, then the verdict. */
+/** The top of a report: Snore Score and Breath gaps side by side, then the verdict. */
 export function ReportTrio({ snore, pauses, verdict }: { snore: React.ReactNode; pauses: React.ReactNode; verdict: React.ReactNode }) {
   return (
     <View style={styles.stack}>
@@ -22,7 +22,7 @@ export function ReportTrio({ snore, pauses, verdict }: { snore: React.ReactNode;
 }
 
 /**
- * The report's Breathing pauses tile, on the blue card colours, the same at every level: the highlight
+ * The report's Breath gaps tile, on the blue card colours, the same at every level: the highlight
  * says "look here", not how bad it is (a severe night may be down to snoring alone).
  * Arrives with a flip. The ring breathes throughout (ambient). Reduce Motion: it fades in and all of it holds still.
  */

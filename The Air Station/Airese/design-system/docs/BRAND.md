@@ -67,7 +67,7 @@ Taken from the competitor research.
 | Principle | Means | ✗ Avoid | ✓ Use |
 | --- | --- | --- | --- |
 | **Plain** | Words a sleepy person understands at 6 am | 17 respiratory events detected. | Your breathing was interrupted 17 times last night. |
-| **Factual** | Say what we heard, not what we infer | You may have sleep apnoea. | Your breathing paused often last night. |
+| **Factual** | Say what we heard, not what we infer | You may have sleep apnoea. | You had many breath gaps last night. |
 | **Calm** | Not pushy, alarming or intimidating | Poor sleep detected. | Last night was more broken than usual. |
 | **Useful** | Every message helps the user take a next step | Consult a doctor immediately. | Hear what happened at 2:14 am. |
 
@@ -77,7 +77,7 @@ Taken from the competitor research.
 | --- | --- | --- |
 | Clinical ↔ Conversational | Leans conversational | You snored for 48 minutes, mostly after 3 am. |
 | Alarming ↔ Reassuring | Leans reassuring | One night is hard to read on its own. We'll see how the week looks. |
-| Technical ↔ Plain | Plain | Your breathing paused 12 times. |
+| Technical ↔ Plain | Plain | You had 12 breath gaps. |
 | Judging ↔ Observing | Strongly observing | You moved around more than usual. |
 | Gentle ↔ Direct | Middle, slightly gentle | This is worth getting checked. |
 
@@ -106,7 +106,7 @@ The message names the pattern and offers **one** action. This screen gets tested
 ```
 This week
 5 of 7 nights
-Your breathing paused often on 5 of the last 7 nights.
+You had many breath gaps on 5 of the last 7 nights.
 This is worth getting checked by a doctor.
 
 [ Share report with a doctor ]   ← primary
@@ -149,7 +149,7 @@ Wording and thresholds depend on what Engineering can detect with confidence.
 
 ### One finding across channels
 
-The finding: *breathing paused often on 4 of 7 nights.*
+The finding: *many breath gaps on 4 of 7 nights.*
 
 | Channel | Says |
 | --- | --- |
@@ -231,7 +231,7 @@ Easmed's medical B2B tools and Snoraire show the same data, but they're built di
 - Checked together on Deep and Midnight with the dataviz palette validator: colour-blind separation ΔE ≥ 12, normal vision ≥ 19, 3:1+ contrast.
 - **Breath stays out of charts.** It's the UI colour (buttons, links), and it's too close to Iris for colour-blind readers.
 - Loudness runs cyan → yellow → orange → red (Oct 2026). Each colour is pinned to a decibel level, so only truly loud snoring reaches red. **Charts and graphs only**: never text, buttons or UI chrome.
-- **How much, how loud: the ramp (Oct 2026).** Every mark that shows an amount of snoring or breathing pauses (score rings, hourly bars, score parts, guide scales, the timeline, tonight's bar) runs through the loudness ramp and ends in the colour its value reaches on its own fixed scale (`loudnessRamp`, `RampFill`, `dataInk`). So the same night reads the same colour on every page, and a quiet night stays cyan. Ember, Iris and Dew stay for data icons, badges and event markers (a breathing pause pill, a clip); sleep keeps Dew.
+- **How much, how loud: the ramp (Oct 2026).** Every mark that shows an amount of snoring or breath gaps (score rings, hourly bars, score parts, guide scales, the timeline, tonight's bar) runs through the loudness ramp and ends in the colour its value reaches on its own fixed scale (`loudnessRamp`, `RampFill`, `dataInk`). So the same night reads the same colour on every page, and a quiet night stays cyan. Ember, Iris and Dew stay for data icons, badges and event markers (a breath gap pill, a clip); sleep keeps Dew.
 - Comparison bars: tonight in the ramp, earlier nights in neutral grey (faded colour turns muddy on Deep).
 - Charts always label or shape their marks too, so colour is never the only cue.
 - **Graphs behind text** (the verdict card) keep a readability budget: everything behind the words together (card gradient, glow, fill, line, shine) must leave Moon body text at 7:1 or more. Strengthen the graph only where there's no text.
@@ -327,8 +327,8 @@ Also: `ambient` (9 s sine loop, for background breathing), `attention` (1.8 s la
 | Home banner: the next message fading in | fast |
 | Recording: the screen surfacing out of the record button's blue | slow |
 | Verdict card, repeated pattern: the glow breathing | attention |
-| Report, Breathing pauses tile: the flip on arrival | slow |
-| Report, Breathing pauses tile: the ring breathing | ambient |
+| Report, Breath gaps tile: the flip on arrival | slow |
+| Report, Breath gaps tile: the ring breathing | ambient |
 | Report, severe night, Listen: the lights around its border and the sound wave | attention |
 
 Overlap steps instead of chaining them, so motion flows. Swipes and scrolls follow the finger, with no easing. Respect the system Reduce Motion setting.

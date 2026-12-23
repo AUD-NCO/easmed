@@ -17,7 +17,7 @@ const palette = {
   lamp: '#EDB972', // the one warm light; use sparingly (softened Nov 2026: 15% less chroma, same lightness, was #F4B65F)
   // Data only (charts, data icons; never text, buttons or links). Added Oct 2026 for Recording Details.
   ember: '#FFAA5C', // snoring
-  iris: '#B9A3FF', // breathing pauses
+  iris: '#B9A3FF', // breath gaps
   dew: '#8EE3CF', // sleep and rest
   flare: '#FF5A4F', // the one red: loudest snoring in charts, and form-error marks (added Oct 2026; never UI chrome)
 } as const;
@@ -100,7 +100,7 @@ export const loudness = { light: '#2EC9EA', moderate: '#FFD84A', loud: '#FF9A3C'
 
 /**
  * The loudness colours as one ramp, quiet to very loud. Every "how much, how loud" mark for snoring and
- * breathing pauses (rings, bars, scales, the timeline) runs through it and ends in the colour its value
+ * breath gaps (rings, bars, scales, the timeline) runs through it and ends in the colour its value
  * reaches on its own scale, so a low value stays cyan and only near the top reaches red.
  */
 export const loudnessRamp = [loudness.light, loudness.moderate, loudness.loud, loudness.veryLoud] as const;
@@ -122,7 +122,7 @@ export function rampStops(ramp: readonly string[], to: number) {
 }
 
 /**
- * A data kind's colour at a point on its scale. Snoring and breathing pauses (more is worse) take the
+ * A data kind's colour at a point on its scale. Snoring and breath gaps (more is worse) take the
  * loudness ramp; sleep keeps Dew; rest (a mix of everything) is neutral Moon.
  */
 export function dataInk(tone: 'snoring' | 'breathing' | 'sleep' | 'rest', fraction: number) {

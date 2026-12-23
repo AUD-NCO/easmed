@@ -22,7 +22,7 @@ Most people who snore think that's all it is. They've never heard themselves, an
 
 **Snoraire shows people what happened while they slept and helps them decide what to do next.**
 
-You put your phone by the bed, tap once, and go to sleep. In the morning you tap once more and see your night: a Snore Score, how often your breathing paused, a plain sentence saying what that means, and short recordings of the moments that matter. If it's worth doing something about, one button connects you to a sleep care team.
+You put your phone by the bed, tap once, and go to sleep. In the morning you tap once more and see your night: a Snore Score, how many breath gaps you had, a plain sentence saying what that means, and short recordings of the moments that matter. If it's worth doing something about, one button connects you to a sleep care team.
 
 There's no watch, ring or mat to buy, and no clinic to visit before you know whether you need one.
 
@@ -260,13 +260,13 @@ This is the most important screen in the app. It's the Reports tab, and it opens
 
 ### While it's being prepared
 
-"Looking through your night", with one line at a time: finding snoring and breathing pauses, picking the moments worth hearing, comparing with your usual nights, putting your report together. A sheet also asks "How was your night?". You can pick an answer or dismiss it.
+"Looking through your night", with one line at a time: finding snoring and breath gaps, picking the moments worth hearing, comparing with your usual nights, putting your report together. A sheet also asks "How was your night?". You can pick an answer or dismiss it.
 
 ### Three kinds of night
 
 Every readable night is one of three, using **the higher of** its two bands. Nothing is added up, so two moderates are still moderate.
 
-| | Snore Score | Breathing pauses | Verdict card | Next step |
+| | Snore Score | Breath gaps | Verdict card | Next step |
 | --- | --- | --- | --- | --- |
 | **Ordinary** | 0–35, Low | Under 5 an hour, Rarely | Blue | **Record tonight** (blue) |
 | **Moderate** | 36–70, Moderate | 5–14.9 an hour, Sometimes | Warm dusk | **Talk to our sleep care team** (amber), with a round **Use a remedy** button |
@@ -279,15 +279,15 @@ Every readable night is one of three, using **the higher of** its two bands. Not
 1. **Header.** The date, the length of the recording and when it ran, a "Last night" tag, and a calendar button.
 2. **Two score tiles.**
    - **Snore Score:** a ring with a number from 0 to 100 and a level word.
-   - **Breathing pauses:** a ring with an icon and a plain word (Rarely, Sometimes, Often), deliberately without a number. A small star opens "What's a breathing pause?".
+   - **Breath gaps:** a ring with an icon and a plain word (Rarely, Sometimes, Often), deliberately without a number. A small star opens "What's a breath gap?".
    - Each has a **Listen** button, which scrolls down to that moment in the recording, picks it and briefly lights up the card. It doesn't start playing until you press play.
 3. **The verdict card.** A headline, one short line, and the one next step, over the night's colours, with that night's snoring drawn as a graph behind the words. There are 15 written verdicts, five per kind of night, which take turns from night to night. Examples:
-   - *Ordinary:* "Easy breathing. Only a few breathing pauses."
+   - *Ordinary:* "Easy breathing. Only a few breath gaps."
    - *Moderate:* "A noisier night. Your snoring was loud at times."
-   - *Severe:* "Breathing paused a lot. This is worth getting checked."
+   - *Severe:* "Breath gaps came often. This is worth getting checked."
 4. **Bedtime check-in.** One row with how much was logged; tap for a sheet with each as an icon and its name. Nothing logged: no row.
 5. **Your night in sound.** A chart of the whole night. Tap a moment to hear it.
-6. **The moment player.** Up to three key moments: the two loudest snoring episodes and a breathing pause. It opens on the pause, as that's the clearest proof. You can step between them.
+6. **The moment player.** Up to three key moments: the two loudest snoring episodes and a breath gap. It opens on the pause, as that's the clearest proof. You can step between them.
 7. **Snoring and Sleep tiles.** Time with a comparison to your usual and small hourly bars; and sleep time with a level and a strip showing restless gaps.
 8. **Night report card.** Opens the full detail.
 9. **Privacy footer.**
@@ -380,7 +380,7 @@ Every problem uses one template: **image, problem, reason, how to fix it, one bu
 | Measure | Meaning | Levels |
 | --- | --- | --- |
 | **Snore Score** | 0 to 100, lower is quieter. Half comes from how loud the snoring was, half from how much of the night it took up. | Low 0–35 · Moderate 36–70 · High 71–100 |
-| **Breathing pauses** | Pauses per hour of sleep. Shown only as a word. | Rarely under 5 · Sometimes 5–14.9 · Often 15+ |
+| **Breath gaps** | Pauses per hour of sleep. Shown only as a word. | Rarely under 5 · Sometimes 5–14.9 · Often 15+ |
 | **Snoring time** | Total time Snoraire heard snoring, and its share of the recording. | |
 | **Usual** | The average of your own recent nights. Never other people. | |
 | **Trend** | Compared with your usual. | More than usual · About usual · Less than usual |
@@ -413,7 +413,7 @@ V1's verdict is based on one night at a time, so it doesn't yet climb this ladde
 | Principle | ✗ Avoid | ✓ Use |
 | --- | --- | --- |
 | **Plain** | 17 respiratory events detected. | Your breathing was interrupted 17 times last night. |
-| **Factual** | You may have sleep apnoea. | Your breathing paused often last night. |
+| **Factual** | You may have sleep apnoea. | You had many breath gaps last night. |
 | **Calm** | Poor sleep detected. | Last night was more broken than usual. |
 | **Useful** | Consult a doctor immediately. | Hear what happened at 2:14 am. |
 
@@ -506,8 +506,8 @@ The full list of 38 items is in [OPEN-ITEMS.md](OPEN-ITEMS.md). These matter mos
 
 ### Product and design
 
-- **What should be loudest on the report: breathing pauses or the call to action?** Stakeholders differ. The layout options made to compare this were removed in December 2026.
-- Verdict copy by cause. A severe night can come from snoring alone, but today's Severe copy assumes breathing pauses.
+- **What should be loudest on the report: breath gaps or the call to action?** Stakeholders differ. The layout options made to compare this were removed in December 2026.
+- Verdict copy by cause. A severe night can come from snoring alone, but today's Severe copy assumes breath gaps.
 - Keep "Use a remedy", or remove it as implying an unbuilt feature?
 - Callback has three entry points, and only the report's explains data sharing.
 - Delete account: it's removed from V1 but being built for PDPA. Is it in the beta?
@@ -543,7 +543,7 @@ The full list of 38 items is in [OPEN-ITEMS.md](OPEN-ITEMS.md). These matter mos
 
 | Term | Meaning |
 | --- | --- |
-| **Breathing pause** | A moment when breathing stopped for 10 seconds or more, then started again, often with a gasp or snort. Counted, not diagnosed. |
+| **Breath gap** | A moment when breathing stopped for 10 seconds or more, then started again, often with a gasp or snort. Counted, not diagnosed. |
 | **Snore Score** | A 0 to 100 summary of how loud and how much you snored. Lower is quieter. |
 | **Verdict card** | The card that says, in plain words, what kind of night it was and what to do next. |
 | **Moment / clip** | A short recording worth hearing. |

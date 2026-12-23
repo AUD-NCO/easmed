@@ -38,7 +38,7 @@ const CAUTION: Record<Confirm, Caution> = {
 const ABOUT: Record<About, { title: string; body: string }> = {
   how: {
     title: 'How Snoraire works',
-    body: 'Snoraire listens through your phone’s microphone while you sleep. It picks out snoring, pauses in breathing, coughs and movement, keeps short clips you can play back, and shows how each night compares with your usual. It all happens on your phone.',
+    body: 'Snoraire listens through your phone’s microphone while you sleep. It picks out snoring, breath gaps, coughs and movement, keeps short clips you can play back, and shows how each night compares with your usual. It all happens on your phone.',
   },
   terms: { title: 'Terms of use', body: 'The terms of use will be linked here.' },
 };

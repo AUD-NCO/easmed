@@ -296,17 +296,17 @@ The most important screen: one night's results. It is the Reports tab's page (se
 | Processing | Straight after stopping | "Looking through your night" / "Finding the moments worth showing you." with a soft progress shimmer. No empty cards. |
 | Couldn't hear clearly | Poor audio | The usual header, with the recording problem template in the middle (section 5.12). No cards. |
 | Stopped early | The recording stopped in the night | The usual header, with the recording problem template (section 5.12). **See what was saved** then shows the saved part: a "Partial recording · stopped at 2:14 am" note (Lamp icon, faint Lamp pill), the scores if 2 hours or more were saved (no trend line, never compared with your usual), and the night in sound. |
-| Ordinary | Snore Score 0–35 **and** breathing pauses Rarely (under 5 an hour) | "A steadier night". Blue card, **Record tonight**, with "Record a few nights to see a pattern." under it. |
-| Moderate | The higher of the two is moderate: Snore Score 36–70, or breathing pauses Sometimes (5 to 14.9 an hour) | Warm dusk card, **Talk to our sleep care team** + round **Use a remedy** button. |
-| Severe | The higher of the two is high: Snore Score 71–100, or breathing pauses Often (15+ an hour) | Wine card, **Talk to our sleep care team** (coral). The sticky footer repeats it. |
+| Ordinary | Snore Score 0–35 **and** breath gaps Rarely (under 5 an hour) | "A steadier night". Blue card, **Record tonight**, with "Record a few nights to see a pattern." under it. |
+| Moderate | The higher of the two is moderate: Snore Score 36–70, or breath gaps Sometimes (5 to 14.9 an hour) | Warm dusk card, **Talk to our sleep care team** + round **Use a remedy** button. |
+| Severe | The higher of the two is high: Snore Score 71–100, or breath gaps Often (15+ an hour) | Wine card, **Talk to our sleep care team** (coral). The sticky footer repeats it. |
 
-**How the kind of night is decided:** take the higher of the Snore Score band (low, moderate, high) and the breathing pauses band (rarely, sometimes, often). No adding up: two moderates are moderate. The bands are provisional (agreed Nov 2026), to be confirmed by Engineering and tuned with real data (`classify` in `src/lib/benchmarks.ts`). The verdict is about that night only. **Open:** Moderate and Severe copy needs variants by cause (snoring, breathing pauses, or both); today's Severe copy assumes breathing pauses.
+**How the kind of night is decided:** take the higher of the Snore Score band (low, moderate, high) and the breath gaps band (rarely, sometimes, often). No adding up: two moderates are moderate. The bands are provisional (agreed Nov 2026), to be confirmed by Engineering and tuned with real data (`classify` in `src/lib/benchmarks.ts`). The verdict is about that night only. **Open:** Moderate and Severe copy needs variants by cause (snoring, breath gaps, or both); today's Severe copy assumes breath gaps.
 
 #### Three levels of detail
 
 | Level | For | What |
 | --- | --- | --- |
-| Glance | Everyone, at 6 am | Snore Score and breathing pauses · the verdict and its one next step |
+| Glance | Everyone, at 6 am | Snore Score and breath gaps · the verdict and its one next step |
 | Explore | The engaged user | Your night in sound (chart and clips) · snoring and sleep · recent nights · what it means |
 | Report | The curious, and doctors | The night report sheet: zoomable chart, every measure, how it's measured |
 
@@ -314,9 +314,9 @@ The most important screen: one night's results. It is the Reports tab's page (se
 
 1. **Two score tiles, side by side.** The same two on a partial recording that can still be scored. Each has **Listen** at its foot, which goes down to the recording with that moment picked.
    - **Snore Score:** a big ring with the number inside (e.g. 88) and a level word (Low, Moderate, High) in a chip.
-   - **Breathing pauses:** a ring with an icon, not a number, and a plain level word (Rarely, Sometimes, Often) in the same chip. On the blue card colours at every level: the highlight says "look here", not how bad it is. The exact rate per hour is in the night report.
-     It arrives with a flip, then its ring slowly breathes (slow, ambient presets). A small **(i)** in the top-right corner opens **"What's a breathing pause?"** in a short sheet: breathing stops for 10 seconds or more, then starts again; you won't notice it yourself; Snoraire listens for these all night; if they happen often, talk to our sleep care team.
-   - **Severe nights only:** the Breathing pauses Listen button draws the eye. Two lights run around its border while a small sound wave moves beside the label, then both rest, the wave flat, like a breathing pause, and it starts again (attention preset). The button is otherwise the same on every night.
+   - **Breath gaps:** a ring with an icon, not a number, and a plain level word (Rarely, Sometimes, Often) in the same chip. On the blue card colours at every level: the highlight says "look here", not how bad it is. The exact rate per hour is in the night report.
+     It arrives with a flip, then its ring slowly breathes (slow, ambient presets). A small **(i)** in the top-right corner opens **"What's a breath gap?"** in a short sheet: breathing stops for 10 seconds or more, then starts again; you won't notice it yourself; Snoraire listens for these all night; if they happen often, talk to our sleep care team.
+   - **Severe nights only:** the Breath gaps Listen button draws the eye. Two lights run around its border while a small sound wave moves beside the label, then both rest, the wave flat, like a breath gap, and it starts again (attention preset). The button is otherwise the same on every night.
    - **The rings stop at 92% of the circle,** so a very high score keeps a clear gap and doesn't read as a full circle. The number inside Snore Score stays exact.
    - **Reduce Motion:** the tile fades in, and the ring, the light and the wave hold still.
 2. **The verdict card.** Full-width words over the night's mood colours, softened. No graph and no dial.
@@ -327,12 +327,12 @@ The most important screen: one night's results. It is the Reports tab's page (se
    - **Opening line,** e.g. "Louder than a conversation for 1 hr 30 min, mostly between 12 and 2 am."
    - **The chart:**
      - the whole night's sound level as a filled shape, against 40, 60 and 80 dB lines;
-     - breathing pauses as purple marks above the plot;
+     - breath gaps as purple marks above the plot;
      - the moments you can hear as rings on the axis.
      - Tapping anywhere picks the nearest moment and plays it.
-   - **The player:** time, what it is, level and length (e.g. "3:48 am · Breathing pause · 34 dB · 14 sec"), then a waveform. A breathing-pause clip frames the **Pause** (dashed purple) and the **Loud breath** after it (solid orange). Then a scrubber and play/pause.
+   - **The player:** time, what it is, level and length (e.g. "3:48 am · Breath gap · 34 dB · 14 sec"), then a waveform. A breathing-pause clip frames the **Pause** (dashed purple) and the **Loud breath** after it (solid orange). Then a scrubber and play/pause.
    - **Navigation:** **‹ 2 of 3 ›** steps through the key moments; **All 12 ›** opens every clip.
-   - **Key moments:** three, spread across the night (the loudest snoring, a breathing pause, and one more snoring moment far from both). The player opens on the breathing pause, the clearest proof.
+   - **Key moments:** three, spread across the night (the loudest snoring, a breath gap, and one more snoring moment far from both). The player opens on the breath gap, the clearest proof.
 4. **Snoring and Sleep tiles,** side by side.
    - **Snoring:** total time (e.g. "4h 57m"), the trend, and small bars by hour.
    - **Sleep:** estimated sleep (e.g. "7h 46m"), a level ("In range"), and a line with gaps where restless.
@@ -346,18 +346,18 @@ The most important screen: one night's results. It is the Reports tab's page (se
 | Sheet | Contents |
 | --- | --- |
 | Snore Score | "88 out of 100", the level and guide, what it's made of (loudness out of 50, snoring out of 50, each with a plain line), the guide scale, a plain explanation. |
-| Breathing pauses | Pauses an hour (e.g. "15.6 an hour"), how many in how much sleep, the guide scale, pauses by hour, your usual, "it doesn't diagnose anything". |
+| Breath gaps | Pauses an hour (e.g. "15.6 an hour"), how many in how much sleep, the guide scale, pauses by hour, your usual, "it doesn't diagnose anything". |
 | Snoring | Total time and share of the night, the full interactive chart, minutes by hour, intensity split (Light, Moderate, Loud, Very loud), a dB reference list (whisper 30, quiet room 40, conversation 60, vacuum cleaner 75), your usual. |
 | Sleep | Estimated sleep, asleep and restless line with restless times, the guide scale, how it's estimated. |
 | All clips | The night timeline with tappable clip rings, then every clip as a row with play/pause and a plain label. |
-| Your recent nights | The 7-night chart, tonight against your usual for snoring, breathing pauses and loudness. |
-| Night report | The full interactive chart; a table of every measure (recorded, asleep, snoring, above 60 dB, average, loudest, breathing pauses and rate, coughs, movements, restless, Snore Score and its parts); every score with its guide scale; how Snoraire measures; "not a diagnosis". |
+| Your recent nights | The 7-night chart, tonight against your usual for snoring, breath gaps and loudness. |
+| Night report | The full interactive chart; a table of every measure (recorded, asleep, snoring, above 60 dB, average, loudest, breath gaps and rate, coughs, movements, restless, Snore Score and its parts); every score with its guide scale; how Snoraire measures; "not a diagnosis". |
 
 #### The interactive chart (in sheets and the night report)
 
 - **What it shows:**
   - the sound level every 20 seconds, as one filled shape through the loudness ramp (cyan at the base, red only for very loud snoring); every other snoring and breathing amount on the page and in its sheets uses the same ramp;
-  - a row of events above the plot, each its own shape: breathing pause (purple pill), cough (white diamond), movement (grey ring);
+  - a row of events above the plot, each its own shape: breath gap (purple pill), cough (white diamond), movement (grey ring);
   - a readout above the chart: the loudest moment in view, or the time and level at the playhead, naming any event there.
 - **Touch:**
   - drag to move the playhead;
@@ -467,7 +467,7 @@ All ranges below are **placeholders for Clinical to confirm**. Words stay calm: 
 | Measure | Definition (prototype) | Levels |
 | --- | --- | --- |
 | **Snore Score** | 0 to 100, lower is quieter. Two halves: **loudness** (average snoring level; 35 dB scores 0, 65 dB or more scores 50) and **snoring** (share of the night; none scores 0, 40% or more scores 50). | Low (0 to 35), Moderate (36 to 70), High (71 to 100). Provisional; to be tuned with data. |
-| **Breathing pauses** | Pauses per hour of sleep. A pause is counted when snoring stops for a moment and starts again with a louder breath. | Rarely (under 5), Sometimes (5 to 14.9), Often (15 and over) |
+| **Breath gaps** | Pauses per hour of sleep. A pause is counted when snoring stops for a moment and starts again with a louder breath. | Rarely (under 5), Sometimes (5 to 14.9), Often (15 and over) |
 | **Snoring time** | Total minutes Snoraire heard snoring; also as a share of the recording. | Light (under 10%), Moderate (10 to 25%), High (over 25%) |
 | **Loudness** | Average level while snoring and the loudest moment, in dB from the phone's microphone. Phones differ, so compare nights, not numbers. | Quiet (up to 45), Medium (to 55), Loud (over 55) |
 | **Above 60 dB** | Minutes louder than a conversation. | |
@@ -501,7 +501,7 @@ Snoraire gets more direct only as evidence builds up. **Each step unlocks only w
 
 - **Ordinary:** "Nothing unusual stood out."
 - **Unusual:** "Something to keep an eye on… One night is hard to read on its own. We'll see how the week looks."
-- **Pattern:** "5 of 7 nights" / "Your breathing paused often on 5 of the last 7 nights. This is worth getting checked by a doctor." (the deck's pattern screen, word for word)
+- **Pattern:** "5 of 7 nights" / "You had many breath gaps on 5 of the last 7 nights. This is worth getting checked by a doctor." (the deck's pattern screen, word for word)
 
 ---
 
@@ -537,7 +537,7 @@ Full detail in [BRAND.md](../../design-system/docs/BRAND.md).
 - **No native folders checked in:** `ios/` and `android/` are generated. Configure through `app.json` and config plugins.
 - **Sample data (Prototype):** `src/lib/nightDetails.ts` generates each night from its id, so a night always looks the same:
   - the sound level every 20 seconds;
-  - snoring stretches and breathing pauses (only during snoring);
+  - snoring stretches and breath gaps (only during snoring);
   - coughs and movements;
   - clips, with pause and loud-breath marks;
   - scores.
@@ -546,7 +546,7 @@ Full detail in [BRAND.md](../../design-system/docs/BRAND.md).
 - **Prototype state:** permissions, details, notes and deletions live in a session store (`src/lib/session.ts`). Replace with on-device storage (e.g. SQLite or secure store).
 - **Background recording:** must survive a locked screen; foreground service on Android. No scheduled start (platform limits).
 - **Permissions:** `expo-audio` (microphone) and `expo-notifications`. The browser preview simulates the system prompts.
-- **Data for the interactive chart:** sound level every 20 seconds, plus times of breathing pauses, coughs and movements.
+- **Data for the interactive chart:** sound level every 20 seconds, plus times of breath gaps, coughs and movements.
 - **Data for clip marks:** for each clip, where in it the pause starts and ends and where the loud breath is.
 - **Placeholders to replace:**
   - support and centre details: `src/lib/airStation.ts`;
@@ -578,7 +578,7 @@ Full detail in [BRAND.md](../../design-system/docs/BRAND.md).
 | No scheduled start, no alarm | Platform limits; an unreliable alarm would be the worst failure. |
 | Scores first, then the verdict | The two numbers people look for sit at the top; the verdict below says what they mean, in plain words, with the next step. |
 | Chart and clips merged into one card | The chart is the index of what you can hear. |
-| Breathing pauses as a plain word on the page, exact rate one level down | The rate reads as a sleep apnoea index; it needs Clinical and regulatory agreement. |
+| Breath gaps as a plain word on the page, exact rate one level down | The rate reads as a sleep apnoea index; it needs Clinical and regulatory agreement. |
 | Three levels: glance, explore, report | Simple for most, detailed for the curious and for doctors. |
 | No red; one orange ramp for loudness | Calm, not alarming; colour-blind safe. |
 | "Erase everything" instead of "Delete account" | There are no accounts yet. |
@@ -608,8 +608,8 @@ Full detail in [BRAND.md](../../design-system/docs/BRAND.md).
 
 | Term | Meaning |
 | --- | --- |
-| Breathing pause | A moment when breathing sounded paused or uneven while snoring, followed by a louder breath. Counted, not diagnosed. |
-| Clip | A short recording of a moment worth hearing (loud snoring, steady snoring, a breathing pause). |
+| Breath gap | A moment when breathing sounded paused or uneven while snoring, followed by a louder breath. Counted, not diagnosed. |
+| Clip | A short recording of a moment worth hearing (loud snoring, steady snoring, a breath gap). |
 | Key moments | The three clips the page leads with, spread across the night. |
 | Night report | The sheet with every measure and how it's measured; for the curious and for doctors. |
 | Night Notes | What may affect tonight's sleep (feeling, before bed, somewhere different, remedies). |

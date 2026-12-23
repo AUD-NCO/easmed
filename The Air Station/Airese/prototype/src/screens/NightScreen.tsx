@@ -64,14 +64,14 @@ type ClipKind = 'snoring' | 'pauses';
  * Three layers, for three readers:
  *   glance   (everyone, at 6 am) Snore Score and breathing as plain levels · the verdict and its one next step
  *   explore  your night in sound (the chart), then the moments to hear (up to 3: the two loudest
- *            snoring episodes and a breathing pause, with the pause and the breath after it marked);
+ *            snoring episodes and a breath gap, with the pause and the breath after it marked);
  *            tapping a moment on the chart plays it · snoring time and sleep
  *   report   (the curious, and doctors) the night report sheet: zoomable chart, every measure, how it's measured
  * Snoring is a score (comparable, safe to track). Breathing is a plain level on the page; its exact
  * rate lives in its sheet and the report, pending Clinical. The sticky action follows the level of concern.
  * Colour by data: Ember snoring, Iris breathing, Dew sleep. Type: four sizes, regular and semibold.
  * States: processing, stopped early (what was saved), and a ready night as ordinary, moderate or severe
- * (classify: the higher of the Snore Score and breathing pauses bands).
+ * (classify: the higher of the Snore Score and breath gaps bands).
  * A recording problem (couldn't hear clearly, stopped early): the usual header, and the problem in the
  * middle (PromptBody: image, problem, reason, how to solve, one button) in place of the cards.
  *
@@ -122,24 +122,24 @@ export function NightScreen({
   const [report, setReport] = useState(false); // the Night report sheet
   const [explain, setExplain] = useState<ExplainKey | null>(null);
   const [remedies, setRemedies] = useState(false);
-  const [pausesInfo, setPausesInfo] = useState(false); // the (i) on Breathing pauses
+  const [pausesInfo, setPausesInfo] = useState(false); // the (i) on Breath gaps
   const [careSheet, setCareSheet] = useState(false);
   const [recordNote] = useState(() => RECORD_NOTES[Math.floor(Math.random() * RECORD_NOTES.length)]); // picked once per page
   const [heroBottom, setHeroBottom] = useState(0); // where the verdict card ends: the footer waits until it's scrolled past
   const player = useClipPlayer();
   const audioDeleted = useAudioDeleted(); // Profile → Delete all recordings: the report stays, the sound doesn't
   const d = nightDetails(night, state === 'processing' || state === 'stopped' ? 'ordinary' : state);
-  // The moment in the player: a breathing pause if there was one (the clearest proof), else the first.
+  // The moment in the player: a breath gap if there was one (the clearest proof), else the first.
   const [selected, setSelected] = useState((d.featured.find((c) => c.type === 'Interrupted breathing') ?? d.featured[0])?.id);
 
   const ready = state !== 'processing' && state !== 'poor' && state !== 'stopped';
-  const tier = classify(d); // the higher of the Snore Score and breathing pauses bands
+  const tier = classify(d); // the higher of the Snore Score and breath gaps bands
   const sum = summary(d, tier);
   const marks = benchmarks(d);
   const lead = d.featured.find((c) => c.id === selected) ?? d.featured[0];
   const sound = mark(marks, 'sound');
   const breathing = mark(marks, 'breathing');
-  // The player's tabs: Snoring or Breathing pauses. The stepper walks only the clips of the tab you're on.
+  // The player's tabs: Snoring or Breath gaps. The stepper walks only the clips of the tab you're on.
   const isPause = (c: Clip) => c.type === 'Interrupted breathing';
   const kind: ClipKind = lead && isPause(lead) ? 'pauses' : 'snoring';
   const ofKind = (k: ClipKind) => d.featured.filter((c) => (k === 'pauses') === isPause(c));
@@ -205,11 +205,11 @@ export function NightScreen({
   const pausesTile = (scrollTo: (y: number) => void) => (
     <HighlightTile
       fraction={ringFill(breathing.value / breathing.max)}
-      name="Breathing pauses"
+      name="Breath gaps"
       level={zoneOf(breathing).word}
-      accessibilityLabel={`Breathing pauses: ${zoneOf(breathing).word}`}
-      action={pause && <ListenButton attention={ready && mood === 'urgent'} accessibilityLabel="Listen to a breathing pause" onPress={() => goListen(pause, scrollTo)} />}
-      infoLabel="What’s a breathing pause?"
+      accessibilityLabel={`Breath gaps: ${zoneOf(breathing).word}`}
+      action={pause && <ListenButton attention={ready && mood === 'urgent'} accessibilityLabel="Listen to a breath gap" onPress={() => goListen(pause, scrollTo)} />}
+      infoLabel="What’s a breath gap?"
       onInfo={() => setPausesInfo(true)}
     />
   );
@@ -236,7 +236,7 @@ export function NightScreen({
           onSelect={pickKind}
           segments={[
             { key: 'snoring', label: 'Snoring', disabled: !ofKind('snoring').length, hint: ofKind('snoring').length ? undefined : 'none this night' },
-            { key: 'pauses', label: 'Breathing pauses', disabled: !ofKind('pauses').length, hint: ofKind('pauses').length ? undefined : 'none this night' },
+            { key: 'pauses', label: 'Breath gaps', disabled: !ofKind('pauses').length, hint: ofKind('pauses').length ? undefined : 'none this night' },
           ]}
         />
         <View style={{ height: space.lg }} />
@@ -373,9 +373,9 @@ export function NightScreen({
 export const RECORD_NOTE = RECORD_NOTES[0];
 export { RECORD_NOTES };
 
-// The (i) on Breathing pauses: what they are, and why Snoraire listens for them. Short, calm, not a diagnosis.
+// The (i) on Breath gaps: what they are, and why Snoraire listens for them. Short, calm, not a diagnosis.
 const PAUSES_INFO = {
-  title: 'What’s a breathing pause?',
+  title: 'What’s a breath gap?',
   body: 'Your breathing stops for 10 seconds or more while you sleep, then starts again, often with a gasp or snort. You won’t notice it yourself, so it’s easy to miss.\n\nSnoraire listens for these all night, which most sleep apps don’t. If they happen often, it’s worth talking to our sleep care team.',
 };
 
@@ -489,7 +489,7 @@ function Block({ label, children }: { label: string; children: React.ReactNode }
 
 /** While the night is looked through: what's happening, a line at a time. */
 const PROCESSING_LINES = [
-  'Finding snoring and breathing pauses.',
+  'Finding snoring and breath gaps.',
   'Picking the moments worth hearing.',
   'Comparing with your usual nights.',
   'Putting your report together.',

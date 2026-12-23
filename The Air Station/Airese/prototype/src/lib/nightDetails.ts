@@ -14,9 +14,9 @@ export type NightState =
   | 'processing' // analysis not finished: no cards yet
   | 'poor' // couldn't hear clearly: no scores
   | 'stopped' // recording stopped early: what was saved, and what it can still tell (lib/recordingIssues)
-  | 'ordinary' // sample profile: quiet snoring, few breathing pauses
-  | 'moderate' // sample profile: moderate snoring, some breathing pauses
-  | 'severe'; // sample profile: loud snoring, frequent breathing pauses
+  | 'ordinary' // sample profile: quiet snoring, few breath gaps
+  | 'moderate' // sample profile: moderate snoring, some breath gaps
+  | 'severe'; // sample profile: loud snoring, frequent breath gaps
 // The verdict itself never trusts the profile: it's worked out from the night's numbers (classify, lib/benchmarks).
 
 
@@ -105,7 +105,7 @@ export function nightDetails(night: Night, state: NightState): NightDetails {
     return Math.round(between(s.start + 1, s.end - 1));
   }).sort((a, b) => a - b);
 
-  // Clips: up to 8 snoring periods (spread through the night) plus breathing pauses; 12 in all.
+  // Clips: up to 8 snoring periods (spread through the night) plus breath gaps; 12 in all.
   // A breathing clip shows the pause (near silence) and the louder breath after it.
   const clips: Clip[] = [];
   const peaks = () => Array.from({ length: 18 }, () => 0.25 + rand() * 0.75);
@@ -164,7 +164,7 @@ export function nightDetails(night: Night, state: NightState): NightDetails {
 
   // The recent average is exactly the average of the earlier bars, so chart and numbers agree.
   // Fine-grained sound level: quiet room between snoring; inside it, a level that drifts and
-  // flickers breath by breath; a breathing pause drops to near silence, then a louder breath.
+  // flickers breath by breath; a breath gap drops to near silence, then a louder breath.
   const envelope = Array.from({ length: night.minutes * SAMPLES_PER_MINUTE }, (_, i) => {
     const m = i / SAMPLES_PER_MINUTE;
     const s = segments.find((seg) => m >= seg.start && m < seg.end);
@@ -185,7 +185,7 @@ export function nightDetails(night: Night, state: NightState): NightDetails {
   const coughs = Array.from({ length: Math.round(between(1, 5)) }, () => Math.round(between(10, night.minutes - 10))).sort((a, b) => a - b);
   const movements = [...awake.map((w) => w.start), ...Array.from({ length: Math.round(between(3, 7)) }, () => Math.round(between(5, night.minutes - 5)))].sort((a, b) => a - b);
 
-  // Featured: at most 3 moments to hear: the two loudest snoring episodes and a breathing pause
+  // Featured: at most 3 moments to hear: the two loudest snoring episodes and a breath gap
   // (the clearest proof), in time order. No pause that night: just the two snoring episodes.
   const levelAt = (c: Clip) => envelope[Math.min(envelope.length - 1, c.at * SAMPLES_PER_MINUTE)] ?? 0;
   const snoringClips = clips.filter((c) => c.type !== 'Interrupted breathing');
@@ -282,7 +282,7 @@ export function summary(d: NightDetails, tier: 'ordinary' | 'moderate' | 'severe
 
 /** Plain explanations for L2 sheets. Exact definitions to come from Product, Engineering and Clinical. */
 export const EXPLAIN = {
-  breathing: { title: 'Breathing pauses', body: 'Moments when your breathing sounded like it paused or became uneven, counted per hour of sleep. Snoraire counts them; it doesn’t diagnose anything.' },
+  breathing: { title: 'Breath gaps', body: 'Moments when your breathing sounded like it paused or became uneven, counted per hour of sleep. Snoraire counts them; it doesn’t diagnose anything.' },
   privacy: { title: 'Private by default', body: 'Your recordings stay on your phone. They aren’t uploaded.' },
   snoring: { title: 'Snoring', body: 'The total time Snoraire heard snoring, and how much of the recording that was.' },
   loudness: { title: 'Sound levels', body: 'How loud the snoring was, measured by your phone’s microphone. Phones differ, so compare nights rather than reading the numbers on their own.' },
@@ -291,7 +291,7 @@ export const EXPLAIN = {
 export type ExplainKey = keyof typeof EXPLAIN;
 
 /** What to call a clip on screen: what was heard, plainly. */
-export const CLIP_LABEL: Record<ClipType, string> = { 'Loud snoring': 'Loud snoring', 'Repeated snoring': 'Steady snoring', 'Light snoring': 'Light snoring', 'Interrupted breathing': 'Breathing pause' };
+export const CLIP_LABEL: Record<ClipType, string> = { 'Loud snoring': 'Loud snoring', 'Repeated snoring': 'Steady snoring', 'Light snoring': 'Light snoring', 'Interrupted breathing': 'Breath gap' };
 
 export const INTENSITY_LABEL: Record<Intensity, string> = { light: 'Light', moderate: 'Moderate', loud: 'Loud', veryLoud: 'Very loud' };
 

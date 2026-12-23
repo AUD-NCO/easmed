@@ -180,10 +180,10 @@ const BLURB = {
   "ComparisonIndicator": "Trend arrow with words: more, about or less than usual.",
   "ClipPlayer": "Large clip player: waveform with pause and loud-breath marks, scrubber, play/pause.",
   "PrivacyFooter": "“Private by default” page footer: a large lock and one line.",
-  "HighlightTile": "Breathing pauses on the report: the same blue card at every level, arriving with a flip, its ring breathing, with an (i) in the corner.",
-  "MellowSnoreTile": "Snore Score on the report, beside Breathing pauses: a ring with the number, a level chip and Listen.",
+  "HighlightTile": "Breath gaps on the report: the same blue card at every level, arriving with a flip, its ring breathing, with an (i) in the corner.",
+  "MellowSnoreTile": "Snore Score on the report, beside Breath gaps: a ring with the number, a level chip and Listen.",
   "MellowVerdict": "The night's verdict on the report: headline, a sentence and one button by mood, on softened mood colours with no graph.",
-  "ListenButton": "Goes from a score to the sound behind it. On a severe night, on Breathing pauses, two lights run around its border and a small sound wave moves, then both rest.",
+  "ListenButton": "Goes from a score to the sound behind it. On a severe night, on Breath gaps, two lights run around its border and a small sound wave moves, then both rest.",
   "BorderShine": "A light that runs around a border: a bright head fading into a long Breath tail.",
   "FlipLine": "One muted line that takes turns between a few (Reports: length of recording, then its times).",
   "CautionSheet": "Before something that can't be undone: what goes, what stays, then keep or delete. Calm, not scary."
@@ -441,7 +441,7 @@ const illustrations = [['1-hear.jpg', 'Onboarding: record your sleep'], ['2-priv
 const pages = [
   page('overview', `
   <div class="lockup"><div>${logo('snoraire-logo.svg')}</div><p>Snoraire shows people what happened while they slept and helps them decide what to do next.</p></div>
-  ${sec('What Snoraire is', cards([['Private by default', 'Start at home, before any clinic, test or insurance question.'], ['Nothing extra to buy', 'Your phone does the work. No watch, ring or mat.'], ['Evidence you can hear', 'The night becomes short moments you can play back.'], ['A clearer next step', 'Know when to keep watching, when to share, and when to get checked.']]), 'A phone app by Easmed, for people in Singapore and Malaysia who think it’s just snoring. It records the night, finds snoring and breathing pauses, and explains them in plain words.')}
+  ${sec('What Snoraire is', cards([['Private by default', 'Start at home, before any clinic, test or insurance question.'], ['Nothing extra to buy', 'Your phone does the work. No watch, ring or mat.'], ['Evidence you can hear', 'The night becomes short moments you can play back.'], ['A clearer next step', 'Know when to keep watching, when to share, and when to get checked.']]), 'A phone app by Easmed, for people in Singapore and Malaysia who think it’s just snoring. It records the night, finds snoring and breath gaps, and explains them in plain words.')}
   ${sec('The journey', `<div class="scroll"><table><tbody>${[['Dismissal', 'It’s just snoring.'], ['Curiosity', 'What does my night sound like?'], ['Evidence', 'I can hear it.'], ['Understanding', 'So that’s what it means.'], ['Concern', 'It keeps happening.'], ['Action', 'I should get this checked.']].map(([a, b]) => `<tr><td style="width:240px"><b>${a}</b></td><td>${b}</td></tr>`).join('')}</tbody></table></div>`, 'Each step needs its own message. Jumping straight to fear makes people delete the app.')}
   <p><a href="../prototype/">Open the prototype</a></p>`),
 
@@ -476,7 +476,7 @@ const pages = [
   ${sec('Two speeds', presets.map((p) => `<div class="demo"><button type="button" data-d="${p.duration}" data-e="cubic-bezier(${p.easeInOut})">${cap(p.name)}</button><div class="track"><div class="dot"></div></div></div>`).join(''), 'Slow for arriving, fast for opening and closing.')}`, 'Everything starts and lands softly. No bounce.'),
 
   page('voice', `
-  ${sec('Principles', `<div class="scroll"><table><thead><tr><th></th><th>Avoid</th><th>Use</th></tr></thead><tbody>${[['Plain', '17 respiratory events detected.', 'Your breathing was interrupted 17 times last night.'], ['Factual', 'You may have sleep apnoea.', 'Your breathing paused often last night.'], ['Calm', 'Poor sleep detected.', 'Last night was more broken than usual.'], ['Useful', 'Consult a doctor immediately.', 'Hear what happened at 2:14 am.']].map(([a, b, c]) => `<tr><td><b>${a}</b></td><td><s>${b}</s></td><td>${c}</td></tr>`).join('')}</tbody></table></div>`)}
+  ${sec('Principles', `<div class="scroll"><table><thead><tr><th></th><th>Avoid</th><th>Use</th></tr></thead><tbody>${[['Plain', '17 respiratory events detected.', 'Your breathing was interrupted 17 times last night.'], ['Factual', 'You may have sleep apnoea.', 'You had many breath gaps last night.'], ['Calm', 'Poor sleep detected.', 'Last night was more broken than usual.'], ['Useful', 'Consult a doctor immediately.', 'Hear what happened at 2:14 am.']].map(([a, b, c]) => `<tr><td><b>${a}</b></td><td><s>${b}</s></td><td>${c}</td></tr>`).join('')}</tbody></table></div>`)}
   ${sec('Moments', `<div class="scroll"><table><tbody>${[['First open', 'Let’s find out what happens while you sleep.'], ['A good night', 'A steadier night.'], ['A recording', '2:14 am. 40 seconds. Have a listen.'], ['Sharing with a partner', 'Here’s what last night sounded like.'], ['Couldn’t hear', 'Couldn’t hear clearly. Put your phone closer to the bed.'], ['Getting better', 'Your breathing was steadier this week.']].map(([a, b]) => `<tr><td style="width:240px">${a}</td><td>${b}</td></tr>`).join('')}</tbody></table></div>`)}
   ${sec('Off limits', cards([['Diagnosing', 'We describe the night.'], ['Blaming', 'Not weight, age or drinking.'], ['Comparing people', '“Usual” means your own nights.'], ['Badges or streaks', 'Sleep isn’t a contest.'], ['Inventing urgency', 'No scary warnings.'], ['Overclaiming', 'Only what we can detect.']]))}`, 'Words a sleepy person understands at 6 am.'),
 

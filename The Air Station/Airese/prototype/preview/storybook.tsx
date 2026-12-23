@@ -91,11 +91,11 @@ function ThreeNights() {
           />
           <HighlightTile
             fraction={Math.min(0.92, pauses.value / pauses.max)}
-            name="Breathing pauses"
+            name="Breath gaps"
             level={zoneOf(pauses).word}
-            accessibilityLabel={`Breathing pauses: ${zoneOf(pauses).word}`}
-            action={<ListenButton attention={mood === 'urgent'} accessibilityLabel="Listen to a breathing pause" onPress={toSound} />}
-            infoLabel="What’s a breathing pause?"
+            accessibilityLabel={`Breath gaps: ${zoneOf(pauses).word}`}
+            action={<ListenButton attention={mood === 'urgent'} accessibilityLabel="Listen to a breath gap" onPress={toSound} />}
+            infoLabel="What’s a breath gap?"
             onInfo={noop}
           />
         </View>

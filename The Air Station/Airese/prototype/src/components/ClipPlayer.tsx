@@ -21,7 +21,7 @@ function shape(peaks: number[]) {
   });
 }
 
-const MARK_LABEL: Record<ClipMark['kind'], string> = { pause: 'Pause', breath: 'Loud breath' };
+const MARK_LABEL: Record<ClipMark['kind'], string> = { pause: 'Gap', breath: 'Loud breath' };
 
 /**
  * The large clip player (after the reference): time and description, a big waveform in the

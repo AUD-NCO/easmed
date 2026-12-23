@@ -59,7 +59,7 @@ The swatch images on this page are written from `tokens.ts` every time the desig
 | ![](swatches/breath.svg) | Breath | `colors.breath` | `#A1B5F5` | Accent: primary buttons, links, focus |
 | ![](swatches/lamp.svg) | Lamp | `colors.lamp` | `#EDB972` | The one warm light: the remedy button on an unusual night, the "what it means" wash. Use sparingly. |
 | ![](swatches/ember.svg) | Ember | `colors.ember` | `#FFAA5C` | Data: snoring |
-| ![](swatches/iris.svg) | Iris | `colors.iris` | `#B9A3FF` | Data: breathing pauses |
+| ![](swatches/iris.svg) | Iris | `colors.iris` | `#B9A3FF` | Data: breath gaps |
 | ![](swatches/dew.svg) | Dew | `colors.dew` | `#8EE3CF` | Data: sleep and rest |
 | ![](swatches/flare.svg) | Flare | `colors.flare` | `#FF5A4F` | The one red: loudest snoring in charts, form-error marks, the pattern graph line |
 
@@ -89,7 +89,7 @@ One colour per kind of data, the same everywhere: charts, data icons, legends, s
 | | Data | Token | Hex | Soft tint (icon badges, level chips) |
 | --- | --- | --- | --- | --- |
 | ![](swatches/ember.svg) | Snoring | `colors.dataSnoring` | `#FFAA5C` (Ember) | ![](swatches/tint-snoring.svg) `colors.tintSnoring` |
-| ![](swatches/iris.svg) | Breathing pauses | `colors.dataBreathing` | `#B9A3FF` (Iris) | ![](swatches/tint-breathing.svg) `colors.tintBreathing` |
+| ![](swatches/iris.svg) | Breath gaps | `colors.dataBreathing` | `#B9A3FF` (Iris) | ![](swatches/tint-breathing.svg) `colors.tintBreathing` |
 | ![](swatches/dew.svg) | Sleep and rest | `colors.dataSleep` | `#8EE3CF` (Dew) | ![](swatches/tint-sleep.svg) `colors.tintSleep` |
 
 Breath stays out of charts: it's the UI colour, and too close to Iris for colour-blind readers. Earlier nights in charts use a neutral Moon tint (`alpha(colors.moon, 0.14–0.16)`).
@@ -360,7 +360,7 @@ All in [`src/components/`](components/), imported from `'../components'`. Groupe
 | Component | What it is | Key props | Used in |
 | --- | --- | --- | --- |
 | [`VerdictActions`](components/VerdictActions.tsx) | The night's next step as a pill in the mood's colour, with an optional round icon button beside it. The same in the verdict and the sticky footer. | `mood`, `action`, `secondary` | Night report |
-| [`HeroBackground`](components/HeroBackground.tsx) | The mood gradient and glow behind the verdict and the Breathing pauses tile. | `mood` | Night report |
+| [`HeroBackground`](components/HeroBackground.tsx) | The mood gradient and glow behind the verdict and the Breath gaps tile. | `mood` | Night report |
 | [`DataCard`](components/DataCard.tsx) · `BigNumber` | The Recording Details card: label with the data's icon, a visual or big number, one line of insight, "›" for more. Shapes: `wide`, `square`. | `shape`, `icon`, `tone`, `label`, `title`, `insight`, `onPress` | Reports |
 
 ### Sheets and feedback
