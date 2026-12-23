@@ -267,7 +267,11 @@ export const trendWords: Record<Trend, string> = { less: 'Less than usual', same
  * tuned out. About that night only, never compared with other nights; the line under the headline
  * fits on one line (35 characters at most). One file for the app and the review page (public/verdicts.html).
  */
-export const VERDICTS = verdictCopy as Record<'calm' | 'watch' | 'urgent', { headline: string; body: string }[]>;
+export const VERDICTS = verdictCopy as unknown as Record<'calm' | 'watch' | 'urgent', { headline: string; body: string }[]>;
+
+/** Under Record tonight, on an ordinary night: why to come back. One picked at random when the report opens,
+ *  so it doesn't repeat word for word every morning. Same file as the verdicts. */
+export const RECORD_NOTES: string[] = verdictCopy.recordNotes;
 
 /** Headline and one short, general line under it (PRD §5): no numbers, one line. Plain, factual, calm. */
 export function summary(d: NightDetails, tier: 'ordinary' | 'moderate' | 'severe'): { headline: string; body: string } {

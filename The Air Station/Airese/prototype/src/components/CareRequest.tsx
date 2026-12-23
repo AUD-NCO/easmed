@@ -1,44 +1,36 @@
-import React, { useMemo, useState } from 'react';
+import React, { useState } from 'react';
 import { View } from 'react-native';
 import { AppText } from '@ds/components/AppText';
 import { BottomSheet } from '@ds/components/BottomSheet';
 import { Button } from '@ds/components/Button';
-import { ExplainSheet } from '@ds/components/ExplainSheet';
 import { Icon } from '@ds/components/Icon';
 import { Logo } from '@ds/components/Logo';
 import { space } from '@ds/theme';
 import { phoneDisplay, useProfile } from '../lib/profile';
 
 /**
- * "Talk to our sleep care team": one tap registers the request, and this sheet says thanks and when
- * to expect a call. The same words and icon everywhere it appears (Profile, Our centres, the night report).
- * Engineering: send the request (name, phone, recent nights summary) to The Air Station.
+ * "Talk to our sleep care team": the same words and icon everywhere it appears (Profile, Our centres,
+ * the night report), and the same sheet behind it.
  */
 export const CARE_CTA = { label: 'Talk to our sleep care team', icon: 'record_voice_over' } as const;
 
-export function CareRequestSheet({ visible, onClose }: { visible: boolean; onClose: () => void }) {
-  const profile = useProfile();
-  const phone = profile.phone ? ` on ${phoneDisplay(profile)}` : '';
-  // Memoised: ExplainSheet keeps its last content by identity
-  const content = useMemo(
-    () => ({
-      title: 'Thanks, we’ll be in touch',
-      body: `Thanks for your interest in speaking to our sleep care team. We’ll call you${phone} within 3 working days.`,
-    }),
-    [phone],
-  );
-  return <ExplainSheet content={visible ? content : null} onClose={onClose} dismissLabel="Done" />;
-}
+/** What's shared, in one place, so every entry point says the same thing. */
+export const CARE_SHARE = {
+  night: 'When you ask for a call back, we share your name, phone number and this night’s report with our sleep care team.',
+  recent: 'When you ask for a call back, we share your name, phone number and your recent nights with our sleep care team.',
+};
 
 /**
- * From a night's report: before the request is sent, a sheet with the Snoraire logo (who's asking) says the
- * night's data will be shared, and asks to go ahead (Request a call back) or not (Not now). Same layout as
- * ExplainSheet, plus the logo. Request sends it, and the same sheet changes to the confirmation.
- * Engineering: on Request, send the triggering night's data (the CRM payload) to the sleep care team.
+ * One sheet, two steps. First, with the Snoraire logo (who's asking), it says what will be shared and asks to
+ * go ahead (Request a call back) or not (Not now). Request sends it, and the same sheet changes to the thanks.
+ * From a night's report the night's report is shared; from Profile and Our centres, recent nights.
+ * Engineering: on Request, send name, phone and the night (or recent nights summary) to The Air Station (the CRM payload).
  */
-export function CareConfirmSheet({ visible, onClose }: { visible: boolean; onClose: () => void }) {
+export function CareRequestSheet({ visible, onClose, night = false }: { visible: boolean; onClose: () => void; night?: boolean }) {
+  const profile = useProfile();
+  const phone = profile.phone ? ` on ${phoneDisplay(profile)}` : '';
   const [requested, setRequested] = useState(false);
-  // Back to the first step on reopening, not on closing: the confirmation stays while the sheet slides away
+  // Back to the first step on reopening, not on closing: the thanks stays while the sheet slides away
   const [wasVisible, setWasVisible] = useState(visible);
   if (visible !== wasVisible) {
     setWasVisible(visible);
@@ -50,10 +42,10 @@ export function CareConfirmSheet({ visible, onClose }: { visible: boolean; onClo
         <View accessibilityLiveRegion="polite">
           <Icon name="check_circle" size={56} color="accent" />
           <AppText variant="heading" color="text" accessibilityRole="header" style={{ marginTop: space.lg }}>
-            Request noted
+            Thanks, we’ll be in touch
           </AppText>
           <AppText color="textMuted" style={{ marginTop: space.sm }}>
-            Someone from our team will get in touch with you soon.
+            {`Our sleep care team will call you${phone} within 3 working days.`}
           </AppText>
           <Button label="Done" onPress={onClose} style={{ marginTop: space.xl }} />
         </View>
@@ -61,10 +53,10 @@ export function CareConfirmSheet({ visible, onClose }: { visible: boolean; onClo
         <>
           <Logo width={65} />
           <AppText variant="heading" color="text" accessibilityRole="header" style={{ marginTop: space.lg }}>
-            Thank you for showing your interest to connect with Snoraire sleep care team
+            {CARE_CTA.label}
           </AppText>
           <AppText color="textMuted" style={{ marginTop: space.sm }}>
-            Once you proceed with the request, your night’s data will be shared with the sleep care team.
+            {night ? CARE_SHARE.night : CARE_SHARE.recent}
           </AppText>
           <Button label="Request a call back" onPress={() => setRequested(true)} style={{ marginTop: space.xl }} />
           <Button label="Not now" variant="quiet" onPress={onClose} style={{ marginTop: space.sm }} />

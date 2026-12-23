@@ -5,7 +5,7 @@ import {
   BigNumber,
   CARE_CTA,
   CheckInCard,
-  CareConfirmSheet,
+  CareRequestSheet,
   RemediesSheet,
   ClipPlayer,
   ComparisonIndicator,
@@ -28,11 +28,13 @@ import {
 import { HighlightTile, MellowSnoreTile, MellowVerdict, ReportTrio } from '../components/ReportTrio';
 import { benchmarks, classify, zoneOf, type Benchmark } from '../lib/benchmarks';
 import { useClipPlayer } from '../lib/clipPlayer';
+import { SegmentedControl } from '@ds/components/SegmentedControl';
 import {
   EXPLAIN,
   asleepStretches,
   CLIP_LABEL,
   INTENSITY_LABEL,
+  RECORD_NOTES,
   SAMPLE_SECONDS,
   clockAt,
   nightDetails,
@@ -50,6 +52,8 @@ import type { NoteOption } from '../lib/nightNotes';
 import { formatNightDate, formatRecorded, formatSpan, useAudioDeleted, type Night } from '../lib/recordings';
 import { formatDuration } from '../lib/time';
 import { alpha, colors, motion, radius, space, type, useReducedMotion } from '@ds/theme';
+
+type ClipKind = 'snoring' | 'pauses';
 
 
 /**
@@ -135,7 +139,18 @@ export function NightScreen({
   const lead = d.featured.find((c) => c.id === selected) ?? d.featured[0];
   const sound = mark(marks, 'sound');
   const breathing = mark(marks, 'breathing');
-  const moment = lead ? d.featured.indexOf(lead) : -1;
+  // The player's tabs: Snoring or Breathing pauses. The stepper walks only the clips of the tab you're on.
+  const isPause = (c: Clip) => c.type === 'Interrupted breathing';
+  const kind: ClipKind = lead && isPause(lead) ? 'pauses' : 'snoring';
+  const ofKind = (k: ClipKind) => d.featured.filter((c) => (k === 'pauses') === isPause(c));
+  const kindClips = ofKind(kind);
+  const moment = lead ? kindClips.indexOf(lead) : -1;
+  const pickKind = (k: string) => {
+    const first = ofKind(k as ClipKind)[0];
+    if (!first || first.id === lead?.id) return;
+    if (player.playing) player.toggle(d.featured.find((c) => c.id === player.playing)!); // stop what's playing
+    setSelected(first.id);
+  };
   const pick = (c: Clip) => {
     setSelected(c.id);
     if (player.playing !== c.id) player.toggle(c);
@@ -214,19 +229,30 @@ export function NightScreen({
       {lead && !audioDeleted && (
       <View onLayout={(e) => (playerY.current = e.nativeEvent.layout.y)}>
       <DataCard>
+        <SegmentedControl
+          onCard
+          label="Kind of sound"
+          selected={kind}
+          onSelect={pickKind}
+          segments={[
+            { key: 'snoring', label: 'Snoring', disabled: !ofKind('snoring').length, hint: ofKind('snoring').length ? undefined : 'none this night' },
+            { key: 'pauses', label: 'Breathing pauses', disabled: !ofKind('pauses').length, hint: ofKind('pauses').length ? undefined : 'none this night' },
+          ]}
+        />
+        <View style={{ height: space.lg }} />
         <ClipPlayer clip={lead} time={clockAt(d, lead.at)} player={player} detail={`${CLIP_LABEL[lead.type]} · ${lead.seconds} sec`} />
-        {d.featured.length > 1 && (
+        {kindClips.length > 1 && (
       <View style={styles.stepper}>
-        <Pressable onPress={() => pick(d.featured[moment - 1])} disabled={moment <= 0} accessibilityRole="button" accessibilityLabel="Previous moment" style={[styles.stepButton, moment <= 0 && styles.off]}>
+        <Pressable onPress={() => pick(kindClips[moment - 1])} disabled={moment <= 0} accessibilityRole="button" accessibilityLabel="Previous moment" style={[styles.stepButton, moment <= 0 && styles.off]}>
           <Icon name="chevron_left" size={22} color="text" />
         </Pressable>
-        <AppText variant="small" color="textMuted" accessibilityLiveRegion="polite">{`${moment + 1} of ${d.featured.length}`}</AppText>
+        <AppText variant="small" color="textMuted" accessibilityLiveRegion="polite">{`${moment + 1} of ${kindClips.length}`}</AppText>
         <Pressable
-          onPress={() => pick(d.featured[moment + 1])}
-          disabled={moment >= d.featured.length - 1}
+          onPress={() => pick(kindClips[moment + 1])}
+          disabled={moment >= kindClips.length - 1}
           accessibilityRole="button"
           accessibilityLabel="Next moment"
-          style={[styles.stepButton, moment >= d.featured.length - 1 && styles.off]}
+          style={[styles.stepButton, moment >= kindClips.length - 1 && styles.off]}
         >
           <Icon name="chevron_right" size={22} color="text" />
         </Pressable>
@@ -338,23 +364,14 @@ export function NightScreen({
       <RemediesSheet visible={remedies} onClose={() => setRemedies(false)} />
       <ExplainSheet content={pausesInfo ? PAUSES_INFO : null} onClose={() => setPausesInfo(false)} />
       {/* Talk to our sleep care team: say what's shared, then Request a call back (confirms in the sheet) or Not now */}
-      <CareConfirmSheet visible={careSheet} onClose={() => setCareSheet(false)} />
+      <CareRequestSheet night visible={careSheet} onClose={() => setCareSheet(false)} />
     </>
   );
 }
 
-/** Under Record tonight, on an ordinary night: why to come back. One line each (37 characters at most);
- *  the page picks one at random when it opens, so it doesn't repeat word for word every morning. */
-export const RECORD_NOTES = [
-  'Record a few nights to see a pattern.',
-  'Each night adds to your pattern.',
-  'One night is a snapshot. Keep going.',
-  'Patterns show up over a few nights.',
-  'More nights, a clearer pattern.',
-  'Tonight helps fill in the picture.',
-];
 /** The first of RECORD_NOTES: for places that need a fixed line (the design system). */
 export const RECORD_NOTE = RECORD_NOTES[0];
+export { RECORD_NOTES };
 
 // The (i) on Breathing pauses: what they are, and why Snoraire listens for them. Short, calm, not a diagnosis.
 const PAUSES_INFO = {

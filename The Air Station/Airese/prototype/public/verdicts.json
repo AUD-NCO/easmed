@@ -19,5 +19,13 @@
     { "headline": "Breathing paused a lot", "body": "This is worth getting checked." },
     { "headline": "Uneven breathing", "body": "A sleep team can look at this." },
     { "headline": "Frequent breathing pauses", "body": "Have a listen, then get it checked." }
+  ],
+  "recordNotes": [
+    "Record a few nights to see a pattern.",
+    "Each night adds to your pattern.",
+    "One night is a snapshot. Keep going.",
+    "Patterns show up over a few nights.",
+    "More nights, a clearer pattern.",
+    "Tonight helps fill in the picture."
   ]
 }

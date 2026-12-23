@@ -47,18 +47,25 @@
   .fit.ok { color: var(--ok); }
   .fit.bad { color: var(--bad); }
   .card.over p { white-space: normal; }
+  .card .note { position: relative; margin-top: 12px; font-size: 14px; line-height: 22px; text-align: center; white-space: nowrap; }
+  .card.noteonly { padding: 12px 20px; }
+  .card.noteonly .note { margin-top: 0; }
+  .card.over .note { white-space: normal; }
+  .notes { margin-top: 40px; display: flex; flex-direction: column; gap: 12px; }
+  .notes h2 { margin: 0; }
+  .notes .when { margin: 0 0 4px; }
 </style>
 </head>
 <body>
 <main>
   <h1>Verdict copy</h1>
-  <p class="lede">The verdict on each night’s report is about that night only, never a comparison with other nights. Each kind of night has five versions, which take turns from night to night. The kind of night is the higher of its Snore Score band and its breathing pauses band. The line under the headline must fit on one line. Under each card you can see whether it fits at the card’s real width. To change the copy, edit <code>prototype/public/verdicts.json</code>. The app reads the same file.</p>
+  <p class="lede">The verdict on each night’s report is about that night only, never a comparison with other nights. Each kind of night has five versions, which take turns from night to night. The kind of night is the higher of its Snore Score band and its breathing pauses band. The line under the headline must fit on one line. On an ordinary night, one of the lines under Record tonight is picked at random each time the report opens, on its own, so any version can show any line. They’re listed under the Ordinary night column. Under each card you can see whether it fits at the card’s real width. To change the copy, edit <code>prototype/public/verdicts.json</code>. The app reads the same file.</p>
   <div class="cols" id="cols"></div>
 </main>
 <script>
   var HEALING = 'M483-277 303-98q-17 19-43 19t-43-19L98-217q-19-17-18.5-42.5T98-303l178-179L98-662q-17-17-19.5-40.5T93-743l124-124q17.57-18 42.79-18Q285-885 303-867l180 180 179-180q18-18 43-17.5t43 17.5l119 119q17 18 17.5 43T867-662L688-482l179 179q18 17.57 18 42.79Q885-235 867-217L743-93q-17 17-40.5 14.5T662-98L483-277Zm28-251.21q11-11.21 11-27.79t-11-27.79Q500-595 483-595t-28 11.21q-11 11.21-11 27.79t11 27.79Q466-517 483-517t28-11.21ZM315-521l127-126-180-179-124 124 177 181Zm94 77q16.58 0 27.79-11T448-483q0-17-11.21-28T409-522q-16.58 0-27.79 11T370-483q0 17 11.21 28T409-444Zm102 62.79q11-11.21 11-27.79t-11-27.79Q500-448 483-448t-28 11.21q-11 11.21-11 27.79t11 27.79Q466-370 483-370t28-11.21ZM556-444q16.58 0 27.79-11T595-483q0-17-11.21-28T556-522q-16.58 0-27.79 11T517-483q0 17 11.21 28T556-444Zm-34 126 180 180 124-124-179-179-125 123ZM358-606Zm248 248Z'; // the Material "healing" icon, as in the app
   var KINDS = [
-    { key: 'calm', name: 'Ordinary night', when: 'Blue card. Snore Score 0–35 and breathing pauses Rarely.', action: 'Record tonight', note: 'Record a few nights to see a pattern.' },
+    { key: 'calm', name: 'Ordinary night', when: 'Blue card. Snore Score 0–35 and breathing pauses Rarely.', action: 'Record tonight' },
     { key: 'watch', name: 'Moderate night', when: 'Warm card. The higher of the two is moderate: Snore Score 36–70, or breathing pauses Sometimes.', action: 'Talk to our sleep care team', secondary: 'Use a remedy' },
     { key: 'urgent', name: 'Severe night', when: 'Wine card. The higher of the two is high: Snore Score 71+, or breathing pauses Often.', action: 'Talk to our sleep care team' },
   ];
@@ -85,15 +92,30 @@
           row.insertAdjacentHTML('beforeend', '<button type="button" tabindex="-1" class="round" aria-label="' + k.secondary + '"><svg width="24" height="24" viewBox="0 -960 960 960"><path fill="#EDB972" d="' + HEALING + '"/></svg></button>');
           item.querySelector('.card').appendChild(row);
         }
-        if (k.note) item.querySelector('.card').insertAdjacentHTML('beforeend', '<div style="margin-top:12px;font-size:14px;line-height:22px;text-align:center">' + k.note + '</div>');
+        if (k.key === 'calm') item.querySelector('.card').insertAdjacentHTML('beforeend', '<div class="note"></div>'), item.querySelector('.note').textContent = copy.recordNotes[i % copy.recordNotes.length];
         stack.appendChild(item);
       });
+      if (k.key === 'calm') {
+        // Every line under Record tonight, each checked at the card's width
+        var list = document.createElement('div');
+        list.className = 'notes';
+        list.innerHTML = '<h2>Under Record tonight</h2><p class="when">Ordinary night only. One picked at random each time the report opens. One line at most.</p>';
+        copy.recordNotes.forEach(function (n, i) {
+          var row = document.createElement('div');
+          row.className = 'item';
+          row.innerHTML = '<p class="n"></p><div class="card calm noteonly"><div class="note"></div></div><p class="fit"></p>';
+          row.querySelector('.n').textContent = 'Line ' + (i + 1);
+          row.querySelector('.note').textContent = n;
+          list.appendChild(row);
+        });
+        col.appendChild(list);
+      }
       cols.appendChild(col);
     });
     // One line or not, at the real width (the text area inside a 354 px card)
     document.fonts.ready.then(function () {
       document.querySelectorAll('.item').forEach(function (item) {
-        var card = item.querySelector('.card'), p = card.querySelector('p'), fit = item.querySelector('.fit');
+        var card = item.querySelector('.card'), p = card.querySelector('p') || card.querySelector('.note'), fit = item.querySelector('.fit');
         var room = card.clientWidth - 40, chars = p.textContent.length;
         var ok = p.scrollWidth <= room;
         fit.className = 'fit ' + (ok ? 'ok' : 'bad');
