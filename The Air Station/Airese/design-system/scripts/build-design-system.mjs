@@ -144,7 +144,7 @@ const BLURB = {
   "CheckInCard": "How much was logged in a night’s Bedtime check-in, opening a sheet with each as an icon and its name.",
   "CheckInBanner": "A small bright banner that opens something: one line of text, what's chosen as fading icons, a chevron.",
   "SettingSwitch": "A label (with an optional icon) and a switch. Greyed out when disabled.",
-  "SegmentedControl": "iOS-style segmented control with a sliding Breath thumb.",
+  "SegmentedControl": "iOS-style segmented control with a sliding Breath thumb. On a card (onCard) the track is a faint Moon wash; a segment with nothing behind it is dimmed (disabled). Used for the report clip card: Snoring | Breath gaps.",
   "FormGroup": "Grouped form card with a title and footer. Outlines on focus and on error. onSheet for use inside a sheet.",
   "FormTitle": "The one section label: small, uppercase, Mist, 1 pt tracking.",
   "PhoneField": "Phone number with a flag and country-code chip; formats as you type. Exports CountrySheet (searchable, Singapore and Malaysia first).",
